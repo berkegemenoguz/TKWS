@@ -1,0 +1,65 @@
+{
+  "version": 2,
+  "engines": {
+    "ema": {
+      "license": "Apache-2.0",
+      "source": "huggingface.co/canberkkkkkk/ema-tts"
+    },
+    "freya": {
+      "license": "Apache-2.0",
+      "source": "github.com/freyavoiceai/FreyaTTS (freyavoice/freya-tts)"
+    }
+  },
+  "words": [
+    "dur",
+    "söyle",
+    "bekle",
+    "durma",
+    "söyleme",
+    "bekleme",
+    "durum",
+    "durdur"
+  ],
+  "held_out_excluded": [
+    "durun",
+    "durunuz",
+    "dursana",
+    "duruver",
+    "durur musun",
+    "durabilir misin",
+    "söyleyin",
+    "söyleyiniz",
+    "söylesene",
+    "söyleyiver",
+    "söyler misin",
+    "söyleyebilir misin",
+    "bekleyin",
+    "bekleyiniz",
+    "beklesene",
+    "bekleyiver",
+    "bekler misin",
+    "bekleyebilir misin"
+  ],
+  "tape_factors": [
+    0.95,
+    1.05
+  ],
+  "stretch_limit": 1.25,
+  "ref_duration_s": {
+    "dur": 0.52,
+    "söyle": 0.68,
+    "bekle": 0.64,
+    "durma": 0.64,
+    "söyleme": 0.77,
+    "bekleme": 0.76,
+    "durum": 0.6,
+    "durdur": 0.7,
+    "durdu": 0.68,
+    "söylüyor": 0.76,
+    "bekliyor": 0.76
+  },
+  "sample_rate": 16000,
+  "clip_seconds": 1.0,
+  "seed": 42,
+  "reused_from": "demo_tts_v1,demo_tts_v2partial,demo_tts_v3partial,demo_tts_v4partial"
+}

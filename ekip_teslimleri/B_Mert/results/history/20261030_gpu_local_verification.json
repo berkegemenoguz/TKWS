@@ -1,0 +1,87 @@
+{
+  "scope": "Genuine A-assigned validation examples; no training or threshold tuning.",
+  "csv_metrics_recomputed": [
+    {
+      "stage": "v0",
+      "format": "float",
+      "rows": 1631,
+      "accuracy": 0.9276517473942366,
+      "recall": {
+        "dur": 0.95,
+        "söyle": 0.8,
+        "bekle": 0.875
+      },
+      "other_false_accept_rate": 0.07686274509803921,
+      "targets_met": true
+    },
+    {
+      "stage": "v1",
+      "format": "float",
+      "rows": 1631,
+      "accuracy": 0.947271612507664,
+      "recall": {
+        "dur": 0.75,
+        "söyle": 0.875,
+        "bekle": 0.75
+      },
+      "other_false_accept_rate": 0.034509803921568626,
+      "targets_met": false
+    },
+    {
+      "stage": "v1",
+      "format": "int8",
+      "rows": 1631,
+      "accuracy": 0.9435928877988964,
+      "recall": {
+        "dur": 0.725,
+        "söyle": 0.875,
+        "bekle": 0.75
+      },
+      "other_false_accept_rate": 0.0407843137254902,
+      "targets_met": false
+    }
+  ],
+  "local_inference_checks": [
+    {
+      "stage": "v0",
+      "format": "float",
+      "real_examples": 20,
+      "max_probability_difference_from_export": 1.1920928955078125e-07,
+      "max_LiteRT_TensorFlow_probability_difference": 0.0,
+      "format_specific_threshold_selection_passed": true
+    },
+    {
+      "stage": "v1",
+      "format": "float",
+      "real_examples": 20,
+      "max_probability_difference_from_export": 2.6226043701171875e-06,
+      "max_LiteRT_TensorFlow_probability_difference": 0.0,
+      "format_specific_threshold_selection_passed": true
+    },
+    {
+      "stage": "v1",
+      "format": "int8",
+      "real_examples": 20,
+      "max_probability_difference_from_export": 0.0,
+      "max_LiteRT_TensorFlow_probability_difference": 0.0,
+      "format_specific_threshold_selection_passed": true
+    }
+  ],
+  "actual_int8_weight_check": {
+    "int8_weight_bytes": 21568,
+    "tflite_file_bytes": 47536,
+    "operator_codes": [
+      1,
+      3,
+      4,
+      9,
+      22,
+      25,
+      45,
+      77,
+      83
+    ],
+    "scope": "Weight buffers only; excludes biases, activations, metadata and board runtime."
+  },
+  "all_checks_passed": true
+}

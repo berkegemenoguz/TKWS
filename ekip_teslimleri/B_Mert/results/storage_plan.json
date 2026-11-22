@@ -1,0 +1,9 @@
+{
+  "assigned_corpus_clips": 18782,
+  "accepted_TTS_clips": 1590,
+  "estimated_cropped_WAV_bytes": 335087656,
+  "prepared_v0_v1_float32_PCM_bytes_before_compression": 2505856000,
+  "recommended_free_bytes": 3628400168,
+  "full_archives_saved_bytes": 0,
+  "scope": "Planning allowance for cropped WAVs, prepared PCM, small models/logs. Existing Python dependencies and source TTS are separate. Network transfer can still approach both full archives."
+}

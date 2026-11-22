@@ -1,0 +1,10 @@
+{
+  "archive_bytes": 3042543,
+  "archive_sha256": "9a204a98a7ff090824cb44c371296062448dcd786dd80c81916faa926e682b5a",
+  "archive_crc_passed": true,
+  "all_model_and_input_code_hashes_passed": true,
+  "training_revision": "balanced_systematic_batches_v1",
+  "all_six_fixed_seed_runs_completed": true,
+  "v1_acceptance_status": "validation_targets_not_met",
+  "private_prepared_audio_or_credentials_included": false
+}

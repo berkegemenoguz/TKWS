@@ -1,0 +1,30 @@
+{
+  "state": "real_models_exported_validation_targets_not_met",
+  "required_from_A": [],
+  "required_from_C_for_v1": [],
+  "model_quality": "Measured; see models/*/validation.json.",
+  "live_acceptance": "Unmeasured; pending D microphone rehearsal.",
+  "frontend": "B-sheet planning fallback; replace only with the team's recorded W5 values",
+  "required_local_setup": [],
+  "local_MDC_key_present": true,
+  "corpus_mode": "Streaming archives; only assigned crops are retained locally.",
+  "training_deferred_for_GPU": false,
+  "received_TTS": 1590,
+  "TTS_quarantined": 10,
+  "pending_team_decisions": [
+    "A reports two held-out-reading speakers retained in train/val as a pending exception. Metadata checks cannot approve this research-split decision.",
+    "A proposes mel upper_hz 7500; existing B value 7600 is retained until one shared frontend value is recorded."
+  ],
+  "received_audit_scope": "Snapshot from 29 October; rerun scripts/check_team_handoff.py when inputs change.",
+  "bundles": {
+    "v0": {
+      "acceptance_status": "validation_targets_not_met",
+      "selected_seed": 42
+    },
+    "v1": {
+      "acceptance_status": "validation_targets_not_met",
+      "selected_seed": 42
+    }
+  },
+  "local_CPU_deferral_marker_present": true
+}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-31",
+  "state": "B_model_training_and_validation_complete_joint_D_integration_pending",
+  "model_deliverables_complete": true,
+  "training_complete": true,
+  "v0_validation_targets_met": true,
+  "v1_float_validation_targets_met": true,
+  "v1_int8_validation_targets_met": true,
+  "all_three_v1_seeds_pass_both_formats": true,
+  "selected_v1_seed": 44,
+  "selected_v1_epoch": 17,
+  "current_GPU_training_blocked": false,
+  "current_GPU_training_required": false,
+  "CPU_full_validation_targets_met": true,
+  "CPU_int8_decisions_match_GPU_receipt": true,
+  "GPU_CPU_probabilities_bit_identical": false,
+  "joint_live_calibration_completed": false,
+  "physical_live_acceptance_measured": false,
+  "research_split_exception_approved": false,
+  "remaining_work": [
+    "Shared D application integration, gain/threshold calibration and physical rehearsal.",
+    "Team decision on A speaker exception; unseen-speaker robustness remains unmeasured."
+  ],
+  "limitations_file": "docs/VALIDATION_LIMITATIONS.md",
+  "reported_Berk_GPU_runtime_minutes_including_setup": 25,
+  "runtime_minutes_source": "Berk reported this; not a record of Mert human labor.",
+  "no_test_audio_used": true,
+  "private_prepared_audio_or_MDC_key_in_delivery": false
+}

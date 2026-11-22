@@ -1,0 +1,7 @@
+{
+  "tensorflow": "2.20.0",
+  "tensorflow_metal": "1.2.0",
+  "compatible": false,
+  "error_type": "NotFoundError",
+  "error_summary": "dlopen(/private/tmp/tkws-metal-probe/site-packages/tensorflow-plugins/libmetal_plugin.dylib, 0x0006): Library not loaded: @rpath/_pywrap_tensorflow_internal.so\n  Referenced from: <8B62586B-B082-3113-93AB-FD766A9960AE> /private/tmp/tkws-metal-probe/site-packages/tensorflow-plugins/libmetal_plugin.dylib\n  Reason: tried: '/private/tmp/tkws-metal-probe/site-packages/tensorflow-plugins/../_solib_darwin_arm64/_U@local_Uconfig_Utf_S_S_C_Upywrap_Utensorflow_Uinternal___Uexternal_Slocal_Uconfig_Utf/_pywrap_tensorflow_internal.so' (no such file), '/private/tmp/tkws-metal-probe/site-packages/tensorflow-plugins/../_solib_darwin_arm64/_U@local_Uconfig_Utf_S_S_C_Upywrap_Utensorflow_Uinternal___Uexternal_Slocal_Uconfig_Utf/_pywrap_tensorflow_internal.so' (no such file), '/Users/mertkiyar/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/_pywrap_tensorflow_internal.so' (no such file)"
+}

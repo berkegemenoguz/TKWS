@@ -1,0 +1,730 @@
+{
+  "reports": {
+    "float": {
+      "rows": 1631,
+      "accuracy": 0.9061925199264255,
+      "confusion_matrix": [
+        [
+          38,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          37,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          42,
+          64,
+          14,
+          1146,
+          9
+        ],
+        [
+          4,
+          0,
+          1,
+          14,
+          241
+        ]
+      ],
+      "labels": [
+        "dur",
+        "söyle",
+        "bekle",
+        "diğer",
+        "sessizlik"
+      ],
+      "per_class": [
+        {
+          "label": "dur",
+          "support": 40,
+          "precision": 0.4523809523809524,
+          "recall": 0.95,
+          "f1": 0.6129032258064516
+        },
+        {
+          "label": "söyle",
+          "support": 40,
+          "precision": 0.36633663366336633,
+          "recall": 0.925,
+          "f1": 0.524822695035461
+        },
+        {
+          "label": "bekle",
+          "support": 16,
+          "precision": 0.5161290322580645,
+          "recall": 1.0,
+          "f1": 0.6808510638297872
+        },
+        {
+          "label": "diğer",
+          "support": 1275,
+          "precision": 0.9836909871244636,
+          "recall": 0.8988235294117647,
+          "f1": 0.939344262295082
+        },
+        {
+          "label": "sessizlik",
+          "support": 260,
+          "precision": 0.964,
+          "recall": 0.926923076923077,
+          "f1": 0.9450980392156862
+        }
+      ],
+      "other_false_accept_rate": 0.09411764705882353,
+      "silence_false_accept_rate": 0.019230769230769232,
+      "mean_command_recall": 0.9583333333333334,
+      "scope": "A-assigned validation clips only; false accepts per negative clip, not streaming FA/hour.",
+      "targets_met": true,
+      "common_voice_known_speakers": {
+        "rows": 1631,
+        "accuracy": 0.9061925199264255,
+        "confusion_matrix": [
+          [
+            38,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            37,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            42,
+            64,
+            14,
+            1146,
+            9
+          ],
+          [
+            4,
+            0,
+            1,
+            14,
+            241
+          ]
+        ],
+        "labels": [
+          "dur",
+          "söyle",
+          "bekle",
+          "diğer",
+          "sessizlik"
+        ],
+        "per_class": [
+          {
+            "label": "dur",
+            "support": 40,
+            "precision": 0.4523809523809524,
+            "recall": 0.95,
+            "f1": 0.6129032258064516
+          },
+          {
+            "label": "söyle",
+            "support": 40,
+            "precision": 0.36633663366336633,
+            "recall": 0.925,
+            "f1": 0.524822695035461
+          },
+          {
+            "label": "bekle",
+            "support": 16,
+            "precision": 0.5161290322580645,
+            "recall": 1.0,
+            "f1": 0.6808510638297872
+          },
+          {
+            "label": "diğer",
+            "support": 1275,
+            "precision": 0.9836909871244636,
+            "recall": 0.8988235294117647,
+            "f1": 0.939344262295082
+          },
+          {
+            "label": "sessizlik",
+            "support": 260,
+            "precision": 0.964,
+            "recall": 0.926923076923077,
+            "f1": 0.9450980392156862
+          }
+        ],
+        "other_false_accept_rate": 0.09411764705882353,
+        "silence_false_accept_rate": 0.019230769230769232,
+        "mean_command_recall": 0.9583333333333334,
+        "scope": "A-assigned validation clips only; false accepts per negative clip, not streaming FA/hour."
+      },
+      "speaker_independence": "Primary validation uses actual speaker identities only.",
+      "excluded_from_primary_validation": 641
+    },
+    "int8": {
+      "rows": 1631,
+      "accuracy": 0.9068056407112202,
+      "confusion_matrix": [
+        [
+          38,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          39,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          41,
+          62,
+          15,
+          1148,
+          9
+        ],
+        [
+          4,
+          0,
+          0,
+          18,
+          238
+        ]
+      ],
+      "labels": [
+        "dur",
+        "söyle",
+        "bekle",
+        "diğer",
+        "sessizlik"
+      ],
+      "per_class": [
+        {
+          "label": "dur",
+          "support": 40,
+          "precision": 0.4578313253012048,
+          "recall": 0.95,
+          "f1": 0.6178861788617885
+        },
+        {
+          "label": "söyle",
+          "support": 40,
+          "precision": 0.38613861386138615,
+          "recall": 0.975,
+          "f1": 0.5531914893617021
+        },
+        {
+          "label": "bekle",
+          "support": 16,
+          "precision": 0.5161290322580645,
+          "recall": 1.0,
+          "f1": 0.6808510638297872
+        },
+        {
+          "label": "diğer",
+          "support": 1275,
+          "precision": 0.9820359281437125,
+          "recall": 0.9003921568627451,
+          "f1": 0.939443535188216
+        },
+        {
+          "label": "sessizlik",
+          "support": 260,
+          "precision": 0.9635627530364372,
+          "recall": 0.9153846153846154,
+          "f1": 0.9388560157790927
+        }
+      ],
+      "other_false_accept_rate": 0.09254901960784313,
+      "silence_false_accept_rate": 0.015384615384615385,
+      "mean_command_recall": 0.975,
+      "scope": "A-assigned validation clips only; false accepts per negative clip, not streaming FA/hour.",
+      "targets_met": true,
+      "common_voice_known_speakers": {
+        "rows": 1631,
+        "accuracy": 0.9068056407112202,
+        "confusion_matrix": [
+          [
+            38,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            39,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            41,
+            62,
+            15,
+            1148,
+            9
+          ],
+          [
+            4,
+            0,
+            0,
+            18,
+            238
+          ]
+        ],
+        "labels": [
+          "dur",
+          "söyle",
+          "bekle",
+          "diğer",
+          "sessizlik"
+        ],
+        "per_class": [
+          {
+            "label": "dur",
+            "support": 40,
+            "precision": 0.4578313253012048,
+            "recall": 0.95,
+            "f1": 0.6178861788617885
+          },
+          {
+            "label": "söyle",
+            "support": 40,
+            "precision": 0.38613861386138615,
+            "recall": 0.975,
+            "f1": 0.5531914893617021
+          },
+          {
+            "label": "bekle",
+            "support": 16,
+            "precision": 0.5161290322580645,
+            "recall": 1.0,
+            "f1": 0.6808510638297872
+          },
+          {
+            "label": "diğer",
+            "support": 1275,
+            "precision": 0.9820359281437125,
+            "recall": 0.9003921568627451,
+            "f1": 0.939443535188216
+          },
+          {
+            "label": "sessizlik",
+            "support": 260,
+            "precision": 0.9635627530364372,
+            "recall": 0.9153846153846154,
+            "f1": 0.9388560157790927
+          }
+        ],
+        "other_false_accept_rate": 0.09254901960784313,
+        "silence_false_accept_rate": 0.015384615384615385,
+        "mean_command_recall": 0.975,
+        "scope": "A-assigned validation clips only; false accepts per negative clip, not streaming FA/hour."
+      },
+      "speaker_independence": "Primary validation uses actual speaker identities only.",
+      "excluded_from_primary_validation": 641
+    }
+  },
+  "raw_argmax_reports": {
+    "float": {
+      "rows": 1631,
+      "accuracy": 0.8865726548129982,
+      "confusion_matrix": [
+        [
+          39,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          37,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          64,
+          66,
+          23,
+          1113,
+          9
+        ],
+        [
+          8,
+          0,
+          1,
+          10,
+          241
+        ]
+      ],
+      "labels": [
+        "dur",
+        "söyle",
+        "bekle",
+        "diğer",
+        "sessizlik"
+      ],
+      "per_class": [
+        {
+          "label": "dur",
+          "support": 40,
+          "precision": 0.35135135135135137,
+          "recall": 0.975,
+          "f1": 0.5165562913907285
+        },
+        {
+          "label": "söyle",
+          "support": 40,
+          "precision": 0.3592233009708738,
+          "recall": 0.925,
+          "f1": 0.5174825174825175
+        },
+        {
+          "label": "bekle",
+          "support": 16,
+          "precision": 0.4,
+          "recall": 1.0,
+          "f1": 0.5714285714285715
+        },
+        {
+          "label": "diğer",
+          "support": 1275,
+          "precision": 0.9875776397515528,
+          "recall": 0.8729411764705882,
+          "f1": 0.9267277268942548
+        },
+        {
+          "label": "sessizlik",
+          "support": 260,
+          "precision": 0.964,
+          "recall": 0.926923076923077,
+          "f1": 0.9450980392156862
+        }
+      ],
+      "other_false_accept_rate": 0.12,
+      "silence_false_accept_rate": 0.03461538461538462,
+      "mean_command_recall": 0.9666666666666667,
+      "scope": "A-assigned validation clips only; false accepts per negative clip, not streaming FA/hour."
+    },
+    "int8": {
+      "rows": 1631,
+      "accuracy": 0.8841201716738197,
+      "confusion_matrix": [
+        [
+          39,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          39,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0
+        ],
+        [
+          63,
+          65,
+          28,
+          1110,
+          9
+        ],
+        [
+          11,
+          0,
+          1,
+          10,
+          238
+        ]
+      ],
+      "labels": [
+        "dur",
+        "söyle",
+        "bekle",
+        "diğer",
+        "sessizlik"
+      ],
+      "per_class": [
+        {
+          "label": "dur",
+          "support": 40,
+          "precision": 0.34513274336283184,
+          "recall": 0.975,
+          "f1": 0.5098039215686274
+        },
+        {
+          "label": "söyle",
+          "support": 40,
+          "precision": 0.375,
+          "recall": 0.975,
+          "f1": 0.5416666666666666
+        },
+        {
+          "label": "bekle",
+          "support": 16,
+          "precision": 0.35555555555555557,
+          "recall": 1.0,
+          "f1": 0.5245901639344263
+        },
+        {
+          "label": "diğer",
+          "support": 1275,
+          "precision": 0.9893048128342246,
+          "recall": 0.8705882352941177,
+          "f1": 0.9261576971214017
+        },
+        {
+          "label": "sessizlik",
+          "support": 260,
+          "precision": 0.9635627530364372,
+          "recall": 0.9153846153846154,
+          "f1": 0.9388560157790927
+        }
+      ],
+      "other_false_accept_rate": 0.1223529411764706,
+      "silence_false_accept_rate": 0.046153846153846156,
+      "mean_command_recall": 0.9833333333333334,
+      "scope": "A-assigned validation clips only; false accepts per negative clip, not streaming FA/hour."
+    }
+  },
+  "scope": "Validation-only; each format uses its own validation-calibrated proposal thresholds. Live acceptance is pending D's rehearsal.",
+  "int8_minus_float_argmax_accuracy": -0.002452483139178452,
+  "int8_at_frozen_float_thresholds": {
+    "rows": 1631,
+    "accuracy": 0.9055793991416309,
+    "confusion_matrix": [
+      [
+        38,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        39,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        16,
+        0,
+        0
+      ],
+      [
+        41,
+        64,
+        15,
+        1146,
+        9
+      ],
+      [
+        4,
+        0,
+        0,
+        18,
+        238
+      ]
+    ],
+    "labels": [
+      "dur",
+      "söyle",
+      "bekle",
+      "diğer",
+      "sessizlik"
+    ],
+    "per_class": [
+      {
+        "label": "dur",
+        "support": 40,
+        "precision": 0.4578313253012048,
+        "recall": 0.95,
+        "f1": 0.6178861788617885
+      },
+      {
+        "label": "söyle",
+        "support": 40,
+        "precision": 0.3786407766990291,
+        "recall": 0.975,
+        "f1": 0.5454545454545455
+      },
+      {
+        "label": "bekle",
+        "support": 16,
+        "precision": 0.5161290322580645,
+        "recall": 1.0,
+        "f1": 0.6808510638297872
+      },
+      {
+        "label": "diğer",
+        "support": 1275,
+        "precision": 0.9820051413881749,
+        "recall": 0.8988235294117647,
+        "f1": 0.9385749385749386
+      },
+      {
+        "label": "sessizlik",
+        "support": 260,
+        "precision": 0.9635627530364372,
+        "recall": 0.9153846153846154,
+        "f1": 0.9388560157790927
+      }
+    ],
+    "other_false_accept_rate": 0.09411764705882353,
+    "silence_false_accept_rate": 0.015384615384615385,
+    "mean_command_recall": 0.975,
+    "scope": "A-assigned validation clips only; false accepts per negative clip, not streaming FA/hour."
+  },
+  "mean_absolute_probability_difference": 0.00587479630485177,
+  "argmax_disagreements": 27,
+  "int8_minus_float_argmax_mean_command_recall": 0.01666666666666672,
+  "speaker_unverified_validation_diagnostic": {
+    "rows": 641,
+    "accuracy": 0.8627145085803433,
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        11,
+        33,
+        9,
+        437,
+        6
+      ],
+      [
+        7,
+        2,
+        0,
+        20,
+        111
+      ]
+    ],
+    "labels": [
+      "dur",
+      "söyle",
+      "bekle",
+      "diğer",
+      "sessizlik"
+    ],
+    "per_class": [
+      {
+        "label": "dur",
+        "support": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "label": "söyle",
+        "support": 5,
+        "precision": 0.125,
+        "recall": 1.0,
+        "f1": 0.2222222222222222
+      },
+      {
+        "label": "bekle",
+        "support": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "label": "diğer",
+        "support": 496,
+        "precision": 0.9562363238512035,
+        "recall": 0.8810483870967742,
+        "f1": 0.9171038824763904
+      },
+      {
+        "label": "sessizlik",
+        "support": 140,
+        "precision": 0.9487179487179487,
+        "recall": 0.7928571428571428,
+        "f1": 0.8638132295719843
+      }
+    ],
+    "other_false_accept_rate": 0.10685483870967742,
+    "silence_false_accept_rate": 0.06428571428571428,
+    "mean_command_recall": null,
+    "scope": "A-assigned validation clips only; false accepts per negative clip, not streaming FA/hour.",
+    "used_for_selection_or_thresholds": false
+  }
+}

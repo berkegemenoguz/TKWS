@@ -1,0 +1,162 @@
+{
+  "date": "2026-10-29",
+  "state": "metadata_integrated_audio_training_pending",
+  "A": {
+    "rows": 18782,
+    "stage": "v0",
+    "counts": {
+      "train": {
+        "dur": 152,
+        "söyle": 138,
+        "bekle": 49,
+        "diğer": 14171,
+        "sessizlik": 2000
+      },
+      "val": {
+        "dur": 40,
+        "söyle": 45,
+        "bekle": 16,
+        "diğer": 1771,
+        "sessizlik": 400
+      }
+    },
+    "issai_rows_without_verified_speaker": 11253,
+    "shared_sentence_count": 452,
+    "known_real_speakers_by_class": {
+      "train": {
+        "dur": 18,
+        "söyle": 18,
+        "bekle": 9,
+        "diğer": 1074,
+        "sessizlik": 706
+      },
+      "val": {
+        "dur": 7,
+        "söyle": 6,
+        "bekle": 4,
+        "diğer": 232,
+        "sessizlik": 139
+      }
+    },
+    "speaker_independence": "not fully verifiable for ISSAI",
+    "registry_scope": "Relies on A supplying a complete exclusion registry; metadata and rules do not replace listening checks."
+  },
+  "combined_v1_metadata": {
+    "rows": 20372,
+    "stage": "v1",
+    "counts": {
+      "train": {
+        "dur": 352,
+        "söyle": 338,
+        "bekle": 249,
+        "diğer": 15161,
+        "sessizlik": 2000
+      },
+      "val": {
+        "dur": 40,
+        "söyle": 45,
+        "bekle": 16,
+        "diğer": 1771,
+        "sessizlik": 400
+      }
+    },
+    "issai_rows_without_verified_speaker": 11253,
+    "shared_sentence_count": 452,
+    "known_real_speakers_by_class": {
+      "train": {
+        "dur": 18,
+        "söyle": 18,
+        "bekle": 9,
+        "diğer": 1074,
+        "sessizlik": 706
+      },
+      "val": {
+        "dur": 7,
+        "söyle": 6,
+        "bekle": 4,
+        "diğer": 232,
+        "sessizlik": 139
+      }
+    },
+    "speaker_independence": "not fully verifiable for ISSAI",
+    "registry_scope": "Relies on A supplying a complete exclusion registry; metadata and rules do not replace listening checks."
+  },
+  "C": {
+    "delivered_rows": 1600,
+    "accepted_training_rows": 1590,
+    "quarantined_rows": 10,
+    "quarantine_note": "ASR ambiguity is not proof of a wrong pronunciation. Source files are unchanged.",
+    "counts_by_word": {
+      "dur": 200,
+      "söyle": 200,
+      "bekle": 200,
+      "durma": 200,
+      "söyleme": 200,
+      "bekleme": 200,
+      "durum": 200,
+      "durdur": 200
+    },
+    "accepted_counts_by_word": {
+      "dur": 200,
+      "söyle": 200,
+      "bekle": 200,
+      "durma": 200,
+      "söyleme": 200,
+      "bekleme": 200,
+      "durum": 200,
+      "durdur": 190
+    },
+    "valid_wavs": 1600,
+    "technical_violations": [],
+    "unique_wav_hashes": 1600,
+    "reported_engine_licenses": [
+      "Apache-2.0"
+    ],
+    "engine_counts": {
+      "freya": 415,
+      "ema": 1185
+    },
+    "freya_voice_seeds": 146,
+    "ema_voice_identity": "One voice; different seeds are not independent speakers.",
+    "listening_review": {
+      "reported_listener": "Caner Asilioglu",
+      "clips": 48,
+      "reported_invalid": 0,
+      "under_5_percent": true,
+      "scope": "C supplied the listening marks; B checked file references and WAV properties, not pronunciation."
+    },
+    "split": "All accepted rows train only. Quarantined clips are excluded; no TTS validation or test.",
+    "calibration_seconds": 11.25,
+    "reproduction": "Scripts supplied; GPU tools, model weights and reused original-cache directories are external dependencies."
+  },
+  "corpus_audio": {
+    "cv_unique_source_files_required": 5901,
+    "cv_found": 0,
+    "cv_missing": 5901,
+    "ISSAI": "Not supplied locally; A cutter supports local archive or its specified public stream."
+  },
+  "blockers": [
+    "Authorized local Common Voice 27.0 Turkish audio is missing.",
+    "Corpus cutting, training, validation and real float/int8 export have not run."
+  ],
+  "team_decisions_pending": [
+    "A reports two held-out-reading speakers retained in train/val as a pending exception. Metadata checks cannot approve this research-split decision.",
+    "A proposes mel upper_hz 7500; existing B value 7600 is retained until one shared frontend value is recorded."
+  ],
+  "unchanged": [
+    "DS-CNN architecture and class order",
+    "A-assigned partitions",
+    "TTS training-only rule",
+    "real-speaker-only primary validation",
+    "recall and other false-accept criteria"
+  ],
+  "source_sha256": {
+    "A_manifest": "eb286b001ff8de6c8db538f91d856722de83aa849c0bab50847afd7065679021",
+    "A_registry": "e2bdac33fdeff6a0b828500d65beca13bfa664066345b6f3d676defba68d5fa8",
+    "C_manifest": "578731c8ca8799c566700f42502e8511578463eba73e39f76b5ee4e39a9ad036",
+    "C_review": "dd6370aad0c1a7c39fe734ab415b61864ccb93dbffd88cfeab64554a9dfe57a4"
+  },
+  "real_v0_checkpoint": false,
+  "real_v1_checkpoint": false,
+  "real_validation_metrics": null
+}

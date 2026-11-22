@@ -1,0 +1,1 @@
+Original weighted-loss-only training snapshot. These are historical unsuccessful results, retained for traceability. The default models and current validation are under models/ and results/gpu/ after the balanced-batch revision.

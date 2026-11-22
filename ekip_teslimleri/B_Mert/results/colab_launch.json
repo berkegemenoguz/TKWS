@@ -1,0 +1,31 @@
+{
+  "notebook_url": "https://colab.research.google.com/drive/1RpCLfzLCOceJPPHuq-uTiI0n9q-QNZhm",
+  "GPU": "T4",
+  "upload_authorized": true,
+  "private_input_bytes": 753479776,
+  "Drive_mounted": false,
+  "MDC_key_uploaded": false,
+  "numerical_versions": "Original pinned requirements; isolated environment",
+  "training_started": true,
+  "private_input_upload_complete": true,
+  "input_hash_verification_passed": true,
+  "GPU_frontend_parity_passed": true,
+  "first_observed_training": "v0 epoch 1 completed in 32 s; epoch 2 running",
+  "queued": [
+    "v1",
+    "pack",
+    "download"
+  ],
+  "runtime_graphics_backend": "Agg",
+  "logs": "Outputs streamed to notebook and outputs/*.log inside temporary runtime",
+  "training_complete": true,
+  "result_download_complete": true,
+  "result_archive_bytes": 3169066,
+  "result_archive_sha256": "c4419c43119f57a03e636d87c8b5b1e9e6132973963b64f0745c11809c4b34d6",
+  "acceptance": "validation_targets_not_met",
+  "models_included": [
+    "v0/float",
+    "v1/float",
+    "v1/int8"
+  ]
+}

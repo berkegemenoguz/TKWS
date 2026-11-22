@@ -1,0 +1,11 @@
+.local/
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+.env
+.env.*
+data/**/*.wav
+data/**/*.mp3
+data/**/*.flac
+models/*/seed_*.keras

@@ -1,0 +1,45 @@
+common_voice: 250/5901 required recordings cropped
+common_voice: 500/5901 required recordings cropped
+common_voice: 750/5901 required recordings cropped
+common_voice: 1000/5901 required recordings cropped
+common_voice: 1250/5901 required recordings cropped
+common_voice: 1500/5901 required recordings cropped
+Traceback (most recent call last):
+  File "/Users/mertkiyar/Documents/Codex/2026-10-05/files-mentioned-by-the-user-hw0/outputs/TKWS_DEMO_B_Mert_Kiyar_Integrated/scripts/continue_training.py", line 108, in <module>
+    main()
+  File "/Users/mertkiyar/Documents/Codex/2026-10-05/files-mentioned-by-the-user-hw0/outputs/TKWS_DEMO_B_Mert_Kiyar_Integrated/scripts/continue_training.py", line 67, in main
+    manifest = stream_corpora(a.a_root, cut, settings, a.key_file, issai_source=a.issai_source)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mertkiyar/Documents/Codex/2026-10-05/files-mentioned-by-the-user-hw0/outputs/TKWS_DEMO_B_Mert_Kiyar_Integrated/tkws_demo/streaming.py", line 330, in stream_corpora
+    stats['common_voice'] = cut_archive(cv_archive, 'common_voice', rows, cache,
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mertkiyar/Documents/Codex/2026-10-05/files-mentioned-by-the-user-hw0/outputs/TKWS_DEMO_B_Mert_Kiyar_Integrated/tkws_demo/streaming.py", line 275, in cut_archive
+    member = tar.next()
+             ^^^^^^^^^^
+  File "/Users/mertkiyar/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py", line 2766, in next
+    self.fileobj.seek(self.offset - 1)
+  File "/Users/mertkiyar/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py", line 519, in seek
+    data = self.read(self.bufsize)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mertkiyar/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py", line 530, in read
+    buf = self._read(size)
+          ^^^^^^^^^^^^^^^^
+  File "/Users/mertkiyar/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py", line 548, in _read
+    buf = self.fileobj.read(self.bufsize)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mertkiyar/Documents/Codex/2026-10-05/files-mentioned-by-the-user-hw0/outputs/TKWS_DEMO_B_Mert_Kiyar_Integrated/tkws_demo/streaming.py", line 141, in read
+    block = self.response.read(size)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mertkiyar/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py", line 494, in read
+    s = self.fp.read(amt)
+        ^^^^^^^^^^^^^^^^^
+  File "/Users/mertkiyar/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mertkiyar/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/ssl.py", line 1267, in recv_into
+    return self.read(nbytes, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mertkiyar/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/ssl.py", line 1119, in read
+    return self._sslobj.read(len, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

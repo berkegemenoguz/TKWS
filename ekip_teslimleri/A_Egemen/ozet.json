@@ -1,0 +1,100 @@
+{
+ "satir": 18782,
+ "sayim": {
+  "train/bekle": {
+   "common_voice": 22,
+   "issai": 27
+  },
+  "train/diğer": {
+   "common_voice": 4459,
+   "issai": 9712
+  },
+  "train/diğer_alt": {
+   "G1_cıplak_kök": 0,
+   "rastgele": 4000,
+   "G3": 6357,
+   "G4a_durum": 3426,
+   "G4a_durdur": 275,
+   "G2": 113,
+   "sessizlik": 0
+  },
+  "train/dur": {
+   "common_voice": 62,
+   "issai": 90
+  },
+  "train/sessizlik": {
+   "common_voice": 1300,
+   "issai": 700
+  },
+  "train/söyle": {
+   "common_voice": 55,
+   "issai": 83
+  },
+  "val/bekle": {
+   "common_voice": 16
+  },
+  "val/diğer": {
+   "common_voice": 1275,
+   "issai": 496
+  },
+  "val/diğer_alt": {
+   "G1_cıplak_kök": 0,
+   "G4a_durum": 202,
+   "rastgele": 800,
+   "G3": 729,
+   "G4a_durdur": 19,
+   "G2": 21,
+   "sessizlik": 0
+  },
+  "val/dur": {
+   "common_voice": 40
+  },
+  "val/sessizlik": {
+   "common_voice": 260,
+   "issai": 140
+  },
+  "val/söyle": {
+   "common_voice": 40,
+   "issai": 5
+  }
+ },
+ "cv_konusmaci_sayisi_sinif_basina": {
+  "train/bekle": 9,
+  "train/diğer": 1074,
+  "train/dur": 18,
+  "train/sessizlik": 706,
+  "train/söyle": 18,
+  "val/bekle": 4,
+  "val/diğer": 232,
+  "val/dur": 7,
+  "val/sessizlik": 139,
+  "val/söyle": 6
+ },
+ "cv_ayrim": {
+  "train": 1149,
+  "test": 311,
+  "val": 260
+ },
+ "cv_held_out_okuyan_konusmaci": 61,
+ "cv_demoya_birakilan_konusmaci": {
+  "ba25f19f": "val",
+  "6cf4dea5": "train"
+ },
+ "test_konusmacilariyla_ortak_cumleli_satir": {
+  "diğer": 1289,
+  "söyle": 37,
+  "dur": 49,
+  "bekle": 23
+ },
+ "reddedilen": {
+  "held_out_cumle": 189,
+  "1s_ustu": 301,
+  "K3_0.10s_alti": 28,
+  "elle_duzeltilen": 5
+ },
+ "sizinti_hatalari": [],
+ "sizinti_hata_sayisi": 0,
+ "tohum": 2026,
+ "tuz": "tkws-demo-ayrim-v1",
+ "kenar_s": 0.03
+}

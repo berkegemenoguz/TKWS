@@ -1,0 +1,524 @@
+word,engine,voice_seed,text,heard,reason
+dur,freya,1021,Dur.,Dur.,duration_0.67s
+dur,freya,1054,Dur.,Dur.,duration_0.74s
+dur,freya,1060,Dur.,Dur.,duration_0.74s
+dur,freya,1061,Dur!,Dur.,duration_0.96s
+dur,freya,1091,Dur!,Dur.,duration_0.77s
+dur,freya,1109,Dur!,Dur.,duration_0.96s
+dur,freya,1132,Dur.,Dur.,duration_0.77s
+dur,freya,1150,Dur.,dur,duration_0.67s
+dur,freya,1168,Dur.,dur,duration_0.67s
+dur,freya,1201,Dur.,dur,duration_0.70s
+dur,freya,1234,Dur.,dur,duration_0.67s
+dur,freya,1249,Dur.,dur,duration_0.74s
+dur,ema,1048,Dur.,Dur.,duration_0.67s
+dur,ema,1071,dur,Dur.,duration_0.67s
+dur,ema,1096,Dur.,TUR,asr_mismatch
+dur,ema,1097,Dur!,,asr_mismatch
+dur,ema,1100,Dur!,,asr_mismatch
+dur,ema,1101,dur,Altyazı M.K.,asr_mismatch
+dur,ema,1102,Dur.,Nol,asr_mismatch
+dur,ema,1103,Dur!,,asr_mismatch
+dur,ema,1104,dur,Teşekkürler.,asr_mismatch
+dur,ema,1106,Dur!,Doğru,asr_mismatch
+dur,ema,1109,Dur!,,asr_mismatch
+dur,ema,1110,dur,,asr_mismatch
+dur,ema,1112,Dur!,Altyazı M.K.,asr_mismatch
+dur,ema,1113,dur,Bir sonraki videoda görüşürüz.,asr_mismatch
+dur,ema,1114,Dur.,Tövbe.,asr_mismatch
+dur,ema,1115,Dur!,Bu,asr_mismatch
+dur,ema,1116,dur,Tövbe.,asr_mismatch
+dur,ema,1117,Dur.,,asr_mismatch
+dur,ema,1118,Dur!,,asr_mismatch
+dur,ema,1120,Dur.,Altyazı M.K.,asr_mismatch
+dur,ema,1121,Dur!,Altyazı M.K.,asr_mismatch
+dur,ema,1122,dur,Altyazı M.K.,asr_mismatch
+dur,ema,1124,Dur!,Altyazı M.K.,asr_mismatch
+dur,ema,1125,dur,Altyazı M.K.,asr_mismatch
+dur,ema,1126,Dur.,Duş,asr_mismatch
+dur,ema,1127,Dur!,Merhaba,asr_mismatch
+dur,ema,1128,dur,Altyazı M.K.,asr_mismatch
+dur,ema,1129,Dur.,Altyazı M.K.,asr_mismatch
+dur,ema,1130,Dur!,KEMELA!,asr_mismatch
+dur,ema,1132,Dur.,Bırak.,asr_mismatch
+dur,ema,1133,Dur!,Altyazı M.K.,asr_mismatch
+dur,ema,1136,Dur!,Hıhıhıhı!,asr_mismatch
+dur,ema,1139,Dur!,İtalyan!,asr_mismatch
+dur,ema,1141,Dur.,Tövüş.,asr_mismatch
+dur,ema,1142,Dur!,,asr_mismatch
+dur,ema,1143,dur,Dağış,asr_mismatch
+dur,ema,1145,Dur!,,asr_mismatch
+dur,ema,1146,dur,Kanala abone olmayı unutmayın.,asr_mismatch
+dur,ema,1147,Dur.,Top,asr_mismatch
+dur,ema,1148,Dur!,Hırsız!,asr_mismatch
+dur,ema,1149,dur,8,asr_mismatch
+dur,ema,1150,Dur.,İnanılmaz.,asr_mismatch
+dur,ema,1151,Dur!,Ertuğ?,asr_mismatch
+dur,ema,1152,dur,Sosu,asr_mismatch
+dur,ema,1153,Dur.,,asr_mismatch
+dur,ema,1154,Dur!,Altyazı M.K.,asr_mismatch
+dur,ema,1155,dur,Doğru,asr_mismatch
+dur,ema,1157,Dur!,,asr_mismatch
+dur,ema,1160,Dur!,ııı,asr_mismatch
+dur,ema,1162,Dur.,Bir sonraki videoda görüşmek üzere.,asr_mismatch
+dur,ema,1163,Dur!,Altyazı M.K.,asr_mismatch
+dur,ema,1164,dur,Allah duş.,asr_mismatch
+dur,ema,1166,Dur!,,asr_mismatch
+söyle,freya,1057,Söyle.,Söyle.,duration_0.90s
+söyle,freya,1084,Söyle.,Söyle.,duration_0.93s
+söyle,freya,1090,Söyle.,Söyle.,duration_0.99s
+söyle,freya,1192,Söyle.,Söyle.,duration_0.90s
+söyle,ema,1040,Söyle!,Merhabalar,asr_mismatch
+söyle,ema,1042,Söyle.,Soyle,asr_mismatch
+söyle,ema,1047,söyle,Korksana,asr_mismatch
+söyle,ema,1049,Söyle!,Söylesene,asr_mismatch
+söyle,ema,1051,Söyle.,Hıhı,asr_mismatch
+bekle,freya,1049,Bekle!,Bekle!,duration_0.83s
+bekle,freya,1082,Bekle!,Bekle!,duration_0.96s
+bekle,freya,1084,Bekle.,Bekle.,duration_0.99s
+bekle,freya,1103,Bekle!,Bekle.,duration_0.96s
+bekle,freya,1109,Bekle!,Bekle,duration_0.93s
+bekle,freya,1114,Bekle.,Bekle!,duration_0.93s
+bekle,freya,1156,Bekle.,Bekle.,duration_0.96s
+bekle,freya,1178,Bekle!,Bekle.,duration_0.93s
+bekle,freya,1298,Bekle!,Bekle!,duration_0.93s
+bekle,ema,1082,Bekle!,Hıhıhı,asr_mismatch
+bekle,ema,1083,bekle,,asr_mismatch
+bekle,ema,1084,Bekle.,Teşekkürler.,asr_mismatch
+bekle,ema,1085,Bekle!,Bıç!,asr_mismatch
+bekle,ema,1086,bekle,,asr_mismatch
+bekle,ema,1088,Bekle!,,asr_mismatch
+bekle,ema,1091,Bekle!,,asr_mismatch
+bekle,ema,1093,Bekle.,Apekler,asr_mismatch
+bekle,ema,1094,Bekle!,bi,asr_mismatch
+bekle,ema,1097,Bekle!,,asr_mismatch
+bekle,ema,1100,Bekle!,,asr_mismatch
+bekle,ema,1103,Bekle!,Bekleyin,asr_mismatch
+bekle,ema,1104,bekle,Metle!,asr_mismatch
+bekle,ema,1106,Bekle!,Bekley-,asr_mismatch
+bekle,ema,1109,Bekle!,Bekleyin!,asr_mismatch
+bekle,ema,1112,Bekle!,Yaa,asr_mismatch
+bekle,ema,1113,bekle,Bir bekle,asr_mismatch
+bekle,ema,1114,Bekle.,Bıçak!,asr_mismatch
+bekle,ema,1115,Bekle!,Teşekkürler.,asr_mismatch
+bekle,ema,1116,bekle,Bekleyin.,asr_mismatch
+bekle,ema,1117,Bekle.,Beklet.,asr_mismatch
+bekle,ema,1118,Bekle!,,asr_mismatch
+bekle,ema,1121,Bekle!,Bekleyin!,asr_mismatch
+bekle,ema,1124,Bekle!,Hıhı Hıhı,asr_mismatch
+bekle,ema,1126,Bekle.,bye,asr_mismatch
+bekle,ema,1127,Bekle!,,asr_mismatch
+bekle,ema,1128,bekle,,asr_mismatch
+bekle,ema,1130,Bekle!,Yabancı,asr_mismatch
+bekle,ema,1132,Bekle.,Bekler.,asr_mismatch
+bekle,ema,1133,Bekle!,Altyazı M.K.,asr_mismatch
+bekle,ema,1134,bekle,bekleyin,asr_mismatch
+bekle,ema,1135,Bekle.,Teşekkürler.,asr_mismatch
+bekle,ema,1136,Bekle!,,asr_mismatch
+bekle,ema,1137,bekle,Pekle.,asr_mismatch
+bekle,ema,1139,Bekle!,,asr_mismatch
+bekle,ema,1142,Bekle!,,asr_mismatch
+bekle,ema,1145,Bekle!,,asr_mismatch
+bekle,ema,1146,bekle,nightlife,asr_mismatch
+bekle,ema,1147,Bekle.,,asr_mismatch
+bekle,ema,1148,Bekle!,Fikri,asr_mismatch
+bekle,ema,1151,Bekle!,Pek,asr_mismatch
+bekle,ema,1154,Bekle!,,asr_mismatch
+bekle,ema,1157,Bekle!,,asr_mismatch
+bekle,ema,1160,Bekle!,Bekler,asr_mismatch
+bekle,ema,1161,bekle,Beklenin,asr_mismatch
+bekle,ema,1163,Bekle!,Altyazı M.K.,asr_mismatch
+bekle,ema,1164,bekle,,asr_mismatch
+bekle,ema,1166,Bekle!,,asr_mismatch
+bekle,ema,1169,Bekle!,,asr_mismatch
+bekle,ema,1175,Bekle!,O ne?,asr_mismatch
+bekle,ema,1178,Bekle!,,asr_mismatch
+bekle,ema,1180,Bekle.,Dikkat!,asr_mismatch
+bekle,ema,1181,Bekle!,Hıhıhı!,asr_mismatch
+bekle,ema,1182,bekle,,asr_mismatch
+bekle,ema,1183,Bekle.,Bittler,asr_mismatch
+bekle,ema,1184,Bekle!,MÜZİK,asr_mismatch
+bekle,ema,1185,bekle,Vekle.,asr_mismatch
+bekle,ema,1187,Bekle!,,asr_mismatch
+bekle,ema,1191,bekle,Bekleyin.,asr_mismatch
+bekle,ema,1193,Bekle!,,asr_mismatch
+bekle,ema,1194,bekle,Bi'ki,asr_mismatch
+bekle,ema,1196,Bekle!,Peki.,asr_mismatch
+bekle,ema,1197,bekle,Bekleyin.,asr_mismatch
+bekle,ema,1198,Bekle.,Bıklı,asr_mismatch
+bekle,ema,1199,Bekle!,Hıhıhı!,asr_mismatch
+bekle,ema,1201,Bekle.,Ben.,asr_mismatch
+bekle,ema,1202,Bekle!,O KAKİR!,asr_mismatch
+bekle,ema,1204,Bekle.,Bitti.,asr_mismatch
+bekle,ema,1205,Bekle!,Ne?,asr_mismatch
+bekle,ema,1208,Bekle!,I B I C D I,asr_mismatch
+bekle,ema,1210,Bekle.,Tek lütfen.,asr_mismatch
+durma,freya,1006,Durma.,Durma!,duration_0.90s
+durma,freya,1033,Durma.,Durma.,duration_0.96s
+durma,freya,1057,Durma.,Durma!,duration_0.93s
+durma,freya,1066,Durma.,Durma.,duration_0.90s
+durma,freya,1069,Durma.,Durma.,duration_0.93s
+durma,freya,1114,Durma.,Durma!,duration_0.86s
+durma,freya,1117,Durma.,Durma.,duration_0.96s
+durma,freya,1120,Durma.,Durma.,duration_0.97s
+durma,freya,1126,Durma.,Durma.,duration_0.83s
+durma,ema,1058,Durma!,Ne durma,asr_mismatch
+durma,ema,1064,Durma!,,asr_mismatch
+durma,ema,1068,durma,turma,asr_mismatch
+durma,ema,1070,Durma!,Tövbe,asr_mismatch
+durma,ema,1072,Durma.,Sağ olun.,asr_mismatch
+durma,ema,1073,Durma!,BULMA,asr_mismatch
+durma,ema,1076,Durma!,Bıçırma!,asr_mismatch
+durma,ema,1079,Durma!,Ah!,asr_mismatch
+durma,ema,1080,durma,Bu durma.,asr_mismatch
+durma,ema,1082,Durma!,Hıhıhıhıhı!,asr_mismatch
+durma,ema,1084,Durma.,Dormare,asr_mismatch
+durma,ema,1085,Durma!,Altyazı M.K.,asr_mismatch
+durma,ema,1088,Durma!,TURMA!,asr_mismatch
+durma,ema,1091,Durma!,,asr_mismatch
+durma,ema,1094,Durma!,Bu...,asr_mismatch
+durma,ema,1099,Durma.,turma.,asr_mismatch
+durma,ema,1106,Durma!,SORUŞMA,asr_mismatch
+durma,ema,1109,Durma!,,asr_mismatch
+durma,ema,1112,Durma!,Yaa,asr_mismatch
+durma,ema,1118,Durma!,Fırat!,asr_mismatch
+söyleme,freya,1080,söyleme,Söyleme,duration_0.97s
+söyleme,freya,1109,Söyleme!,Söyleme.,duration_0.99s
+söyleme,ema,1042,Söyleme.,Söylemem.,asr_mismatch
+söyleme,ema,1046,Söyleme!,Sağ olun.,asr_mismatch
+söyleme,ema,1049,Söyleme!,,asr_mismatch
+söyleme,ema,1051,Söyleme.,Nasıl öyle mi?,asr_mismatch
+söyleme,ema,1057,Söyleme.,Söylemem.,asr_mismatch
+söyleme,ema,1061,Söyleme!,STORYAMEN!,asr_mismatch
+söyleme,ema,1063,Söyleme.,Soyluma,asr_mismatch
+söyleme,ema,1067,Söyleme!,Söyle,asr_mismatch
+söyleme,ema,1070,Söyleme!,anı söyle,asr_mismatch
+söyleme,ema,1073,Söyleme!,Ben soruyordum.,asr_mismatch
+söyleme,ema,1079,Söyleme!,Öyle mi?,asr_mismatch
+söyleme,ema,1080,söyleme,Söyle.,asr_mismatch
+söyleme,ema,1085,Söyleme!,Söylesene,asr_mismatch
+söyleme,ema,1097,Söyleme!,,asr_mismatch
+söyleme,ema,1100,Söyleme!,Söylemem,asr_mismatch
+bekleme,freya,1033,Bekleme.,Bekleme.,duration_0.96s
+bekleme,freya,1047,bekleme,Bekleme-,duration_0.99s
+bekleme,freya,1080,bekleme,Bekleme,duration_0.99s
+bekleme,ema,1113,bekleme,pek la ma,asr_mismatch
+bekleme,ema,1114,Bekleme.,Bir beklemem.,asr_mismatch
+bekleme,ema,1115,Bekleme!,NEKTEN!,asr_mismatch
+bekleme,ema,1116,bekleme,Bek nimmer,asr_mismatch
+bekleme,ema,1118,Bekleme!,Bıçak!,asr_mismatch
+bekleme,ema,1120,Bekleme.,bikleme,asr_mismatch
+bekleme,ema,1121,Bekleme!,Sürekli,asr_mismatch
+bekleme,ema,1124,Bekleme!,Beklemen,asr_mismatch
+bekleme,ema,1126,Bekleme.,beklemen.,asr_mismatch
+bekleme,ema,1127,Bekleme!,,asr_mismatch
+bekleme,ema,1128,bekleme,Ben beklemem,asr_mismatch
+bekleme,ema,1129,Bekleme.,Beklemel,asr_mismatch
+bekleme,ema,1130,Bekleme!,Yabancı,asr_mismatch
+bekleme,ema,1131,bekleme,Heklemel,asr_mismatch
+bekleme,ema,1132,Bekleme.,Yok değil bak.,asr_mismatch
+bekleme,ema,1133,Bekleme!,Hahahaha,asr_mismatch
+bekleme,ema,1134,bekleme,Baksana.,asr_mismatch
+bekleme,ema,1135,Bekleme.,Değil mi?,asr_mismatch
+bekleme,ema,1136,Bekleme!,Bırakın!,asr_mismatch
+bekleme,ema,1137,bekleme,piklimi,asr_mismatch
+bekleme,ema,1138,Bekleme.,Bekle,asr_mismatch
+bekleme,ema,1139,Bekleme!,,asr_mismatch
+bekleme,ema,1141,Bekleme.,beklemel,asr_mismatch
+bekleme,ema,1142,Bekleme!,Ben beklerim.,asr_mismatch
+bekleme,ema,1143,bekleme,edebekleme.,asr_mismatch
+bekleme,ema,1144,Bekleme.,Beytleme.,asr_mismatch
+bekleme,ema,1145,Bekleme!,Pek yene,asr_mismatch
+bekleme,ema,1146,bekleme,Sıvı et lütfen.,asr_mismatch
+bekleme,ema,1147,Bekleme.,Çeviri ve Abone olmayı unutmayın.,asr_mismatch
+bekleme,ema,1148,Bekleme!,,asr_mismatch
+bekleme,ema,1150,Bekleme.,Bekleyemem.,asr_mismatch
+bekleme,ema,1151,Bekleme!,Beklemem.,asr_mismatch
+bekleme,ema,1154,Bekleme!,Altyazı M.K.,asr_mismatch
+bekleme,ema,1156,Bekleme.,beklemem.,asr_mismatch
+bekleme,ema,1157,Bekleme!,,asr_mismatch
+bekleme,ema,1160,Bekleme!,Neyse,asr_mismatch
+bekleme,ema,1161,bekleme,beklemem,asr_mismatch
+bekleme,ema,1162,Bekleme.,Şimdi bekleme.,asr_mismatch
+bekleme,ema,1163,Bekleme!,,asr_mismatch
+bekleme,ema,1164,bekleme,alanı beklemem.,asr_mismatch
+bekleme,ema,1166,Bekleme!,,asr_mismatch
+bekleme,ema,1169,Bekleme!,,asr_mismatch
+bekleme,ema,1172,Bekleme!,,asr_mismatch
+bekleme,ema,1173,bekleme,ve beklemem.,asr_mismatch
+bekleme,ema,1174,Bekleme.,Beklemem,asr_mismatch
+bekleme,ema,1175,Bekleme!,,asr_mismatch
+bekleme,ema,1176,bekleme,peklemel,asr_mismatch
+bekleme,ema,1177,Bekleme.,Beklemek,asr_mismatch
+bekleme,ema,1178,Bekleme!,Deklemen!,asr_mismatch
+bekleme,ema,1181,Bekleme!,Hıhıhıhıhıhıhı Hıhıhıhı,asr_mismatch
+bekleme,ema,1182,bekleme,,asr_mismatch
+bekleme,ema,1183,Bekleme.,Hıhıhıhıhı,asr_mismatch
+bekleme,ema,1184,Bekleme!,,asr_mismatch
+bekleme,ema,1185,bekleme,Beklemem.,asr_mismatch
+bekleme,ema,1186,Bekleme.,Beklemem.,asr_mismatch
+bekleme,ema,1187,Bekleme!,Bekleyin!,asr_mismatch
+bekleme,ema,1189,Bekleme.,beklemem.,asr_mismatch
+bekleme,ema,1190,Bekleme!,TIKLİM!,asr_mismatch
+bekleme,ema,1193,Bekleme!,,asr_mismatch
+bekleme,ema,1196,Bekleme!,Peki de mi?,asr_mismatch
+bekleme,ema,1198,Bekleme.,little victim,asr_mismatch
+bekleme,ema,1199,Bekleme!,Kıbahşerim!,asr_mismatch
+bekleme,ema,1200,bekleme,Beklemek.,asr_mismatch
+bekleme,ema,1202,Bekleme!,Okaç gibi!,asr_mismatch
+bekleme,ema,1203,bekleme,beklemek.,asr_mismatch
+bekleme,ema,1205,Bekleme!,Ne?,asr_mismatch
+bekleme,ema,1206,bekleme,Meklim.,asr_mismatch
+bekleme,ema,1207,Bekleme.,Piktirme!,asr_mismatch
+bekleme,ema,1208,Bekleme!,BİRİK DİDİ!,asr_mismatch
+bekleme,ema,1210,Bekleme.,Teşekkürler.,asr_mismatch
+bekleme,ema,1211,Bekleme!,BİKLİMİ-,asr_mismatch
+bekleme,ema,1217,Bekleme!,Bekleyin.,asr_mismatch
+bekleme,ema,1218,bekleme,Değil mi? Değil mi?,asr_mismatch
+bekleme,ema,1219,Bekleme.,Güle güle,asr_mismatch
+bekleme,ema,1220,Bekleme!,K-k-k-k-k-k-!,asr_mismatch
+bekleme,ema,1222,Bekleme.,Beklemem.,asr_mismatch
+bekleme,ema,1223,Bekleme!,Bıçak!,asr_mismatch
+bekleme,ema,1224,bekleme,Bıknım,asr_mismatch
+bekleme,ema,1225,Bekleme.,Pekle!,asr_mismatch
+bekleme,ema,1226,Bekleme!,Bekleyin!,asr_mismatch
+bekleme,ema,1227,bekleme,"Ne, ne, ne?",asr_mismatch
+bekleme,ema,1228,Bekleme.,Beklimi,asr_mismatch
+bekleme,ema,1230,bekleme,Beklimi,asr_mismatch
+bekleme,ema,1232,Bekleme!,Teşekkürler.,asr_mismatch
+bekleme,ema,1233,bekleme,Merhaba,asr_mismatch
+bekleme,ema,1234,Bekleme.,,asr_mismatch
+bekleme,ema,1235,Bekleme!,Teşekkürler!,asr_mismatch
+bekleme,ema,1238,Bekleme!,Bekir!,asr_mismatch
+bekleme,ema,1240,Bekleme.,beklemek,asr_mismatch
+bekleme,ema,1241,Bekleme!,beklemem,asr_mismatch
+bekleme,ema,1246,Bekleme.,beklemem.,asr_mismatch
+bekleme,ema,1247,Bekleme!,Bekleyin.,asr_mismatch
+bekleme,ema,1250,Bekleme!,BİRİN BİRİN,asr_mismatch
+bekleme,ema,1253,Bekleme!,Bırak!,asr_mismatch
+bekleme,ema,1254,bekleme,Değil mi?,asr_mismatch
+bekleme,ema,1255,Bekleme.,beklemel,asr_mismatch
+bekleme,ema,1256,Bekleme!,Beklem,asr_mismatch
+bekleme,ema,1257,bekleme,Beklemel,asr_mismatch
+bekleme,ema,1258,Bekleme.,beklemel,asr_mismatch
+bekleme,ema,1259,Bekleme!,,asr_mismatch
+bekleme,ema,1260,bekleme,bekle,asr_mismatch
+bekleme,ema,1261,Bekleme.,Beklemem.,asr_mismatch
+bekleme,ema,1262,Bekleme!,,asr_mismatch
+bekleme,ema,1263,bekleme,beklemem.,asr_mismatch
+bekleme,ema,1264,Bekleme.,bir beklem.,asr_mismatch
+bekleme,ema,1266,bekleme,Ben beklemeyeyim.,asr_mismatch
+bekleme,ema,1267,Bekleme.,Değil mi?,asr_mismatch
+bekleme,ema,1268,Bekleme!,Hıhıhıhıhı!,asr_mismatch
+bekleme,ema,1270,Bekleme.,Deklama.,asr_mismatch
+bekleme,ema,1271,Bekleme!,Bekler!,asr_mismatch
+bekleme,ema,1272,bekleme,BİK SEME!,asr_mismatch
+bekleme,ema,1274,Bekleme!,baksana,asr_mismatch
+bekleme,ema,1275,bekleme,Beklem.,asr_mismatch
+bekleme,ema,1276,Bekleme.,Bekleyin,asr_mismatch
+bekleme,ema,1277,Bekleme!,Bekle,asr_mismatch
+durum,freya,1015,Durum.,Durum.,duration_0.96s
+durum,freya,1042,Durum.,Durum.,duration_0.96s
+durum,freya,1087,Durum.,Durum.,duration_0.96s
+durum,freya,1249,Durum.,Durum.,duration_0.83s
+durum,freya,1315,Durum.,Durum.,duration_0.77s
+durum,freya,1324,Durum.,Durum.,duration_0.83s
+durum,freya,1480,Durum.,Durum.,duration_0.90s
+durum,ema,1075,Durum.,Durun.,asr_mismatch
+durum,ema,1076,Durum!,,asr_mismatch
+durum,ema,1078,Durum.,Yorum,asr_mismatch
+durum,ema,1079,Durum!,TAMIRO!,asr_mismatch
+durum,ema,1080,durum,Görüşürüz.,asr_mismatch
+durum,ema,1081,Durum.,bir sonraki videoda görüşürüz.,asr_mismatch
+durum,ema,1082,Durum!,Hıhı,asr_mismatch
+durum,ema,1084,Durum.,Tamam.,asr_mismatch
+durum,ema,1085,Durum!,,asr_mismatch
+durum,ema,1088,Durum!,,asr_mismatch
+durum,ema,1091,Durum!,Tövbe!,asr_mismatch
+durum,ema,1093,Durum.,,asr_mismatch
+durum,ema,1094,Durum!,Bu...,asr_mismatch
+durum,ema,1096,Durum.,Burum.,asr_mismatch
+durum,ema,1097,Durum!,Durun.,asr_mismatch
+durum,ema,1098,durum,Hırm?,asr_mismatch
+durum,ema,1100,Durum!,Ödülüm.,asr_mismatch
+durum,ema,1104,durum,Tırm!,asr_mismatch
+durum,ema,1106,Durum!,DOĞRU-,asr_mismatch
+durum,ema,1111,Durum.,duru,asr_mismatch
+durum,ema,1112,Durum!,,asr_mismatch
+durum,ema,1113,durum,Tudum,asr_mismatch
+durum,ema,1114,Durum.,Tövbeler,asr_mismatch
+durum,ema,1115,Durum!,Buru,asr_mismatch
+durum,ema,1116,durum,Merhabalar,asr_mismatch
+durum,ema,1117,Durum.,Durma,asr_mismatch
+durum,ema,1118,Durum!,Uflarım,asr_mismatch
+durum,ema,1120,Durum.,Da da!,asr_mismatch
+durum,ema,1122,durum,Bırak!,asr_mismatch
+durum,ema,1123,Durum.,turum.,asr_mismatch
+durum,ema,1125,durum,...dürüm.,asr_mismatch
+durum,ema,1127,Durum!,Buraya bak,asr_mismatch
+durum,ema,1128,durum,Tövbe.,asr_mismatch
+durum,ema,1130,Durum!,Yeter!,asr_mismatch
+durum,ema,1131,durum,Değil mi?,asr_mismatch
+durum,ema,1133,Durum!,Tövbe!,asr_mismatch
+durum,ema,1134,durum,Merhabalar,asr_mismatch
+durum,ema,1135,Durum.,Durun.,asr_mismatch
+durum,ema,1136,Durum!,,asr_mismatch
+durum,ema,1138,Durum.,Zülüm.,asr_mismatch
+durum,ema,1139,Durum!,,asr_mismatch
+durum,ema,1142,Durum!,Durun durun!,asr_mismatch
+durum,ema,1143,durum,Da durum.,asr_mismatch
+durum,ema,1144,Durum.,Teşekkürler.,asr_mismatch
+durum,ema,1145,Durum!,,asr_mismatch
+durum,ema,1146,durum,Yoruldum.,asr_mismatch
+durum,ema,1147,Durum.,,asr_mismatch
+durum,ema,1148,Durum!,Hıhıhı,asr_mismatch
+durum,ema,1149,durum,Merhabalar,asr_mismatch
+durum,ema,1150,Durum.,dur,asr_mismatch
+durum,ema,1151,Durum!,Eri durun,asr_mismatch
+durum,ema,1152,durum,Tırm,asr_mismatch
+durum,ema,1154,Durum!,,asr_mismatch
+durum,ema,1157,Durum!,,asr_mismatch
+durum,ema,1158,durum,Turun.,asr_mismatch
+durum,ema,1159,Durum.,Yerim.,asr_mismatch
+durum,ema,1160,Durum!,Hıhı,asr_mismatch
+durum,ema,1161,durum,Nurum,asr_mismatch
+durum,ema,1163,Durum!,Durun.,asr_mismatch
+durum,ema,1165,Durum.,Tövbe.,asr_mismatch
+durum,ema,1166,Durum!,,asr_mismatch
+durum,ema,1169,Durum!,,asr_mismatch
+durum,ema,1175,Durum!,Hocam!,asr_mismatch
+durum,ema,1178,Durum!,BORU,asr_mismatch
+durum,ema,1179,durum,Dünüm.,asr_mismatch
+durum,ema,1181,Durum!,Kim bu?,asr_mismatch
+durum,ema,1184,Durum!,,asr_mismatch
+durum,ema,1186,Durum.,Doğru,asr_mismatch
+durum,ema,1187,Durum!,Tövbeler,asr_mismatch
+durum,ema,1190,Durum!,Bıra!,asr_mismatch
+durum,ema,1191,durum,Bir sonraki videoda görüşürüz.,asr_mismatch
+durum,ema,1193,Durum!,Teşekkürler.,asr_mismatch
+durum,ema,1194,durum,Sıcak,asr_mismatch
+durum,ema,1196,Durum!,,asr_mismatch
+durum,ema,1198,Durum.,doldurum,asr_mismatch
+durum,ema,1199,Durum!,Tuğrul!,asr_mismatch
+durdur,freya,1024,Durdur.,durdur,duration_0.90s
+durdur,freya,1048,Durdur.,durdur,duration_0.97s
+durdur,freya,1054,Durdur.,durdur,duration_1.00s
+durdur,freya,1117,Durdur.,durdur,duration_1.00s
+durdur,freya,1159,Durdur.,durdur,duration_0.99s
+durdur,ema,1142,Durdur!,Dur dur!,asr_mismatch
+durdur,ema,1144,Durdur.,Dur dur,asr_mismatch
+durdur,ema,1145,Durdur!,dur dur,asr_mismatch
+durdur,ema,1146,durdur,Dördür,asr_mismatch
+durdur,ema,1147,Durdur.,dur dur,asr_mismatch
+durdur,ema,1148,Durdur!,soktur,asr_mismatch
+durdur,ema,1149,durdur,Dur dur,asr_mismatch
+durdur,ema,1150,Durdur.,Dur dur,asr_mismatch
+durdur,ema,1151,Durdur!,Dur dur,asr_mismatch
+durdur,ema,1152,durdur,Dur dur,asr_mismatch
+durdur,ema,1153,Durdur.,Dur dur,asr_mismatch
+durdur,ema,1154,Durdur!,Altyazı M.K.,asr_mismatch
+durdur,ema,1157,Durdur!,,asr_mismatch
+durdur,ema,1159,Durdur.,dur dur,asr_mismatch
+durdur,ema,1160,Durdur!,dur dur,asr_mismatch
+durdur,ema,1163,Durdur!,Tövbe tövbe,asr_mismatch
+durdur,ema,1164,durdur,dur dur,asr_mismatch
+durdur,ema,1165,Durdur.,doldur,asr_mismatch
+durdur,ema,1166,Durdur!,Hıhı,asr_mismatch
+durdur,ema,1167,durdur,Dur dur,asr_mismatch
+durdur,ema,1168,Durdur.,Dur dur,asr_mismatch
+durdur,ema,1169,Durdur!,Altyazı M.K.,asr_mismatch
+durdur,ema,1170,durdur,Dur dur,asr_mismatch
+durdur,ema,1171,Durdur.,Dur Dur,asr_mismatch
+durdur,ema,1172,Durdur!,dördüm,asr_mismatch
+durdur,ema,1174,Durdur.,Dur dur,asr_mismatch
+durdur,ema,1175,Durdur!,Dur dur!,asr_mismatch
+durdur,ema,1176,durdur,Dur dur,asr_mismatch
+durdur,ema,1177,Durdur.,Dur dur,asr_mismatch
+durdur,ema,1178,Durdur!,Portu!,asr_mismatch
+durdur,ema,1179,durdur,durduru,asr_mismatch
+durdur,ema,1181,Durdur!,Kırkırttı,asr_mismatch
+durdur,ema,1182,durdur,Dur dur,asr_mismatch
+durdur,ema,1183,Durdur.,"Dur, dur.",asr_mismatch
+durdur,ema,1184,Durdur!,,asr_mismatch
+durdur,ema,1186,Durdur.,Dur dur,asr_mismatch
+durdur,ema,1187,Durdur!,dur dur,asr_mismatch
+durdur,ema,1190,Durdur!,dur dur,asr_mismatch
+durdur,ema,1193,Durdur!,Dur dur,asr_mismatch
+durdur,ema,1194,durdur,dur dur,asr_mismatch
+durdur,ema,1196,Durdur!,Dur dur,asr_mismatch
+durdur,ema,1199,Durdur!,Dur dur!,asr_mismatch
+durdur,ema,1200,durdur,Dur dur,asr_mismatch
+durdur,ema,1202,Durdur!,,asr_mismatch
+durdur,ema,1203,durdur,Dur dur,asr_mismatch
+durdur,ema,1204,Durdur.,Dur dur,asr_mismatch
+durdur,ema,1205,Durdur!,Ne oldu?,asr_mismatch
+durdur,ema,1206,durdur,Dur dur,asr_mismatch
+durdur,ema,1207,Durdur.,Dur dur,asr_mismatch
+durdur,ema,1208,Durdur!,Dur dur!,asr_mismatch
+durdur,ema,1210,Durdur.,Dur dur,asr_mismatch
+durdur,ema,1211,Durdur!,Dur dur!,asr_mismatch
+durdur,ema,1212,durdur,Dur dur,asr_mismatch
+durdur,ema,1213,Durdur.,dur dur,asr_mismatch
+durdur,ema,1214,Durdur!,dur dur,asr_mismatch
+durdur,ema,1215,durdur,Dur dur,asr_mismatch
+durdur,ema,1216,Durdur.,Dur dur,asr_mismatch
+durdur,ema,1217,Durdur!,,asr_mismatch
+durdur,ema,1218,durdur,dur dur,asr_mismatch
+durdur,ema,1219,Durdur.,dur dur,asr_mismatch
+durdur,ema,1220,Durdur!,Buyrun!,asr_mismatch
+durdur,ema,1221,durdur,Dur dur.,asr_mismatch
+durdur,ema,1223,Durdur!,dur,asr_mismatch
+durdur,ema,1226,Durdur!,Dur dur,asr_mismatch
+durdur,ema,1227,durdur,Turdur,asr_mismatch
+durdur,ema,1228,Durdur.,dur dur,asr_mismatch
+durdur,ema,1229,Durdur!,Bu ne oldu?,asr_mismatch
+durdur,ema,1230,durdur,Dur dur,asr_mismatch
+durdur,ema,1231,Durdur.,Dur dur,asr_mismatch
+durdur,ema,1232,Durdur!,dur dur,asr_mismatch
+durdur,ema,1233,durdur,Dur dur,asr_mismatch
+durdur,ema,1235,Durdur!,Dur!,asr_mismatch
+durdur,ema,1238,Durdur!,Korkut!,asr_mismatch
+durdur,ema,1239,durdur,Dur dur,asr_mismatch
+durdur,ema,1241,Durdur!,dur dur,asr_mismatch
+durdur,ema,1242,durdur,dur dur,asr_mismatch
+durdur,ema,1243,Durdur.,Dur dur,asr_mismatch
+durdur,ema,1244,Durdur!,doldur,asr_mismatch
+durdur,ema,1247,Durdur!,Dur dur,asr_mismatch
+durdur,ema,1248,durdur,Dur dur,asr_mismatch
+durdur,ema,1250,Durdur!,,asr_mismatch
+durdur,ema,1251,durdur,Dur dur,asr_mismatch
+durdur,ema,1253,Durdur!,Dur dur.,asr_mismatch
+durdur,ema,1254,durdur,dördür,asr_mismatch
+durdur,ema,1255,Durdur.,Dur dur,asr_mismatch
+durdur,ema,1256,Durdur!,Dur dur,asr_mismatch
+durdur,ema,1257,durdur,Dur dur,asr_mismatch
+durdur,ema,1258,Durdur.,turdur,asr_mismatch
+durdur,ema,1259,Durdur!,Tori Tori,asr_mismatch
+durdur,ema,1260,durdur,Dur dur,asr_mismatch
+durdur,ema,1261,Durdur.,Dur dur,asr_mismatch
+durdur,ema,1262,Durdur!,Bu orta...,asr_mismatch
+durdur,ema,1264,Durdur.,Dur dur,asr_mismatch
+durdur,ema,1265,Durdur!,Dur dur,asr_mismatch
+durdur,ema,1267,Durdur.,Dur.,asr_mismatch
+durdur,ema,1268,Durdur!,İzlediğiniz için teşekkürler.,asr_mismatch
+durdur,ema,1269,durdur,Dur dur,asr_mismatch
+durdur,ema,1271,Durdur!,Parf!,asr_mismatch
+durdur,ema,1273,Durdur.,Dur dur,asr_mismatch
+durdur,ema,1274,Durdur!,Dur dur,asr_mismatch
+durdur,ema,1276,Durdur.,dur dur,asr_mismatch
+durdur,ema,1277,Durdur!,Dur dur,asr_mismatch
+durdur,ema,1278,durdur,Dur dur,asr_mismatch
+durdur,ema,1281,durdur,Dur dur,asr_mismatch
+durdur,ema,1282,Durdur.,Dur dur,asr_mismatch
+durdur,ema,1283,Durdur!,Altyazı M.K.,asr_mismatch
+durdur,ema,1286,Durdur!,Tövbe!,asr_mismatch
+durdur,ema,1289,Durdur!,Dur dur,asr_mismatch
+durdur,ema,1290,durdur,Dur dur,asr_mismatch
+durdur,ema,1292,Durdur!,Dur dur,asr_mismatch
+durdur,ema,1293,durdur,,asr_mismatch
+durdur,ema,1295,Durdur!,Dur dur,asr_mismatch
+durdur,ema,1297,Durdur.,Dur dur,asr_mismatch
+durdur,ema,1298,Durdur!,Dur dur!,asr_mismatch
+durdur,ema,1299,durdur,Dur Dur,asr_mismatch
+durdur,ema,1301,Durdur!,dur dur,asr_mismatch
+durdur,ema,1302,durdur,Dur Dur,asr_mismatch

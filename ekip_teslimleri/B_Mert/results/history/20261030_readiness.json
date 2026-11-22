@@ -1,0 +1,164 @@
+{
+  "state": "v0_validation_passed_v1_validation_failed_GPU_continuation_blocked",
+  "required_from_A": [],
+  "required_from_C_for_v1": [],
+  "model_quality": "v0 validation passed; included v1 validation failed",
+  "live_acceptance": "pending D integration",
+  "frontend": "B-sheet planning fallback; replace only with the team's recorded W5 values",
+  "tests_passed": 67,
+  "tests_failed": 0,
+  "test_runtime_seconds": 24.63,
+  "test_scope": "67 continuation-code software tests; saved genuine models verified separately; no live acceptance claimed.",
+  "architecture_parameters": 24453,
+  "architecture_macs_per_window": 20823360,
+  "diagnostic_int8_weight_bytes": 21568,
+  "real_v0_checkpoint": true,
+  "real_v1_checkpoint": true,
+  "real_validation_metrics": [
+    {
+      "stage": "v0",
+      "format": "float",
+      "rows": 1631,
+      "accuracy": 0.9276517473942366,
+      "recall": {
+        "dur": 0.95,
+        "söyle": 0.8,
+        "bekle": 0.875
+      },
+      "other_false_accept_rate": 0.07686274509803921,
+      "targets_met": true
+    },
+    {
+      "stage": "v1",
+      "format": "float",
+      "rows": 1631,
+      "accuracy": 0.947271612507664,
+      "recall": {
+        "dur": 0.75,
+        "söyle": 0.875,
+        "bekle": 0.75
+      },
+      "other_false_accept_rate": 0.034509803921568626,
+      "targets_met": false
+    },
+    {
+      "stage": "v1",
+      "format": "int8",
+      "rows": 1631,
+      "accuracy": 0.9435928877988964,
+      "recall": {
+        "dur": 0.725,
+        "söyle": 0.875,
+        "bekle": 0.75
+      },
+      "other_false_accept_rate": 0.0407843137254902,
+      "targets_met": false
+    }
+  ],
+  "live_D_integration": "pending",
+  "runtime_backend_checks": {
+    "purpose": "non_speech_technical_fixture_only",
+    "tensorflow": "2.20.0",
+    "ai_edge_litert": "2.3.0",
+    "max_probability_difference": {
+      "float": 0.0,
+      "int8": 0.0
+    },
+    "samples_timed": 30,
+    "pc_component_mean_ms": 3.3371763032240174,
+    "pc_component_p95_ms": 3.4943374805152416,
+    "timing_scope": "One shared log-mel frontend plus int8 classifier call on this PC, after five warmups. Excludes microphone, rolling-window wait, smoothing, cooldown and GUI; not live-demo or board latency."
+  },
+  "training_background_noise": {
+    "state": "ready",
+    "directory": "data/noise",
+    "files": 6,
+    "source": "Speech Commands v0.02 training _background_noise_",
+    "license": "CC BY 4.0"
+  },
+  "received_handoff": {
+    "delivered_rows": 1600,
+    "accepted_training_rows": 1590,
+    "quarantined_rows": 10,
+    "quarantine_note": "ASR ambiguity is not proof of a wrong pronunciation. Source files are unchanged.",
+    "counts_by_word": {
+      "dur": 200,
+      "söyle": 200,
+      "bekle": 200,
+      "durma": 200,
+      "söyleme": 200,
+      "bekleme": 200,
+      "durum": 200,
+      "durdur": 200
+    },
+    "accepted_counts_by_word": {
+      "dur": 200,
+      "söyle": 200,
+      "bekle": 200,
+      "durma": 200,
+      "söyleme": 200,
+      "bekleme": 200,
+      "durum": 200,
+      "durdur": 190
+    },
+    "valid_wavs": 1600,
+    "technical_violations": [],
+    "unique_wav_hashes": 1600,
+    "reported_engine_licenses": [
+      "Apache-2.0"
+    ],
+    "engine_counts": {
+      "freya": 415,
+      "ema": 1185
+    },
+    "freya_voice_seeds": 146,
+    "ema_voice_identity": "One voice; different seeds are not independent speakers.",
+    "listening_review": {
+      "reported_listener": "Caner Asilioglu",
+      "clips": 48,
+      "reported_invalid": 0,
+      "under_5_percent": true,
+      "scope": "C supplied the listening marks; B checked file references and WAV properties, not pronunciation."
+    },
+    "split": "All accepted rows train only. Quarantined clips are excluded; no TTS validation or test.",
+    "calibration_seconds": 11.25,
+    "reproduction": "Scripts supplied; GPU tools, model weights and reused original-cache directories are external dependencies."
+  },
+  "pending_team_decisions": [
+    "A reports two held-out-reading speakers retained in train/val as a pending exception. Metadata checks cannot approve this research-split decision.",
+    "A proposes mel upper_hz 7500; existing B value 7600 is retained until one shared frontend value is recorded."
+  ],
+  "required_local_setup": [],
+  "corpus_mode": "Archive streaming with unchanged A site-chain crops; full archives are not saved.",
+  "streaming_tests": "Generated non-speech fixtures: byte parity, filtering, cache integrity, interrupted HTTP ranges, credential redirect guards, and complete cold restart.",
+  "MDC_access": "verified after dataset-specific terms acceptance",
+  "crop_workers": 4,
+  "training_started": true,
+  "training_deferred": true,
+  "corpus_preparation_complete": true,
+  "corpus_clips": 18782,
+  "prepared_v0_rows": 18782,
+  "prepared_v1_rows": 20372,
+  "GPU_training_started": true,
+  "GPU_handoff_tests_passed": 4,
+  "Colab_notebook_url": "https://colab.research.google.com/drive/1RpCLfzLCOceJPPHuq-uTiI0n9q-QNZhm",
+  "GPU": "T4",
+  "GPU_environment_install_complete": false,
+  "private_input_upload_complete": false,
+  "GPU_frontend_parity_passed": true,
+  "first_observed_v0_epoch_seconds": 32,
+  "remaining_work": [
+    "Three v1 seed runs with task-metric checkpoint selection",
+    "Revalidate new v1 float/int8 exports after GPU access is available",
+    "D application and physical microphone calibration/rehearsal",
+    "Team decision on A speaker exception"
+  ],
+  "training_complete": false,
+  "GPU_training_complete": false,
+  "GPU_continuation_blocker": {
+    "provider": "Google Colab",
+    "message": "You cannot currently connect to a GPU due to usage limits in Colab.",
+    "observed_in_authorized_Safari_Colab": true,
+    "paid_purchase_performed": false
+  }
+}

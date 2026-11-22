@@ -1,0 +1,21 @@
+{
+  "id": "balanced_systematic_batches_v1",
+  "hypothesis": "Rare-class gradient variance and BatchNormalization batch imbalance may impair command learning.",
+  "change": "Stratified sampling proportional to the existing class/subgroup weights with importance correction.",
+  "preserved": [
+    "Same expected class/subgroup weighted loss",
+    "All original prepared PCM and metadata hashes",
+    "Class order and DS-CNN architecture",
+    "Frontend and augmentation parameters",
+    "Seeds 42/43/44, batch 32, max 60 epochs, patience 8",
+    "Primary validation selection and thresholds, no test use"
+  ],
+  "config_sha256": "9efd098e9585df988fa7da7467547482e6de867569211f7961adc364b0b5b8c3",
+  "original_input_manifest_sha256": "3f8853742cc6845806dfeee69a9ca8b95974115705d4c73fac22a1a4158bd2b5",
+  "files": {
+    "tkws_demo/workflow.py": {
+      "before_sha256": "da958099453b8309908aa6442796a690ef01feb8bfb41e86bd22e6bfc1ce8180",
+      "after_sha256": "021869177393999b8bb7f6f8d08570ea39c36c07f7f697c93c8a72de04de2ca8"
+    }
+  }
+}

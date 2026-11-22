@@ -1,0 +1,64 @@
+{
+  "parameters_total": 24453,
+  "parameters_trainable": 23301,
+  "macs_per_window": 20823360,
+  "layers": [
+    {
+      "layer": "stem",
+      "type": "Conv2D",
+      "macs": 2508800
+    },
+    {
+      "layer": "dw_0",
+      "type": "DepthwiseConv2D",
+      "macs": 564480
+    },
+    {
+      "layer": "pw_0",
+      "type": "Conv2D",
+      "macs": 4014080
+    },
+    {
+      "layer": "dw_1",
+      "type": "DepthwiseConv2D",
+      "macs": 564480
+    },
+    {
+      "layer": "pw_1",
+      "type": "Conv2D",
+      "macs": 4014080
+    },
+    {
+      "layer": "dw_2",
+      "type": "DepthwiseConv2D",
+      "macs": 564480
+    },
+    {
+      "layer": "pw_2",
+      "type": "Conv2D",
+      "macs": 4014080
+    },
+    {
+      "layer": "dw_3",
+      "type": "DepthwiseConv2D",
+      "macs": 564480
+    },
+    {
+      "layer": "pw_3",
+      "type": "Conv2D",
+      "macs": 4014080
+    },
+    {
+      "layer": "classes",
+      "type": "Dense",
+      "macs": 320
+    }
+  ],
+  "scope": "Batch 1 conv/depthwise/dense MACs; excludes frontend, BN, activations and buffering. Peak RAM and board latency remain unmeasured.",
+  "input_shape": [
+    98,
+    40,
+    1
+  ],
+  "state": "architecture_only_no_trained_Turkish_weights"
+}

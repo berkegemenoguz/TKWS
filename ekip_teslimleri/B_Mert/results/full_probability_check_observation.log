@@ -1,0 +1,13 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+/private/tmp/tkws-demo-runtime/lib/python3.12/site-packages/tensorflow/lite/python/interpreter.py:457: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+Traceback (most recent call last):
+  File "/private/tmp/verify_tkws_accepted_full.py", line 68, in <module>
+    assert np.max(np.abs(actual - expected)) <= (0.008 if tag == 'int8' else 0.0003)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

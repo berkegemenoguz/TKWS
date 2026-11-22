@@ -1,0 +1,11 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+/private/tmp/tkws-demo-runtime/lib/python3.12/site-packages/tensorflow/lite/python/interpreter.py:457: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+v0 float single_recalls [0.95, 0.8, 0.8125] FA 0.07686274509803921 pass True maxDiff 1.0251998901367188e-05 decisionDifferences 1
+v1 float single_recalls [0.925, 0.9, 0.9375] FA 0.09411764705882353 pass True maxDiff 1.1742115020751953e-05 decisionDifferences 3
+v1 int8 single_recalls [0.95, 0.975, 1.0] FA 0.09254901960784313 pass True maxDiff 0.0546875 decisionDifferences 0

@@ -1,0 +1,124 @@
+{
+  "stage": "v1",
+  "selected": {
+    "seed": 43,
+    "validation_loss": 0.4123512804508209,
+    "epochs_run": 24,
+    "best_epoch": 16,
+    "accuracy": 0.8730839975475169,
+    "minimum_command_recall": 0.9,
+    "mean_command_recall": 0.9375,
+    "other_false_accept_rate": 0.09176470588235294,
+    "acceptance_targets_met": true
+  },
+  "all_seeds": [
+    {
+      "seed": 42,
+      "validation_loss": 0.48748520016670227,
+      "epochs_run": 13,
+      "best_epoch": 5,
+      "accuracy": 0.8277130594727161,
+      "minimum_command_recall": 0.875,
+      "mean_command_recall": 0.9,
+      "other_false_accept_rate": 0.09490196078431372,
+      "acceptance_targets_met": true
+    },
+    {
+      "seed": 43,
+      "validation_loss": 0.4123512804508209,
+      "epochs_run": 24,
+      "best_epoch": 16,
+      "accuracy": 0.8730839975475169,
+      "minimum_command_recall": 0.9,
+      "mean_command_recall": 0.9375,
+      "other_false_accept_rate": 0.09176470588235294,
+      "acceptance_targets_met": true
+    },
+    {
+      "seed": 44,
+      "validation_loss": 0.33890631794929504,
+      "epochs_run": 25,
+      "best_epoch": 17,
+      "accuracy": 0.8865726548129982,
+      "minimum_command_recall": 0.925,
+      "mean_command_recall": 0.9583333333333334,
+      "other_false_accept_rate": 0.09411764705882353,
+      "acceptance_targets_met": true
+    }
+  ],
+  "training_implementation_revision": "balanced_batches_task_metric_v2",
+  "criterion": "Candidate export for validation-only comparison of the same three trained seeds in float and int8.",
+  "early_stopping": "Patience 8 on minimum command recall + 0.001 times mean command recall; checkpoint ties use lower FA and validation loss.",
+  "config_sha256": "9efd098e9585df988fa7da7467547482e6de867569211f7961adc364b0b5b8c3",
+  "data_audit": {
+    "rows": 20372,
+    "stage": "v1",
+    "counts": {
+      "train": {
+        "dur": 352,
+        "söyle": 338,
+        "bekle": 249,
+        "diğer": 15161,
+        "sessizlik": 2000
+      },
+      "val": {
+        "dur": 40,
+        "söyle": 45,
+        "bekle": 16,
+        "diğer": 1771,
+        "sessizlik": 400
+      }
+    },
+    "issai_rows_without_verified_speaker": 11253,
+    "shared_sentence_count": 452,
+    "known_real_speakers_by_class": {
+      "train": {
+        "dur": 18,
+        "söyle": 18,
+        "bekle": 9,
+        "diğer": 1074,
+        "sessizlik": 706
+      },
+      "val": {
+        "dur": 7,
+        "söyle": 6,
+        "bekle": 4,
+        "diğer": 232,
+        "sessizlik": 139
+      }
+    },
+    "speaker_independence": "not fully verifiable for ISSAI",
+    "registry_scope": "Relies on A supplying a complete exclusion registry; metadata and rules do not replace listening checks.",
+    "manifest_sha256": "d493eef84cec52057601ca1cfa7f339e159f27c35e6c3bd098a9487e606a53e7",
+    "registry_sha256": "e2bdac33fdeff6a0b828500d65beca13bfa664066345b6f3d676defba68d5fa8",
+    "tts_manifest_sha256": "b793495e889f4361f622d337c964d8760f8337b99b7aca3aa2534794dbe5e327",
+    "audio_sha256": "911cc04f17e1e788797f85051a9752204e10f499bb6ce33fb93d378d05ed625d",
+    "purpose": "real_team_data",
+    "unique_audio_label_pairs": 20344,
+    "metadata_sha256": null,
+    "records_sha256": "5efdfdca5577b2b21244a8c176f6c1e1b095bd05d65d72620dac600a006a0c90"
+  },
+  "noise_provenance": {
+    "source": "speech_commands_v0.02_training_background_noise",
+    "license": "CC BY 4.0",
+    "origin": "https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_v0.02.tar.gz",
+    "archive_members": "_background_noise_ only; no test archive",
+    "sha256": {
+      "pink_noise.wav": "b6e038c83fb342e39267d4fe69663f76ef0c1121ff60232e7b79171c00318cd6",
+      "running_tap.wav": "c199c5fd61f5bf9fd57f1c346c8a51c0c035d63d176348dd9f0f7d671d7eb8eb",
+      "exercise_bike.wav": "e453813ed45b2f9f81d5600ec3ac2a5e22d3f2c947fe6f0a3ff1f3d6018c014d",
+      "doing_the_dishes.wav": "099eafcd7c4c266612012b5622b97157042e5288acaf4cbf3dc475814bfcdaa8",
+      "dude_miaowing.wav": "1acd62f115d4c3f9daca9c5ec0c2e0c3e174a2a08be30200003a51de52b288ff",
+      "white_noise.wav": "aa97784fe735002c407aa66efd0e44d87d9d2da97e7a35fc6bac48632be11f2d"
+    },
+    "network_bytes_read": 142602240
+  },
+  "data_records_sha256": "5efdfdca5577b2b21244a8c176f6c1e1b095bd05d65d72620dac600a006a0c90",
+  "validation_accuracy_mean": 0.8624565706110771,
+  "validation_accuracy_std": 0.025176968885239324,
+  "primary_validation_rows": 1631,
+  "primary_validation": "Only A-assigned validation clips with actual speaker identities; ISSAI proxy groups are not treated as speakers.",
+  "tensorflow": "2.20.0",
+  "numpy": "2.2.6",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+}

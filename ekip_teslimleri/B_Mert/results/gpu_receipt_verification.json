@@ -1,0 +1,29 @@
+{
+  "provided_as": "Extracted result directory; no original ZIP CRC claim",
+  "returned_manifest_matches_frozen_private_input": true,
+  "original_manifest_hash_entries": 33,
+  "returned_manifest_entries_rehashed": 16,
+  "all_exported_model_hashes_passed": true,
+  "code_revision": "balanced_batches_task_metric_v2",
+  "GPU_execution": {
+    "tensorflow": "2.20.0",
+    "numpy": "2.2.6",
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "GPU_devices": [
+      "PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')"
+    ],
+    "GPU_details": [
+      {
+        "compute_capability": [
+          7,
+          5
+        ],
+        "device_name": "Tesla T4"
+      }
+    ],
+    "precision": "float32",
+    "purpose": "Same B model and data; execution hardware only."
+  },
+  "new_training_required_for_current_B_validation_targets": false
+}

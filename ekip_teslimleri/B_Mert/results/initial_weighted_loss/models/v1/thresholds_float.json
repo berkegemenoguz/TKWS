@@ -1,0 +1,100 @@
+{
+  "thresholds": {
+    "dur": 0.4610963463783264,
+    "söyle": 0.506475567817688,
+    "bekle": 0.5146723985671997
+  },
+  "validation_report": {
+    "rows": 1631,
+    "accuracy": 0.9258123850398529,
+    "confusion_matrix": [
+      [
+        35,
+        0,
+        0,
+        5,
+        0
+      ],
+      [
+        0,
+        12,
+        0,
+        28,
+        0
+      ],
+      [
+        0,
+        0,
+        7,
+        9,
+        0
+      ],
+      [
+        40,
+        5,
+        5,
+        1218,
+        7
+      ],
+      [
+        1,
+        0,
+        2,
+        19,
+        238
+      ]
+    ],
+    "labels": [
+      "dur",
+      "söyle",
+      "bekle",
+      "diğer",
+      "sessizlik"
+    ],
+    "per_class": [
+      {
+        "label": "dur",
+        "support": 40,
+        "precision": 0.4605263157894737,
+        "recall": 0.875,
+        "f1": 0.603448275862069
+      },
+      {
+        "label": "söyle",
+        "support": 40,
+        "precision": 0.7058823529411765,
+        "recall": 0.3,
+        "f1": 0.42105263157894735
+      },
+      {
+        "label": "bekle",
+        "support": 16,
+        "precision": 0.5,
+        "recall": 0.4375,
+        "f1": 0.4666666666666667
+      },
+      {
+        "label": "diğer",
+        "support": 1275,
+        "precision": 0.9523064894448788,
+        "recall": 0.9552941176470588,
+        "f1": 0.9537979639780737
+      },
+      {
+        "label": "sessizlik",
+        "support": 260,
+        "precision": 0.9714285714285714,
+        "recall": 0.9153846153846154,
+        "f1": 0.9425742574257425
+      }
+    ],
+    "other_false_accept_rate": 0.0392156862745098,
+    "silence_false_accept_rate": 0.011538461538461539,
+    "mean_command_recall": 0.5375,
+    "scope": "A-assigned validation clips only; false accepts per negative clip, not streaming FA/hour."
+  },
+  "acceptance_targets_met": false,
+  "negative_budget_used": 50,
+  "selection": "Validation only; maximize mean command recall under the total other-class false-accept cap. All three command recalls are checked separately.",
+  "live_status": "Threshold proposals only; smoothing, cooldown and live calibration belong to D."
+}

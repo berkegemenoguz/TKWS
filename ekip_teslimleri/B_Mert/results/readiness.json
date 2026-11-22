@@ -1,0 +1,68 @@
+{
+  "state": "B_model_training_and_validation_complete_joint_D_integration_pending",
+  "required_from_A": [],
+  "required_from_C_for_v1": [],
+  "model_quality": "Assigned development-validation targets met in v0 float and v1 float/int8; documented speaker/selection/FA limitations remain.",
+  "live_acceptance": "Unmeasured; shared D integration and physical rehearsal pending.",
+  "training_complete": true,
+  "GPU_training_complete": true,
+  "training_deferred": false,
+  "required_local_setup": [],
+  "real_validation_metrics": [
+    {
+      "stage": "v0",
+      "format": "float",
+      "rows": 1631,
+      "accuracy": 0.9276517473942366,
+      "recall": {
+        "dur": 0.95,
+        "söyle": 0.8,
+        "bekle": 0.875
+      },
+      "other_false_accept_rate": 0.07686274509803921,
+      "targets_met": true
+    },
+    {
+      "stage": "v1",
+      "format": "float",
+      "rows": 1631,
+      "accuracy": 0.9061925199264255,
+      "recall": {
+        "dur": 0.95,
+        "söyle": 0.925,
+        "bekle": 1.0
+      },
+      "other_false_accept_rate": 0.09411764705882353,
+      "targets_met": true
+    },
+    {
+      "stage": "v1",
+      "format": "int8",
+      "rows": 1631,
+      "accuracy": 0.9068056407112202,
+      "recall": {
+        "dur": 0.95,
+        "söyle": 0.975,
+        "bekle": 1.0
+      },
+      "other_false_accept_rate": 0.09254901960784313,
+      "targets_met": true
+    }
+  ],
+  "architecture_parameters": 24453,
+  "architecture_macs_per_window": 20823360,
+  "actual_int8_weight_bytes": 21568,
+  "corpus_preparation_complete": true,
+  "prepared_v0_rows": 18782,
+  "prepared_v1_rows": 20372,
+  "code_revision": "balanced_batches_task_metric_v2",
+  "local_full_validation_file": "results/local_full_validation.json",
+  "remaining_work": [
+    "Shared D application integration, gain/threshold calibration and physical rehearsal.",
+    "Team decision on A speaker exception; unseen-speaker robustness remains unmeasured."
+  ],
+  "tests_passed": 67,
+  "tests_failed": 0,
+  "test_runtime_seconds": 43.52,
+  "test_scope": "Current receipt source and final assembly: 67 software tests. All primary PCM verified separately; full score parity is not claimed."
+}

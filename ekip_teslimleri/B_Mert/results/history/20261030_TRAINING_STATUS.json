@@ -1,0 +1,31 @@
+{
+  "state": "v0_validation_passed_v1_validation_failed_GPU_continuation_blocked",
+  "date": "2026-10-30",
+  "GPU_blocker": {
+    "provider": "Google Colab",
+    "message": "You cannot currently connect to a GPU due to usage limits in Colab.",
+    "observed_in_authorized_Safari_Colab": true,
+    "paid_purchase_performed": false
+  },
+  "completed": [
+    "Prepared exact v0/v1 corpus inputs",
+    "Six balanced GPU seed runs",
+    "v0 validation-task reranking and genuine float export",
+    "v1 float/int8 exports and honest validation reports",
+    "67 software tests for continuation code"
+  ],
+  "pending": [
+    "Three v1 seed runs with task-metric checkpoint selection",
+    "Revalidate new v1 float/int8 exports after GPU access is available",
+    "D application and physical microphone calibration/rehearsal",
+    "Team decision on A speaker exception"
+  ],
+  "v0_selection_scope": "Re-rank three historical loss-selected seed checkpoints; no new v0 training; descriptive baseline.",
+  "v1_included_model_revision": "balanced_systematic_batches_v1",
+  "code_revision": "balanced_batches_task_metric_v2",
+  "code_revision_training_completed": false,
+  "no_test_data_used": true,
+  "private_input_bytes": 756547745,
+  "private_input_sha256": "263a9f769743970ce4b4b77ede462fd55609532a43b2f017b6b7e604f1182f55",
+  "private_input_in_delivery": false
+}

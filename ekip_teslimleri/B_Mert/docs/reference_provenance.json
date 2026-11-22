@@ -1,0 +1,8 @@
+{
+  "repository": "mlcommons/tiny",
+  "commit": "4addd0fa08d216e20637637874e084895f289da4",
+  "file": "benchmark/training/keyword_spotting/keras_model.py",
+  "local_sha256": "0e0a1309cd179b5c235beb31c63c168ac74196fa378de0ed8aba7197826c697d",
+  "origin": "Retained from the Week 4 reference sources supplied for the same project.",
+  "adaptation": "DS-CNN structure retained; five-class log-mel input/head and Keras 3 argument compatibility."
+}

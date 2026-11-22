@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "labels": [
+    "dur",
+    "söyle",
+    "bekle",
+    "diğer",
+    "sessizlik"
+  ],
+  "frontend": {
+    "status": "B-sheet planning fallback; replace only with the team's recorded W5 values",
+    "sample_rate": 16000,
+    "duration_s": 1.0,
+    "window_ms": 25,
+    "hop_ms": 10,
+    "mel_bins": 40,
+    "fft_length": 512,
+    "lower_hz": 20.0,
+    "upper_hz": 7600.0,
+    "log_floor": 1e-12,
+    "input_gain_db": 0.0
+  },
+  "model": {
+    "filters": 64,
+    "blocks": 4,
+    "weight_decay": 0.0001
+  },
+  "training": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "epochs": 60,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "patience": 8,
+    "gain_db": [
+      -45.0,
+      6.0
+    ],
+    "noise_probability": 0.8,
+    "snr_db": [
+      5.0,
+      20.0
+    ],
+    "time_mask_frames": 8,
+    "frequency_mask_bins": 4,
+    "loss_weighting": "class_and_other_subgroup"
+  },
+  "evaluation": {
+    "minimum_command_recall": 0.8,
+    "maximum_other_false_accept_rate": 0.1,
+    "maximum_int8_weight_bytes": 100000
+  },
+  "implementation_defaults": "FFT, mel range, floor, gain, optimizer settings and seeds are explicit implementation defaults, not recorded W5 decisions. The seed set implements the guidebook's three-run rule."
+}

@@ -1,0 +1,12 @@
+/Users/mertkiyar/.matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /var/folders/lw/73ggb9z16_s0_jkj_b9cd3nw0000gn/T/matplotlib-k7qyl9kk because there was an issue with the default path (/Users/mertkiyar/.matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Matplotlib is building the font cache; this may take a moment.
+/private/tmp/tkws-demo-runtime/lib/python3.12/site-packages/tensorflow/lite/python/interpreter.py:457: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+LiteRT and TensorFlow structural-runtime parity passed.

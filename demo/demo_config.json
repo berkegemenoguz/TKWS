@@ -1,0 +1,13 @@
+{
+  "model": null,
+  "bundle": null,
+  "int8": false,
+  "device": "Mikrofon Dizisi",
+  "commands": null,
+  "threshold": null,
+  "gate": -65.0,
+  "gain_db": 0.0,
+  "dc": "auto",
+  "log": "rehearsal_log.csv",
+  "smooth": 2
+}

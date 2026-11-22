@@ -1,0 +1,9 @@
+{
+  "purpose": "Generated non-speech throughput/parity check, not recognition quality.",
+  "frontend_CPU_GPU_max_abs_difference": 7.152557373046875e-06,
+  "frontend_parity_passed": true,
+  "mean_augmented_batch_seconds": 0.028725109600054567,
+  "model_variable_device": "/job:localhost/replica:0/task:0/device:GPU:0",
+  "no_diagnostic_weights_saved": true,
+  "evidence": "Observed in the authorized Safari Colab session; runtime result copy pending."
+}

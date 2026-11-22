@@ -1,0 +1,16 @@
+{
+  "common_voice": {
+    "dataset_id": "cmu5wkah500c2o10719lem8m8",
+    "release": "cv-corpus-27.0-2026-09-11",
+    "size_bytes": 2992390702,
+    "sha256": "10becdc2fb112f8cf7ffd983e269dd2013aef5cb3f747b7e5f455146a21d6c8e",
+    "dataset_page": "https://mozilladatacollective.com/datasets/cmu5wkah500c2o10719lem8m8"
+  },
+  "issai": {
+    "url": "https://huggingface.co/datasets/issai/Turkish_Speech_Corpus/resolve/main/ISSAI_TSC_218.tar.gz",
+    "size_bytes": 21366175820
+  },
+  "a_cutter_sha256": "e20b07da456213e35322caeec6c87f2cb1bc87137794554b8a2e2895288b742d",
+  "maximum_member_bytes": 67108864,
+  "note": "Archive identities follow A Week 4 download report. API metadata is checked before streaming CV; a partial stream does not verify the full archive SHA256."
+}

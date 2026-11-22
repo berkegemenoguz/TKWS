@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-30",
+  "MDC_access": "verified",
+  "dataset_id": "cmu5wkah500c2o10719lem8m8",
+  "archive_size_bytes": 2992390702,
+  "API_checksum_matches_A_record": true,
+  "key_material_in_report": false,
+  "signed_URL_in_report": false,
+  "TF_NUM_INTRAOP_THREADS": 4,
+  "TF_NUM_INTEROP_THREADS": 1,
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "scope": "Same model/config, local execution concurrency only. Real corpus streaming/training execution started; success is not yet claimed."
+}

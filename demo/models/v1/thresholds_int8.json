@@ -1,0 +1,100 @@
+{
+  "thresholds": {
+    "dur": 0.9,
+    "söyle": 0.65,
+    "bekle": 0.8
+  },
+  "validation_report": {
+    "rows": 1631,
+    "accuracy": 0.9068056407112202,
+    "confusion_matrix": [
+      [
+        38,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        39,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        16,
+        0,
+        0
+      ],
+      [
+        41,
+        62,
+        15,
+        1148,
+        9
+      ],
+      [
+        4,
+        0,
+        0,
+        18,
+        238
+      ]
+    ],
+    "labels": [
+      "dur",
+      "söyle",
+      "bekle",
+      "diğer",
+      "sessizlik"
+    ],
+    "per_class": [
+      {
+        "label": "dur",
+        "support": 40,
+        "precision": 0.4578313253012048,
+        "recall": 0.95,
+        "f1": 0.6178861788617885
+      },
+      {
+        "label": "söyle",
+        "support": 40,
+        "precision": 0.38613861386138615,
+        "recall": 0.975,
+        "f1": 0.5531914893617021
+      },
+      {
+        "label": "bekle",
+        "support": 16,
+        "precision": 0.5161290322580645,
+        "recall": 1.0,
+        "f1": 0.6808510638297872
+      },
+      {
+        "label": "diğer",
+        "support": 1275,
+        "precision": 0.9820359281437125,
+        "recall": 0.9003921568627451,
+        "f1": 0.939443535188216
+      },
+      {
+        "label": "sessizlik",
+        "support": 260,
+        "precision": 0.9635627530364372,
+        "recall": 0.9153846153846154,
+        "f1": 0.9388560157790927
+      }
+    ],
+    "other_false_accept_rate": 0.09254901960784313,
+    "silence_false_accept_rate": 0.015384615384615385,
+    "mean_command_recall": 0.975,
+    "scope": "A-assigned validation clips only; false accepts per negative clip, not streaming FA/hour."
+  },
+  "acceptance_targets_met": true,
+  "negative_budget_used": 118,
+  "selection": "Validation only; first satisfy every command recall target when feasible under the shared other-class false-accept cap, then maximize mean recall and minimize false accepts. If infeasible, report the best mean-recall proposal as failed.",
+  "live_status": "Threshold proposals only; smoothing, cooldown and live calibration belong to D."
+}

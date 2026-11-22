@@ -1,0 +1,13 @@
+{
+  "method": "Equal total loss weight per class, then per other-class subgroup; training only.",
+  "rows": 16510,
+  "mean_weight": 1.0,
+  "class_weight_totals": {
+    "dur": 3301.99951171875,
+    "söyle": 3302.0,
+    "bekle": 3302.0,
+    "diğer": 3302.0,
+    "sessizlik": 3302.00048828125
+  },
+  "validation": "Original assigned rows and unweighted metrics are unchanged."
+}

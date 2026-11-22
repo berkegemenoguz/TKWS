@@ -1,0 +1,13 @@
+TKWS CANLI DEMO - HIZLI KURULUM (Windows, Python 3.12 64-bit)
+
+INTERNETI OLAN PC'DE (bir kez):
+  1_internetli_pc_paketleri_indir.bat  -> "wheelhouse" klasoru olusur.
+Tum klasoru (demo.py, tkws_demo, models, wheelhouse, bu dosyalar) demo bilgisayarina kopyala.
+
+DEMO PC'DE (internet gerekmez):
+  2_demo_pc_kur_internetsiz.bat        -> ortami kurar ve kontrol.py calistirir.
+  run_demo.bat                          -> demoyu baslatir (final model: models\v1 int8).
+
+Mikrofon ayari (Windows): Ayarlar > Ses > Giris > mikrofon > "Ses iyilestirmelerini" KAPAT,
+gurultu bastirma / yankı engelleme KAPALI. Windows guncellemelerini demo gunu duraklat.
+Prova: 1/2/3 = komut dene, 0 = sessiz bekleme, U = iptal, Q = cik. Sonuclar rehearsal_log.csv'de.

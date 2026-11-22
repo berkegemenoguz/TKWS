@@ -1,0 +1,48 @@
+{
+  "rows": 20372,
+  "stage": "v1",
+  "counts": {
+    "train": {
+      "dur": 352,
+      "söyle": 338,
+      "bekle": 249,
+      "diğer": 15161,
+      "sessizlik": 2000
+    },
+    "val": {
+      "dur": 40,
+      "söyle": 45,
+      "bekle": 16,
+      "diğer": 1771,
+      "sessizlik": 400
+    }
+  },
+  "issai_rows_without_verified_speaker": 11253,
+  "shared_sentence_count": 452,
+  "known_real_speakers_by_class": {
+    "train": {
+      "dur": 18,
+      "söyle": 18,
+      "bekle": 9,
+      "diğer": 1074,
+      "sessizlik": 706
+    },
+    "val": {
+      "dur": 7,
+      "söyle": 6,
+      "bekle": 4,
+      "diğer": 232,
+      "sessizlik": 139
+    }
+  },
+  "speaker_independence": "not fully verifiable for ISSAI",
+  "registry_scope": "Relies on A supplying a complete exclusion registry; metadata and rules do not replace listening checks.",
+  "manifest_sha256": "d493eef84cec52057601ca1cfa7f339e159f27c35e6c3bd098a9487e606a53e7",
+  "registry_sha256": "e2bdac33fdeff6a0b828500d65beca13bfa664066345b6f3d676defba68d5fa8",
+  "tts_manifest_sha256": "b793495e889f4361f622d337c964d8760f8337b99b7aca3aa2534794dbe5e327",
+  "audio_sha256": "911cc04f17e1e788797f85051a9752204e10f499bb6ce33fb93d378d05ed625d",
+  "purpose": "real_team_data",
+  "unique_audio_label_pairs": 20344,
+  "metadata_sha256": null,
+  "records_sha256": "5efdfdca5577b2b21244a8c176f6c1e1b095bd05d65d72620dac600a006a0c90"
+}

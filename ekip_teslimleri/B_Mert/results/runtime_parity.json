@@ -1,0 +1,13 @@
+{
+  "purpose": "non_speech_technical_fixture_only",
+  "tensorflow": "2.20.0",
+  "ai_edge_litert": "2.3.0",
+  "max_probability_difference": {
+    "float": 0.0,
+    "int8": 0.0
+  },
+  "samples_timed": 30,
+  "pc_component_mean_ms": 3.3371763032240174,
+  "pc_component_p95_ms": 3.4943374805152416,
+  "timing_scope": "One shared log-mel frontend plus int8 classifier call on this PC, after five warmups. Excludes microphone, rolling-window wait, smoothing, cooldown and GUI; not live-demo or board latency."
+}

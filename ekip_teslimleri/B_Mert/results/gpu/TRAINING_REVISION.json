@@ -1,0 +1,19 @@
+{
+  "id": "balanced_batches_task_metric_v2",
+  "reason": "Loss-selected checkpoints failed fixed per-command recall targets. Select checkpoints using the prescribed validation task.",
+  "preserved": [
+    "DS-CNN architecture and frontend",
+    "Original prepared PCM, metadata, speakers and splits",
+    "Seeds 42/43/44, batch 32, Adam .001, max60, patience8, float32",
+    "Original class/subgroup weighted objective and balanced batches",
+    "Recall >=80% for each command and shared other FA <=10%",
+    "No held-out/test access"
+  ],
+  "changes": [
+    "v1 checkpoint/early stopping uses minimum command recall then mean under fixed FA cap",
+    "Threshold DP prefers all-command feasibility when possible",
+    "All three v1 seeds compared in float and int8 on primary validation only",
+    "Historical v0 three loss-selected checkpoints re-ranked; descriptive baseline, not controlled ablation"
+  ],
+  "software_tests": "67 passed in24.63s"
+}

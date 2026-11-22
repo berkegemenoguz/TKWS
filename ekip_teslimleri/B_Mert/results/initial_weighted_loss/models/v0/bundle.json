@@ -1,0 +1,169 @@
+{
+  "stage": "v0",
+  "labels": [
+    "dur",
+    "söyle",
+    "bekle",
+    "diğer",
+    "sessizlik"
+  ],
+  "float_model": "model_float.tflite",
+  "int8_model": null,
+  "config": {
+    "schema_version": 1,
+    "labels": [
+      "dur",
+      "söyle",
+      "bekle",
+      "diğer",
+      "sessizlik"
+    ],
+    "frontend": {
+      "status": "B-sheet planning fallback; replace only with the team's recorded W5 values",
+      "sample_rate": 16000,
+      "duration_s": 1.0,
+      "window_ms": 25,
+      "hop_ms": 10,
+      "mel_bins": 40,
+      "fft_length": 512,
+      "lower_hz": 20.0,
+      "upper_hz": 7600.0,
+      "log_floor": 1e-12,
+      "input_gain_db": 0.0
+    },
+    "model": {
+      "filters": 64,
+      "blocks": 4,
+      "weight_decay": 0.0001
+    },
+    "training": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "epochs": 60,
+      "batch_size": 32,
+      "learning_rate": 0.001,
+      "patience": 8,
+      "gain_db": [
+        -45.0,
+        6.0
+      ],
+      "noise_probability": 0.8,
+      "snr_db": [
+        5.0,
+        20.0
+      ],
+      "time_mask_frames": 8,
+      "frequency_mask_bins": 4,
+      "loss_weighting": "class_and_other_subgroup"
+    },
+    "evaluation": {
+      "minimum_command_recall": 0.8,
+      "maximum_other_false_accept_rate": 0.1,
+      "maximum_int8_weight_bytes": 100000
+    },
+    "implementation_defaults": "FFT, mel range, floor, gain, optimizer settings and seeds are explicit implementation defaults, not recorded W5 decisions. The seed set implements the guidebook's three-run rule."
+  },
+  "config_sha256": "9efd098e9585df988fa7da7467547482e6de867569211f7961adc364b0b5b8c3",
+  "selection": {
+    "stage": "v0",
+    "selected": {
+      "seed": 42,
+      "validation_loss": 0.3298373520374298,
+      "epochs_run": 21,
+      "best_epoch": 13,
+      "accuracy": 0.8835070508890251
+    },
+    "all_seeds": [
+      {
+        "seed": 42,
+        "validation_loss": 0.3298373520374298,
+        "epochs_run": 21,
+        "best_epoch": 13,
+        "accuracy": 0.8835070508890251
+      },
+      {
+        "seed": 43,
+        "validation_loss": 1.007684350013733,
+        "epochs_run": 13,
+        "best_epoch": 5,
+        "accuracy": 0.5389331698344574
+      },
+      {
+        "seed": 44,
+        "validation_loss": 0.3758452832698822,
+        "epochs_run": 22,
+        "best_epoch": 14,
+        "accuracy": 0.8755364806866953
+      }
+    ],
+    "criterion": "Lowest validation loss among the same fixed architecture's three seeds.",
+    "config_sha256": "9efd098e9585df988fa7da7467547482e6de867569211f7961adc364b0b5b8c3",
+    "data_audit": {
+      "rows": 18782,
+      "stage": "v0",
+      "counts": {
+        "train": {
+          "dur": 152,
+          "söyle": 138,
+          "bekle": 49,
+          "diğer": 14171,
+          "sessizlik": 2000
+        },
+        "val": {
+          "dur": 40,
+          "söyle": 45,
+          "bekle": 16,
+          "diğer": 1771,
+          "sessizlik": 400
+        }
+      },
+      "issai_rows_without_verified_speaker": 11253,
+      "shared_sentence_count": 452,
+      "known_real_speakers_by_class": {
+        "train": {
+          "dur": 18,
+          "söyle": 18,
+          "bekle": 9,
+          "diğer": 1074,
+          "sessizlik": 706
+        },
+        "val": {
+          "dur": 7,
+          "söyle": 6,
+          "bekle": 4,
+          "diğer": 232,
+          "sessizlik": 139
+        }
+      },
+      "speaker_independence": "not fully verifiable for ISSAI",
+      "registry_scope": "Relies on A supplying a complete exclusion registry; metadata and rules do not replace listening checks.",
+      "manifest_sha256": "d493eef84cec52057601ca1cfa7f339e159f27c35e6c3bd098a9487e606a53e7",
+      "registry_sha256": "e2bdac33fdeff6a0b828500d65beca13bfa664066345b6f3d676defba68d5fa8",
+      "tts_manifest_sha256": null,
+      "audio_sha256": "6edfec3e454eabb8502fb7b891fed57c3b779a7011e33e7b41fa42e7e265cf96",
+      "purpose": "real_team_data",
+      "unique_audio_label_pairs": 18754,
+      "metadata_sha256": null,
+      "records_sha256": "bd8e68afa6554b5a878b5463b7e4152c8f992998befd89bc8008f778ec5e6ae6"
+    },
+    "noise_provenance": null,
+    "data_records_sha256": "bd8e68afa6554b5a878b5463b7e4152c8f992998befd89bc8008f778ec5e6ae6",
+    "validation_accuracy_mean": 0.7659922338033925,
+    "validation_accuracy_std": 0.16058797463316762,
+    "primary_validation_rows": 1631,
+    "primary_validation": "Only A-assigned validation clips with actual speaker identities; ISSAI proxy groups are not treated as speakers.",
+    "tensorflow": "2.20.0",
+    "numpy": "2.2.6",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+  },
+  "model_sha256": {
+    "model_float.tflite": "a5f09bb95c4dd75fb3db4d1e8a1a4813f487558e36ff575882a6b7c762658771"
+  },
+  "acceptance_status": "validation_targets_not_met",
+  "frontend_module": "tkws_demo.frontend.LogMelFrontend",
+  "speaker_independence": "not fully verifiable for ISSAI",
+  "live_calibration_status": "pending joint session with D"
+}

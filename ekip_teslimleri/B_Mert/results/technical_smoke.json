@@ -1,0 +1,117 @@
+{
+  "purpose": "technical_non_speech_fixture_only",
+  "training_batch_executed": true,
+  "float_and_full_int8_inference_executed": true,
+  "frontend_shape": [
+    98,
+    40,
+    1
+  ],
+  "cost": {
+    "parameters_total": 24453,
+    "parameters_trainable": 23301,
+    "macs_per_window": 20823360,
+    "layers": [
+      {
+        "layer": "stem",
+        "type": "Conv2D",
+        "macs": 2508800
+      },
+      {
+        "layer": "dw_0",
+        "type": "DepthwiseConv2D",
+        "macs": 564480
+      },
+      {
+        "layer": "pw_0",
+        "type": "Conv2D",
+        "macs": 4014080
+      },
+      {
+        "layer": "dw_1",
+        "type": "DepthwiseConv2D",
+        "macs": 564480
+      },
+      {
+        "layer": "pw_1",
+        "type": "Conv2D",
+        "macs": 4014080
+      },
+      {
+        "layer": "dw_2",
+        "type": "DepthwiseConv2D",
+        "macs": 564480
+      },
+      {
+        "layer": "pw_2",
+        "type": "Conv2D",
+        "macs": 4014080
+      },
+      {
+        "layer": "dw_3",
+        "type": "DepthwiseConv2D",
+        "macs": 564480
+      },
+      {
+        "layer": "pw_3",
+        "type": "Conv2D",
+        "macs": 4014080
+      },
+      {
+        "layer": "classes",
+        "type": "Dense",
+        "macs": 320
+      }
+    ],
+    "scope": "Batch 1 conv/depthwise/dense MACs; excludes frontend, BN, activations and buffering. Peak RAM and board latency remain unmeasured."
+  },
+  "converted_structure": {
+    "int8_weight_bytes": 21568,
+    "tflite_file_bytes": 47536,
+    "operator_codes": [
+      1,
+      3,
+      4,
+      9,
+      22,
+      25,
+      45,
+      77,
+      83
+    ],
+    "scope": "Weight buffers only; excludes biases, activations, metadata and board runtime."
+  },
+  "io": {
+    "float": {
+      "input_shape": [
+        1,
+        98,
+        40,
+        1
+      ],
+      "output_shape": [
+        1,
+        5
+      ],
+      "input_dtype": "<class 'numpy.float32'>",
+      "output_dtype": "<class 'numpy.float32'>"
+    },
+    "int8": {
+      "input_shape": [
+        1,
+        98,
+        40,
+        1
+      ],
+      "output_shape": [
+        1,
+        5
+      ],
+      "input_dtype": "<class 'numpy.int8'>",
+      "output_dtype": "<class 'numpy.int8'>"
+    }
+  },
+  "tensorflow": "2.20.0",
+  "numpy": "2.2.6",
+  "limitations": "No Turkish corpus or TTS was used. These artifacts and measurements establish software compatibility only; no accuracy, recall, false-accept or board-RAM claim is made."
+}

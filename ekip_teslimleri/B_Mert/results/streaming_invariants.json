@@ -1,0 +1,42 @@
+{
+  "config/demo.json": {
+    "sha256": "62b55b0ef3ed3077614887331f746a2580ebec965916622fc0b9592d756af038",
+    "unchanged_from_integrated_handoff": true
+  },
+  "tkws_demo/frontend.py": {
+    "sha256": "0fece36fa371e83f974855daca2c1e8abc027219c1fafc400f91b77fe0301201",
+    "unchanged_from_integrated_handoff": true
+  },
+  "tkws_demo/model.py": {
+    "sha256": "1c4c60f4246147c1f1601fb749ccf1135501dedf6644a01b6dcb496b0efc2a34",
+    "unchanged_from_integrated_handoff": true
+  },
+  "tkws_demo/metrics.py": {
+    "sha256": "9d715198cbc82ff5ac151a4ace9a222700a22cecef4274ba5a234613fbaa0098",
+    "unchanged_from_integrated_handoff": true
+  },
+  "tkws_demo/runtime.py": {
+    "sha256": "82a2fb56ee56f9ac0ff9869ba28a9a2f1d0b261115bc81e0ca09e7fda1c893d9",
+    "unchanged_from_integrated_handoff": true
+  },
+  "tkws_demo/workflow.py": {
+    "algorithm_AST_unchanged_after_removing_runtime_defer_guard": true,
+    "runtime_only_change": "An explicit local defer_training marker prevents an unintended long CPU run."
+  },
+  "tkws_demo/data.py": {
+    "sha256": "da073d86ee0b78546930948d5d119b04a075fa03977adb5d0c3a1e75f006aadb",
+    "unchanged_from_integrated_handoff": true
+  },
+  "data/manifest.csv": {
+    "sha256": "eb286b001ff8de6c8db538f91d856722de83aa849c0bab50847afd7065679021",
+    "unchanged_from_integrated_handoff": true
+  },
+  "data/split_registry.json": {
+    "sha256": "e2bdac33fdeff6a0b828500d65beca13bfa664066345b6f3d676defba68d5fa8",
+    "unchanged_from_integrated_handoff": true
+  },
+  "data/tts_manifest.csv": {
+    "sha256": "09750902f440f16d7d575e7cd80fa8d0546f41c423fbb051fd307355a9bdd936",
+    "unchanged_from_integrated_handoff": true
+  }
+}

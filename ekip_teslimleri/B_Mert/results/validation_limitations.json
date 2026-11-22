@@ -1,0 +1,564 @@
+{
+  "metadata_leakage_checks": {
+    "known_real_speaker_overlap": 0,
+    "clip_id_overlap": 0,
+    "original_recording_overlap": 0,
+    "TTS_outside_train": 0,
+    "unrecognized_partition_rows": 0,
+    "scope": "Assigned metadata only. Unknown ISSAI speakers cannot be certified speaker-independent. A split exception remains unresolved.",
+    "quantization_calibration_train_only": true
+  },
+  "primary_command_clips": 96,
+  "dominant_speaker_command_clips": 80,
+  "dominant_speaker_command_fraction": 0.8333333333333334,
+  "dominant_speaker_by_command": {
+    "dur": 32,
+    "söyle": 35,
+    "bekle": 13
+  },
+  "command_totals": {
+    "dur": 40,
+    "söyle": 40,
+    "bekle": 16
+  },
+  "primary_command_distinct_speakers": 15,
+  "selected_seed": 44,
+  "formats": {
+    "float": {
+      "illustrative_clip_level_Wilson_95": {
+        "dur": {
+          "correct": 38,
+          "total": 40,
+          "lower": 0.8349612263085903,
+          "upper": 0.9861793326138516
+        },
+        "söyle": {
+          "correct": 37,
+          "total": 40,
+          "lower": 0.8013576647568946,
+          "upper": 0.9741639742254119
+        },
+        "bekle": {
+          "correct": 16,
+          "total": 16,
+          "lower": 0.8063923194655637,
+          "upper": 1.0000000000000002
+        }
+      },
+      "FA_numerator": 120,
+      "FA_denominator": 1275,
+      "FA_budget": 127,
+      "remaining_FA_budget": 7,
+      "raw_argmax_FA_numerator": 153,
+      "FA_predicted_command": {
+        "dur": 42,
+        "söyle": 64,
+        "bekle": 14
+      },
+      "FA_subgroups": {
+        "G4a_durum": {
+          "false_accepts": 4,
+          "total": 128,
+          "rate": 0.03125
+        },
+        "rastgele": {
+          "false_accepts": 72,
+          "total": 520,
+          "rate": 0.13846153846153847
+        },
+        "G3": {
+          "false_accepts": 43,
+          "total": 595,
+          "rate": 0.07226890756302522
+        },
+        "G4a_durdur": {
+          "false_accepts": 0,
+          "total": 12,
+          "rate": 0.0
+        },
+        "G2": {
+          "false_accepts": 1,
+          "total": 20,
+          "rate": 0.05
+        }
+      },
+      "other_speaker_commands_correct": 16,
+      "other_speaker_commands_total": 16
+    },
+    "int8": {
+      "illustrative_clip_level_Wilson_95": {
+        "dur": {
+          "correct": 38,
+          "total": 40,
+          "lower": 0.8349612263085903,
+          "upper": 0.9861793326138516
+        },
+        "söyle": {
+          "correct": 39,
+          "total": 40,
+          "lower": 0.8711863103652591,
+          "upper": 0.9955731684973186
+        },
+        "bekle": {
+          "correct": 16,
+          "total": 16,
+          "lower": 0.8063923194655637,
+          "upper": 1.0000000000000002
+        }
+      },
+      "FA_numerator": 118,
+      "FA_denominator": 1275,
+      "FA_budget": 127,
+      "remaining_FA_budget": 9,
+      "raw_argmax_FA_numerator": 156,
+      "FA_predicted_command": {
+        "dur": 41,
+        "söyle": 62,
+        "bekle": 15
+      },
+      "FA_subgroups": {
+        "G4a_durum": {
+          "false_accepts": 4,
+          "total": 128,
+          "rate": 0.03125
+        },
+        "rastgele": {
+          "false_accepts": 71,
+          "total": 520,
+          "rate": 0.13653846153846153
+        },
+        "G3": {
+          "false_accepts": 42,
+          "total": 595,
+          "rate": 0.07058823529411765
+        },
+        "G4a_durdur": {
+          "false_accepts": 0,
+          "total": 12,
+          "rate": 0.0
+        },
+        "G2": {
+          "false_accepts": 1,
+          "total": 20,
+          "rate": 0.05
+        }
+      },
+      "other_speaker_commands_correct": 16,
+      "other_speaker_commands_total": 16
+    }
+  },
+  "stability": {
+    "42": {
+      "epochs_run": 13,
+      "selected_epoch": 5,
+      "passing_epochs": 1,
+      "epoch_minimum_command_recall": [
+        {
+          "epoch": 1,
+          "recall": 0.0
+        },
+        {
+          "epoch": 2,
+          "recall": 0.25
+        },
+        {
+          "epoch": 3,
+          "recall": 0.6875
+        },
+        {
+          "epoch": 4,
+          "recall": 0.75
+        },
+        {
+          "epoch": 5,
+          "recall": 0.875
+        },
+        {
+          "epoch": 6,
+          "recall": 0.25
+        },
+        {
+          "epoch": 7,
+          "recall": 0.625
+        },
+        {
+          "epoch": 8,
+          "recall": 0.6875
+        },
+        {
+          "epoch": 9,
+          "recall": 0.25
+        },
+        {
+          "epoch": 10,
+          "recall": 0.5625
+        },
+        {
+          "epoch": 11,
+          "recall": 0.625
+        },
+        {
+          "epoch": 12,
+          "recall": 0.3125
+        },
+        {
+          "epoch": 13,
+          "recall": 0.6875
+        }
+      ]
+    },
+    "43": {
+      "epochs_run": 24,
+      "selected_epoch": 16,
+      "passing_epochs": 7,
+      "epoch_minimum_command_recall": [
+        {
+          "epoch": 1,
+          "recall": 0.0
+        },
+        {
+          "epoch": 2,
+          "recall": 0.05
+        },
+        {
+          "epoch": 3,
+          "recall": 0.6
+        },
+        {
+          "epoch": 4,
+          "recall": 0.65
+        },
+        {
+          "epoch": 5,
+          "recall": 0.625
+        },
+        {
+          "epoch": 6,
+          "recall": 0.5625
+        },
+        {
+          "epoch": 7,
+          "recall": 0.75
+        },
+        {
+          "epoch": 8,
+          "recall": 0.6875
+        },
+        {
+          "epoch": 9,
+          "recall": 0.8125
+        },
+        {
+          "epoch": 10,
+          "recall": 0.45
+        },
+        {
+          "epoch": 11,
+          "recall": 0.5
+        },
+        {
+          "epoch": 12,
+          "recall": 0.875
+        },
+        {
+          "epoch": 13,
+          "recall": 0.8125
+        },
+        {
+          "epoch": 14,
+          "recall": 0.6875
+        },
+        {
+          "epoch": 15,
+          "recall": 0.625
+        },
+        {
+          "epoch": 16,
+          "recall": 0.9
+        },
+        {
+          "epoch": 17,
+          "recall": 0.775
+        },
+        {
+          "epoch": 18,
+          "recall": 0.625
+        },
+        {
+          "epoch": 19,
+          "recall": 0.375
+        },
+        {
+          "epoch": 20,
+          "recall": 0.825
+        },
+        {
+          "epoch": 21,
+          "recall": 0.875
+        },
+        {
+          "epoch": 22,
+          "recall": 0.5
+        },
+        {
+          "epoch": 23,
+          "recall": 0.375
+        },
+        {
+          "epoch": 24,
+          "recall": 0.875
+        }
+      ]
+    },
+    "44": {
+      "epochs_run": 25,
+      "selected_epoch": 17,
+      "passing_epochs": 5,
+      "epoch_minimum_command_recall": [
+        {
+          "epoch": 1,
+          "recall": 0.175
+        },
+        {
+          "epoch": 2,
+          "recall": 0.375
+        },
+        {
+          "epoch": 3,
+          "recall": 0.575
+        },
+        {
+          "epoch": 4,
+          "recall": 0.75
+        },
+        {
+          "epoch": 5,
+          "recall": 0.05
+        },
+        {
+          "epoch": 6,
+          "recall": 0.675
+        },
+        {
+          "epoch": 7,
+          "recall": 0.8
+        },
+        {
+          "epoch": 8,
+          "recall": 0.75
+        },
+        {
+          "epoch": 9,
+          "recall": 0.625
+        },
+        {
+          "epoch": 10,
+          "recall": 0.75
+        },
+        {
+          "epoch": 11,
+          "recall": 0.8
+        },
+        {
+          "epoch": 12,
+          "recall": 0.7
+        },
+        {
+          "epoch": 13,
+          "recall": 0.625
+        },
+        {
+          "epoch": 14,
+          "recall": 0.125
+        },
+        {
+          "epoch": 15,
+          "recall": 0.625
+        },
+        {
+          "epoch": 16,
+          "recall": 0.625
+        },
+        {
+          "epoch": 17,
+          "recall": 0.925
+        },
+        {
+          "epoch": 18,
+          "recall": 0.5625
+        },
+        {
+          "epoch": 19,
+          "recall": 0.825
+        },
+        {
+          "epoch": 20,
+          "recall": 0.875
+        },
+        {
+          "epoch": 21,
+          "recall": 0.75
+        },
+        {
+          "epoch": 22,
+          "recall": 0.5
+        },
+        {
+          "epoch": 23,
+          "recall": 0.75
+        },
+        {
+          "epoch": 24,
+          "recall": 0.6875
+        },
+        {
+          "epoch": 25,
+          "recall": 0.625
+        }
+      ]
+    }
+  },
+  "seed_comparisons": [
+    {
+      "seed": 42,
+      "all_formats_passed": true,
+      "float_recalls": [
+        0.95,
+        0.875,
+        0.875
+      ],
+      "int8_recalls": [
+        0.95,
+        0.85,
+        0.9375
+      ],
+      "float_FA": 0.09490196078431372,
+      "int8_FA": 0.0996078431372549
+    },
+    {
+      "seed": 43,
+      "all_formats_passed": true,
+      "float_recalls": [
+        0.975,
+        0.9,
+        0.9375
+      ],
+      "int8_recalls": [
+        0.975,
+        0.9,
+        0.9375
+      ],
+      "float_FA": 0.09176470588235294,
+      "int8_FA": 0.09647058823529411
+    },
+    {
+      "seed": 44,
+      "all_formats_passed": true,
+      "float_recalls": [
+        0.95,
+        0.925,
+        1.0
+      ],
+      "int8_recalls": [
+        0.95,
+        0.975,
+        1.0
+      ],
+      "float_FA": 0.09411764705882353,
+      "int8_FA": 0.09254901960784313
+    }
+  ],
+  "secondary_speaker_unverified_diagnostic": {
+    "rows": 641,
+    "accuracy": 0.8627145085803433,
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        11,
+        33,
+        9,
+        437,
+        6
+      ],
+      [
+        7,
+        2,
+        0,
+        20,
+        111
+      ]
+    ],
+    "labels": [
+      "dur",
+      "söyle",
+      "bekle",
+      "diğer",
+      "sessizlik"
+    ],
+    "per_class": [
+      {
+        "label": "dur",
+        "support": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "label": "söyle",
+        "support": 5,
+        "precision": 0.125,
+        "recall": 1.0,
+        "f1": 0.2222222222222222
+      },
+      {
+        "label": "bekle",
+        "support": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "label": "diğer",
+        "support": 496,
+        "precision": 0.9562363238512035,
+        "recall": 0.8810483870967742,
+        "f1": 0.9171038824763904
+      },
+      {
+        "label": "sessizlik",
+        "support": 140,
+        "precision": 0.9487179487179487,
+        "recall": 0.7928571428571428,
+        "f1": 0.8638132295719843
+      }
+    ],
+    "other_false_accept_rate": 0.10685483870967742,
+    "silence_false_accept_rate": 0.06428571428571428,
+    "mean_command_recall": null,
+    "scope": "A-assigned validation clips only; false accepts per negative clip, not streaming FA/hour.",
+    "used_for_selection_or_thresholds": false
+  },
+  "previous_v1_secondary_FA": 0.05443548387096774,
+  "confidence_interval_scope": "Illustrative per-clip Wilson intervals assume independent trials. Speaker clustering, checkpoint/seed selection and threshold reuse invalidate a generalization-confidence interpretation. No statistical guarantee of >=80% on unseen speakers is claimed.",
+  "selection_scope": "Same development validation used across epochs, seeds and thresholds; optimistic selection is possible. No new split or threshold change made during this audit."
+}
