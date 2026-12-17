@@ -1,0 +1,13 @@
+TKWS LIVE DEMO - QUICK SETUP (Windows, Python 3.12 64-bit)
+
+ON A PC WITH INTERNET ACCESS (once):
+  1_download_packages_online_pc.bat  -> creates the "wheelhouse" folder.
+Copy the whole folder (demo.py, tkws_demo, models, wheelhouse, these files) to the demo computer.
+
+ON THE DEMO PC (no internet needed):
+  2_install_offline_demo_pc.bat      -> sets up the environment and runs check_setup.py.
+  run_demo.bat                       -> starts the demo (final model: models\v1 int8).
+
+Microphone settings (Windows): Settings > Sound > Input > microphone > turn "Audio enhancements" OFF,
+noise suppression / echo cancellation OFF. Pause Windows updates on demo day.
+Rehearsal: 1/2/3 = try a command, 0 = silent wait, U = cancel, Q = quit. Results go to rehearsal_log.csv.

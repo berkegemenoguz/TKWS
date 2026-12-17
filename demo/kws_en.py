@@ -1,9 +1,9 @@
-"""Adim 2: Ingilizce referans model (kws_ref_model.tflite) ile TEK 1 sn'lik pencereyi siniflandir.
-Onuctan modele: get_dataset.py'deki MFCC tarifi birebir (TensorFlow ops).
+"""Step 2: classify ONE 1 s window with the English reference model (kws_ref_model.tflite).
+Front end to model: exactly the MFCC recipe of get_dataset.py (TensorFlow ops).
 
-Kullanim:
+Usage:
   python kws_en.py --model kws_ref_model.tflite --mic --device 1
-  python kws_en.py --model kws_ref_model.tflite --wav ornek.wav
+  python kws_en.py --model kws_ref_model.tflite --wav example.wav
 """
 import argparse, time
 import numpy as np
@@ -13,12 +13,12 @@ import scipy.fft
 SR = 16000
 LABELS = ["Down", "Go", "Left", "No", "Off", "On", "Right",
           "Stop", "Up", "Yes", "Silence", "Unknown"]
-# get_dataset.py / MLPerf Tiny KWS ayarlari: 30 ms pencere, 20 ms adim, 40 mel, 10 MFCC, 49 cerceve
+# get_dataset.py / MLPerf Tiny KWS settings: 30 ms window, 20 ms step, 40 mel, 10 MFCC, 49 frames
 WIN, STRIDE, N_MEL, N_MFCC, N_FRAMES = 480, 320, 40, 10, 49
 
 
 def _mel_matrix(n_bins, sr, lo, hi, n_mel):
-    """tf.signal.linear_to_mel_weight_matrix ile ayni (HTK mel, DC bandi atlanir)."""
+    """Same as tf.signal.linear_to_mel_weight_matrix (HTK mel; the DC bin is skipped)."""
     hz2mel = lambda f: 1127.0 * np.log(1.0 + f / 700.0)
     lin_mel = hz2mel(np.linspace(0, sr / 2, n_bins)[1:])
     edges = np.linspace(hz2mel(lo), hz2mel(hi), n_mel + 2)
@@ -28,23 +28,23 @@ def _mel_matrix(n_bins, sr, lo, hi, n_mel):
     return np.pad(w, ((1, 0), (0, 0)))
 
 _MEL = _mel_matrix(257, SR, 20.0, 4000.0, N_MEL)
-_HANN = 0.5 - 0.5 * np.cos(2 * np.pi * np.arange(WIN) / WIN)   # periyodik Hann (TF gibi)
+_HANN = 0.5 - 0.5 * np.cos(2 * np.pi * np.arange(WIN) / WIN)   # periodic Hann (as in TF)
 _IDX = np.arange(WIN)[None] + STRIDE * np.arange(N_FRAMES)[:, None]
 
 
 def mfcc_np(pcm):
-    """NumPy karsiligi (TF cikisiyla ~1e-4 farkla dogrulandi). TF kurulu degilse yedek."""
-    x = np.asarray(pcm, np.float64) * 32768.0    # egitimde ham int16 degerleri float'a cevrilmisti
-    x = x / np.max(x)                            # get_dataset.py satir 67 (tepe normalizasyonu)
+    """NumPy equivalent (matches the TF output to about 1e-4). Fallback when TF is not installed."""
+    x = np.asarray(pcm, np.float64) * 32768.0    # in training, raw int16 values were converted to float
+    x = x / np.max(x)                            # get_dataset.py line 67 (peak normalisation)
     spec = np.abs(np.fft.rfft(x[_IDX] * _HANN, n=512, axis=1))
     logmel = np.log(spec @ _MEL + 1e-6)
     m = scipy.fft.dct(logmel, type=2, norm="ortho", axis=1)[:, :N_MFCC]
-    m[:, 0] *= np.sqrt(2.0)                      # TF'nin 0. katsayi olcegi
+    m[:, 0] *= np.sqrt(2.0)                      # TF's scaling of coefficient 0
     return m.astype(np.float32).reshape(N_FRAMES, N_MFCC, 1)
 
 
 def mfcc_tf(pcm):
-    """get_dataset.py'deki TF tarifi birebir (Mert'in ortami: TensorFlow 2.20)."""
+    """Exactly the TF recipe of get_dataset.py (Mert's environment: TensorFlow 2.20)."""
     import tensorflow as tf
     x = tf.constant(pcm, tf.float32) * 32768.0
     x = x / tf.reduce_max(x)
@@ -73,7 +73,7 @@ class Classifier:
         self.inp = self.it.get_input_details()[0]
         self.out = self.it.get_output_details()[0]
         self.labels = LABELS
-        self.thresholds = {}          # Ingilizce modelde sinif basina esik yok; global esik kullanilir
+        self.thresholds = {}          # the English model has no per-class thresholds; a global threshold is used
         self.in_scale, self.in_zp = self.inp["quantization"]
         self.out_scale, self.out_zp = self.out["quantization"]
 
@@ -96,21 +96,21 @@ def main():
     ap.add_argument("--device", type=int, default=None)
     a = ap.parse_args()
     clf = Classifier(a.model)
-    print("on uc:", FRONTEND)
-    print("model girdi:", clf.inp["shape"], clf.inp["dtype"].__name__, clf.in_scale, clf.in_zp)
+    print("front end:", FRONTEND)
+    print("model input:", clf.inp["shape"], clf.inp["dtype"].__name__, clf.in_scale, clf.in_zp)
 
     if a.wav:
         import soundfile as sf
         pcm, sr = sf.read(a.wav, dtype="float32")
         if pcm.ndim > 1: pcm = pcm[:, 0]
-        assert sr == SR, f"16 kHz olmali, bu {sr}"
+        assert sr == SR, f"must be 16 kHz, got {sr}"
         pcm = np.pad(pcm, (0, max(0, SR - len(pcm))))[:SR]
         windows = [pcm]
     else:
         import sounddevice as sd
         windows = []
         while True:
-            input("Enter'a bas, sonra 1 sn icinde komutu soyle...")
+            input("Press Enter, then say the command within 1 s...")
             rec = sd.rec(SR, samplerate=SR, channels=1, dtype="int16", device=a.device)
             sd.wait()
             windows = [rec[:, 0].astype(np.float32) / 32768.0]
@@ -118,7 +118,7 @@ def main():
             label, p, probs = clf.predict_window(windows[0])
             ms = (time.perf_counter() - t0) * 1000
             top = np.argsort(probs)[::-1][:3]
-            print(f"-> {label} ({p:.2f}) | ilk 3: " +
+            print(f"-> {label} ({p:.2f}) | top 3: " +
                   ", ".join(f"{LABELS[i]} {probs[i]:.2f}" for i in top) + f" | {ms:.0f} ms")
         return
 
