@@ -1,0 +1,26 @@
+run_id,model,seed,best_epoch,epochs_run,dev_selection_score,dev_clip_recall_2FAh,dev_stream_false_alarms_2FAh,training_minutes_T4,test_held_out_recall_2FAh,test_bare_recall_2FAh,role,in_package,weights_sha256
+B0/seed_42,B0,42,29,37,0.7508,0.158,8 in 4.09 h,14.6,0.0064,0.1884,,Drive: TKWS_S1_runs/runs/B0/seed_42,7d0d227e92c607e550df473a02214eb1deb893fc96fc9560ef463538161cc738
+B0/seed_43,B0,43,31,39,0.7621,0.101,8 in 4.09 h,15.0,0.0000,0.1499,dev-best of model,checkpoints/B0_seed43,168df43f688c73108c19a05c684bd3aac4af2b43d8d3ce6d906040e08e947ccd
+B0/seed_44,B0,44,19,27,0.7235,0.183,8 in 4.09 h,10.5,0.0000,0.2463,,Drive: TKWS_S1_runs/runs/B0/seed_44,f3f6a4e94d4c19b676ace26c3360ac3a09dd428a96cf373afb95187b0aff65f5
+B0/seed_45,B0,45,14,22,0.7373,0.153,8 in 4.09 h,8.8,0.0064,0.1906,,Drive: TKWS_S1_runs/runs/B0/seed_45,3d51512ec291e3f5532a7378d50155ee1e88f5c4dd09156ca7fc82e583b3d061
+B0/seed_46,B0,46,11,19,0.6971,0.063,8 in 4.09 h,7.6,0.0000,0.0814,,Drive: TKWS_S1_runs/runs/B0/seed_46,3cda6b964c4938b8d6742a3f86cf5f2583e8cd7ad9d06d0ca5460444f6b8be77
+B0/seed_47,B0,47,29,37,0.7534,0.141,8 in 4.09 h,14.4,0.0000,0.1906,,Drive: TKWS_S1_runs/runs/B0/seed_47,72cab0f7ed9a7a6d9ba409242cd1c85f0766627bb9f0ba13cfa7186d8ea1fea5
+B0/seed_48,B0,48,17,25,0.7316,0.047,8 in 4.09 h,9.9,0.0000,0.0642,,Drive: TKWS_S1_runs/runs/B0/seed_48,48e897b0523e3511370ab322abd551dab9daee830f0de695aaf52d27d93a8a5c
+B0/seed_49,B0,49,11,19,0.6794,0.051,8 in 4.09 h,7.7,0.0000,0.1028,,Drive: TKWS_S1_runs/runs/B0/seed_49,ac9510404a478efb2e30cafee09d22d01c8bc9cfd4ac60be237e5f78a89b5af0
+B0/seed_50,B0,50,11,19,0.7124,0.087,8 in 4.09 h,7.7,0.0064,0.1306,,Drive: TKWS_S1_runs/runs/B0/seed_50,581e16e393a50b9789d055d8d1be4e018514f456399974d161778a6880048030
+B0/seed_51,B0,51,17,25,0.7181,0.095,8 in 4.09 h,9.8,0.0191,0.2013,,Drive: TKWS_S1_runs/runs/B0/seed_51,be50b7fb6bfa4325afe47a9622fc2d170fd4b3fea629d17ba6bbb7daa40730cd
+E2/seed_42,E2,42,18,26,0.6925,0.044,8 in 4.09 h,10.3,0.0000,0.0985,,Drive: TKWS_S1_runs/runs/E2/seed_42,ed2de766d4bd94283c963baae723683843c7ca6bfd5db6ad05262d0c52327a60
+E2/seed_43,E2,43,20,28,0.7579,0.095,8 in 4.09 h,11.2,0.0127,0.1713,,Drive: TKWS_S1_runs/runs/E2/seed_43,8e8a50b1a593d1abcb60154c0f206fa7cd0a61a6c52ad43d6dbce446f1b1e7b2
+E2/seed_44,E2,44,30,38,0.7647,0.126,8 in 4.09 h,14.6,0.0127,0.2762,dev-best of model,checkpoints/E2_seed44,0619dbfcaf158a4874d6bb9482bc3a9f2e2e0f3222cc36ada5846faba7bc5987
+E2/seed_45,E2,45,34,42,0.7239,0.080,8 in 4.09 h,16.3,0.0064,0.1799,,Drive: TKWS_S1_runs/runs/E2/seed_45,3560a786c40e2fbf4839d1365d7ee1b7d27771c4cbffdf520f3f50ef9bae984b
+E2/seed_46,E2,46,22,30,0.7332,0.096,8 in 4.09 h,11.7,0.0000,0.2141,,Drive: TKWS_S1_runs/runs/E2/seed_46,1dc1b8834972e74a3f9f626bce9ecb8516d7ff6d6d99d3dda5052aac076ffb8a
+E1/seed_42,E1,42,22,30,0.8448,0.207,8 in 4.09 h,37.5,0.0064,0.0899,,Drive: TKWS_S1_runs/runs/E1/seed_42,790814f1bc77455300d919baeaf297fe12913a95c9f2c4af476d706dadca6d3d
+E1/seed_43,E1,43,21,29,0.8615,0.285,8 in 4.09 h,36.1,0.0255,0.2377,,Drive: TKWS_S1_runs/runs/E1/seed_43,4685451d3f1422d367c15ca28e610404a0646c78cd65a75c0353b80bf2bfcb9c
+E1/seed_44,E1,44,25,33,0.7217,0.206,8 in 4.09 h,41.3,0.0000,0.0642,,Drive: TKWS_S1_runs/runs/E1/seed_44,a5a680e17863fb02cc1ab9367e1243fec61677aeed0d68b28a3ded288274df14
+E1/seed_45,E1,45,23,31,0.7189,0.168,8 in 4.09 h,40.3,0.0000,0.0471,,Drive: TKWS_S1_runs/runs/E1/seed_45,1e1b4fb93e64b01c780059217b1d136e54cd6b534ea8ad9ba56f07efb272b3b5
+E1/seed_46,E1,46,19,27,0.8552,0.360,8 in 4.09 h,35.4,0.0064,0.2591,,Drive: TKWS_S1_runs/runs/E1/seed_46,04f6dbe2937f6c2d261df96cb51352e1506caaf3a1ae9f3cf46a67dd664bb8fb
+E1/seed_47,E1,47,43,51,0.8701,0.399,8 in 4.09 h,64.3,0.0382,0.2677,validation-selected,checkpoints/E1_seed47,9846b6f799e6552c04d79c03210c9910d2334acca37d72081b904ec3d47683ff
+E1/seed_48,E1,48,18,26,0.8560,0.229,8 in 4.09 h,33.0,0.0127,0.1413,,Drive: TKWS_S1_runs/runs/E1/seed_48,51c3e6b422c214ca64fe4425a227b8b8f22f2a126aa3fb32e7e29ef2f268c74e
+E1/seed_49,E1,49,24,32,0.7181,0.194,8 in 4.09 h,39.6,0.0000,0.1478,,Drive: TKWS_S1_runs/runs/E1/seed_49,3dd44a786e0e2cb9ab38588127aa895f19f9124e4f160a4f2f58fa54efdcf1f4
+E1/seed_50,E1,50,18,26,0.7323,0.093,8 in 4.09 h,33.5,0.0000,0.0535,,Drive: TKWS_S1_runs/runs/E1/seed_50,44c24d038b42ae08946abd742f604a15bad69eb99627236287a9b86dfeb66dd0
+E1/seed_51,E1,51,40,48,0.7152,0.162,8 in 4.09 h,59.4,0.0000,0.0749,,Drive: TKWS_S1_runs/runs/E1/seed_51,673de59ef5c333b91147061635a8406e37393475c6a27256c14d73dd81157cb9

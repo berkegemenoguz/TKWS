@@ -1,0 +1,88 @@
+{
+ "opened": [
+  {
+   "opened_utc": "2026-12-04 11:23:58",
+   "freeze_sha256": "f746d167c1aeab6fdd1372c63f9797dc8a1c028b5e63aa214819f090460bc42c",
+   "quick": false
+  }
+ ],
+ "freeze_sha256": "f746d167c1aeab6fdd1372c63f9797dc8a1c028b5e63aa214819f090460bc42c",
+ "quick": false,
+ "primary_endpoint": {
+  "B0": 0.003821656050955414,
+  "E2": 0.006369426751592357,
+  "E1": 0.0089171974522293
+ },
+ "bootstrap_interval": {
+  "B0": [
+   0.0006369426751592357,
+   0.008080993761140817
+  ],
+  "E2": [
+   0.0011694206446348431,
+   0.013333333333333334
+  ],
+  "E1": [
+   0.001724137931034483,
+   0.016418090705890835
+  ]
+ },
+ "macro_over_lemmas": {
+  "B0": 0.004198096264367817,
+  "E2": 0.007614942528735633,
+  "E1": 0.007500653082549633
+ },
+ "macro_bootstrap_interval": {
+  "B0": [
+   0.0005681818181818183,
+   0.011037760416666665
+  ],
+  "E2": [
+   0.001,
+   0.02023809523809524
+  ],
+  "E1": [
+   0.00125,
+   0.016915127677636636
+  ]
+ },
+ "differences": [
+  {
+   "comparison": "E1 − B0 (pooled)",
+   "difference": 0.005095541401273887,
+   "95% interval": "[-0.002, +0.011]",
+   "share of resamples ≤ 0": 0.1009,
+   "role": "confirmatory"
+  },
+  {
+   "comparison": "E2 − B0 (pooled)",
+   "difference": 0.002547770700636943,
+   "95% interval": "[-0.002, +0.008]",
+   "share of resamples ≤ 0": 0.1663,
+   "role": "secondary"
+  },
+  {
+   "comparison": "E1 − B0 (macro)",
+   "difference": 0.0033025568181818165,
+   "95% interval": "[-0.005, +0.013]",
+   "share of resamples ≤ 0": 0.2331,
+   "role": "secondary"
+  },
+  {
+   "comparison": "E2 − B0 (macro)",
+   "difference": 0.003416846264367816,
+   "95% interval": "[-0.006, +0.017]",
+   "share of resamples ≤ 0": 0.2762,
+   "role": "secondary"
+  }
+ ],
+ "test_hours": {
+  "Common Voice": 4.986936666666667,
+  "ISSAI": 1.0001927777777777
+ },
+ "tokens": {
+  "H1": 119,
+  "H2": 38,
+  "seen (bare stem)": 467
+ }
+}

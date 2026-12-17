@@ -1,0 +1,10 @@
+weights SHA-256 matches the freeze summary: True 9846b6f799e6552c
+parameters: 47726 | output (49, 30)
+11.25 s input, 123 windows, 115 above the gate; thresholds (2 FA/h): aç -0.25, kapat -0.63, dur -0.30, durdur -1.15, başla -1.86, bekle -3.05, geç -0.27, söyle -2.46
+event at   1.8 s: söyle  score  -0.685 (P = 0.5042) best form "söyle" | greedy letters "söyle"
+event at   3.2 s: bekle  score  -1.553 (P = 0.2117) best form "bekle" | greedy letters "ekle"
+event at   5.7 s: söyle  score  -0.420 (P = 0.6573) best form "söyle" | greedy letters "söyle"
+event at   7.0 s: bekle  score  -1.328 (P = 0.2649) best form "bekle" | greedy letters "ekle"
+event at   8.8 s: dur    score  -0.302 (P = 0.7391) best form "dur" | greedy letters "dur"
+event at   9.5 s: söyle  score  -0.660 (P = 0.5166) best form "söyle" | greedy letters "söyle"
+event at  10.7 s: bekle  score  -2.383 (P = 0.0923) best form "bekle" | greedy letters "ekl"

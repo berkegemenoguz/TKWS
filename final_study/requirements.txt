@@ -1,0 +1,12 @@
+# TKWS code package: Python 3.13 (reported run: 3.13.16 on Colab; re-checked with 3.13.18)
+# For inference/, figures/scripts/ and the notebook. The PC application has its own list: app/requirements_demo.txt
+tensorflow==2.20.0
+keras==3.15.1
+numpy>=2.2          # Colab run: 2.4.6; re-checked with 2.5.3
+pandas>=2.2         # re-checked with 3.0.5
+scipy>=1.13         # resampling of WAV input that is not 16 kHz; re-checked with 1.18.1
+soundfile>=0.12     # re-checked with 0.14.0
+matplotlib>=3.9     # re-checked with 3.11.2
+pillow>=10          # figure 8 only
+# step1/ (split and cutting) needs only numpy, soundfile (libsndfile >= 1.1 for MP3) and, optionally, scipy.
+# Word alignment (not included): Montreal Forced Aligner 3.4.3 (conda install -c conda-forge montreal-forced-aligner=3.4.3)

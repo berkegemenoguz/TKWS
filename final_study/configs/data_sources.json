@@ -1,0 +1,45 @@
+{
+ "common_voice": {
+  "dataset_id": "cmu5wkah500c2o10719lem8m8",
+  "release": "cv-corpus-27.0-2026-09-11",
+  "size_bytes": 2992390702,
+  "sha256": "10becdc2fb112f8cf7ffd983e269dd2013aef5cb3f747b7e5f455146a21d6c8e",
+  "dataset_page": "https://mozilladatacollective.com/datasets/cmu5wkah500c2o10719lem8m8",
+  "name": "Common Voice Scripted Speech 27.0, Turkish",
+  "license": "CC0-1.0; Mozilla terms: do not re-host the audio, do not try to identify speakers",
+  "access": "free Mozilla Data Collective account; accept the dataset terms on the dataset page"
+ },
+ "issai": {
+  "url": "https://huggingface.co/datasets/issai/Turkish_Speech_Corpus/resolve/main/ISSAI_TSC_218.tar.gz",
+  "size_bytes": 21366175820,
+  "name": "ISSAI Turkish Speech Corpus (TSC 218 h)",
+  "license": "MIT",
+  "speaker_ids": "none; every ISSAI recording is its own bootstrap cluster"
+ },
+ "noise": {
+  "name": "Speech Commands v0.02, _background_noise_ (6 recordings, training augmentation only)",
+  "url": "https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_v0.02.tar.gz",
+  "license": "CC BY 4.0",
+  "license_file": "team_library/licenses/Speech_Commands_CC_BY_4_LICENSE.txt"
+ },
+ "synthetic_speech": {
+  "clips": 1590,
+  "use": "training only (dur, söyle, bekle, durdur and their negations)",
+  "models": [
+   "EMA-TTS",
+   "FreyaTTS-small with the VoxCPM2 decoder"
+  ],
+  "license": "Apache-2.0",
+  "filter": "kept only if Whisper heard the requested word; no held-out form synthesized; no real voice cloned",
+  "location": "team Checkpoint 1 archive TKWS_CP1_data.zip (s1_kes_paketle.py --cp1-veri); not redistributed because the same archive holds Common Voice clips"
+ },
+ "alignment": {
+  "tool": "Montreal Forced Aligner 3.4.3",
+  "output": "one TextGrid per recording (hizalama/cv, hizalama/issai) from the team Week 4 pipeline; read by step1/s1_bolme.py"
+ },
+ "reference_model": {
+  "name": "MLPerf Tiny DS-CNN (mlcommons/tiny, commit 4addd0fa08d2)",
+  "license": "Apache-2.0",
+  "license_file": "team_library/licenses/MLCOMMONS_LICENSE.md"
+ }
+}
