@@ -1,68 +1,79 @@
-# TKWS Bilgisayar Demosu · Ana Proje Paketi
+# TKWS: Turkish keyword spotting, PC demo and project package
 
-Türkçe anahtar söz tanıma (TKWS) projesinin bilgisayar demosu. Demo mikrofonu sürekli dinler, **dur**, **söyle** ve **bekle** komutlarını algılayıp ekranda gösterir. Ses kaydetmez; kurulumdan sonra internet gerekmez.
+This repository holds the PC demo of the Turkish keyword spotting (TKWS) course project and the team deliverables behind it. The demo listens to the microphone continuously, detects the commands **dur** ("stop"), **söyle** ("say") and **bekle** ("wait") and shows them on screen. It does not record audio, and after installation it needs no internet connection.
 
-Paket 1 Kasım 2026'da ekip teslimlerinden birleştirildi. Ekip dosyaları değiştirilmedi, yalnızca bu OKUBENI.md eklendi.
+The package was assembled from the team deliverables on 1 November 2026 and translated into English in December 2026 (see [Language and changes](#language-and-changes)). Turkish words remain only where they are data: the spoken commands, transcripts, class labels and the field names of records that are kept byte-identical. [GLOSSARY.md](GLOSSARY.md) explains every Turkish term, file name and field name that remains.
 
-## İçindekiler
+## Contents
 
-| Klasör | İçerik |
+| Folder | Contents |
 |---|---|
-| `demo/` | Çalışmaya hazır demo: Başak'ın uygulaması, Mert'in `tkws_demo/` çalışma kodu ve `models/` klasörü (v0 ve v1, eksiksiz), İngilizce referans model (`kws_ref_model.tflite`), Caner'in kalibrasyon klibi |
-| `ekip_teslimleri/A_Egemen/` | Klip listesi, train/val ayrımı, test dışlama kaydı, `kes.py`, görev föyü, veri kartı |
-| `ekip_teslimleri/B_Mert/` | Eğitim ve dışa aktarma kodu, testler, GPU eğitim sonuçları (`results/gpu/`), doğrulama raporları, B ilerleme raporu, görev föyü |
-| `ekip_teslimleri/C_Caner/` | Görev föyü, TTS notu, tamamlama raporu |
-| `ekip_teslimleri/D_Basak/` | Görev föyü, kurulum notu (uygulamanın kendisi `demo/` içinde) |
+| `demo/` | Ready-to-run demo: Başak's application, Mert's `tkws_demo/` runtime code and the complete `models/` folder (v0 and v1), the English reference model (`kws_ref_model.tflite`) and Caner's calibration clip |
+| `team_deliverables/A_Egemen/` | Clip list, train/validation split, test exclusion registry, the clip cutter `kes.py`, task sheet, data card |
+| `team_deliverables/B_Mert/` | Training and export code, tests, GPU training results (`results/gpu/`), validation reports, progress report, task sheet |
+| `team_deliverables/C_Caner/` | Task sheet, TTS note, completion report |
+| `team_deliverables/D_Basak/` | Task sheet, setup note (the application itself is in `demo/`) |
 
-## Hızlı başlangıç (Windows, Python 3.12, 64-bit)
+## Quick start (Windows, Python 3.12, 64-bit)
 
-1. `demo/` klasörünü bilgisayara kopyala (örnek: `C:\TKWS_demo`).
-2. Python 3.12 kurulu mu bak: `py -0`. Python 3.13 ya da 3.14 olmaz, çünkü TensorFlow 2.20 desteklemiyor.
-3. Klasörün içinde:
+1. Copy the `demo/` folder to the computer (for example `C:\TKWS_demo`).
+2. Check that Python 3.12 is installed: `py -0`. Use 3.12: the demo was installed and tested on Windows only with Python 3.12, and the installer scripts call `py -3.12`. TensorFlow 2.20 does not support Python 3.14.
+3. In the folder:
 
    ```
    py -3.12 -m venv .venv312
    .\.venv312\Scripts\Activate.ps1
    python -m pip install -r requirements_demo.txt
-   python kontrol.py
+   python check_setup.py
    ```
 
-   Activate.ps1 hata verirse bir kez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` çalıştır. Demo bilgisayarında internet yoksa: internetli bilgisayarda `1_internetli_pc_paketleri_indir.bat`, demo bilgisayarında `2_demo_pc_kur_internetsiz.bat`.
-4. Windows ses ayarlarında mikrofonun **Ses geliştirmeleri** seçeneğini kapat (gürültü bastırma ve yankı giderme de kapalı olsun).
-5. `run_demo.bat` ile başlat (ya da `python demo.py`). Final model `models/v1` int8 kendiliğinden seçilir.
+   If Activate.ps1 fails, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once. If the demo computer has no internet: run `1_download_packages_online_pc.bat` on a computer with internet access, then `2_install_offline_demo_pc.bat` on the demo computer.
+4. In the Windows sound settings, turn off **Audio enhancements** for the microphone (noise suppression and echo cancellation should be off as well).
+5. Start with `run_demo.bat` (or `python demo.py`). The final model, `models/v1` int8, is selected automatically.
 
-Tuşlar: **1/2/3** dur/söyle/bekle denemesi, **0** sessiz bekleme denemesi, **U** iptal, **F** yanlış kabul işaretle, **Z** geri al, **R** sıfırla, **Q** çık. Sonuçlar `rehearsal_log.csv` dosyasına yazılır. Ayrıntılar: `demo/KURULUM_OKU.txt` ve `ekip_teslimleri/D_Basak/D_Kurulum_Notu.pdf`.
+Keys: **1/2/3** try dur/söyle/bekle, **0** silent waiting trial, **U** cancel, **F** mark a false accept, **Z** undo, **R** reset, **Q** quit. Results are written to `rehearsal_log.csv`. Details: [`demo/SETUP.txt`](demo/SETUP.txt) and [`team_deliverables/D_Basak/D_Setup_Note.md`](team_deliverables/D_Basak/D_Setup_Note.md).
 
-**Mikrofon adı:** `demo_config.json` içindeki `"device": "Mikrofon Dizisi"` Başak'ın dizüstü bilgisayarına göre yazıldı. Başka bilgisayarda bu ad yoksa demo sistem varsayılanını kullanır, ama `kontrol.py` bunu [HATA] olarak gösterir. Kendi mikrofonunun adından bir parça yaz (`python mic_check.py --list`) ya da `"device": null` yap.
+**Microphone name:** `"device": "Mikrofon Dizisi"` in `demo_config.json` matches Başak's laptop ("Mikrofon Dizisi" is how Turkish Windows names a microphone array). If no device has this name, the demo uses the system default, but `check_setup.py` reports it as `[ERROR]`. Enter part of your own microphone's name (`python mic_check.py --list`) or set `"device": null`.
 
-**Mikrofonsuz deneme:** `python demo.py --bundle models/v1 --int8 --wav calibration_dur_soyle_bekle.wav` (`--bundle` verilmezse `--wav` İngilizce modele geçer).
+**Test without a microphone:** `python demo.py --bundle models/v1 --int8 --wav calibration_dur_soyle_bekle.wav` (without `--bundle`, `--wav` switches to the English model).
 
-## Model ve sonuçlar
+## Model and results
 
-Final model: `models/v1`, int8, seed 44, epoch 17. Dosya 47.536 bayt, ağırlıklar 21.568 bayt (sınır 100 kB).
+Final model: `models/v1`, int8, seed 44, epoch 17. File size 47,536 bytes, weights 21,568 bytes (limit 100 kB).
 
-| Model | dur | söyle | bekle | diğer yanlış kabul |
+| Model | dur | söyle | bekle | "other": false accepts |
 |---|---:|---:|---:|---:|
-| v0 float | %95,0 | %80,0 | %87,5 | %7,69 |
-| v1 float | %95,0 | %92,5 | %100 | %9,41 |
-| v1 int8 (final) | %95,0 | %97,5 | %100 | %9,25 |
+| v0 float | 95.0% | 80.0% | 87.5% | 7.69% |
+| v1 float | 95.0% | 92.5% | 100% | 9.41% |
+| v1 int8 (final) | 95.0% | 97.5% | 100% | 9.25% |
 
-Hedef: her komutta recall en az %80, diğer sınıfında yanlış kabul en çok %10. Bunlar 1.631 kliplik geliştirme doğrulaması; komut kliplerinin 80/96'sı tek konuşmacıdan, yeni konuşmacılar için garanti değil (`ekip_teslimleri/B_Mert/docs/VALIDATION_LIMITATIONS.md`).
+Targets: recall of at least 80% for each command and at most 10% false accepts in the "other" class. These figures come from the 1,631-clip development validation set. 80 of its 96 command clips come from a single speaker, so they are not a guarantee for new speakers ([`VALIDATION_LIMITATIONS.md`](team_deliverables/B_Mert/docs/VALIDATION_LIMITATIONS.md)).
 
-Canlı prova (Başak, 31 Ekim, tek kişi, v1 int8): dur 5/5, söyle 7/7, **bekle 6/11** (hedef 8/10). Ortalama gecikme 23 ms, en yüksek 53 ms.
+Live rehearsal (Başak, 31 October, one person, v1 int8): dur 5/5, söyle 7/7, **bekle 6/11** (target 8/10). Mean latency 23 ms, maximum 53 ms.
 
-## Pakette olmayanlar
+## Not included in the package
 
-- `TKWS_B_GPU_Final_Private_Input.zip` (757 MB): hazırlanmış korpus sesini içeriyor, paylaşılmamalı. GPU eğitiminin çıktıları `ekip_teslimleri/B_Mert/results/gpu/` altında.
-- Common Voice ve ISSAI sesleri ile kesilmiş klipler: lisans gereği paylaşılmıyor, A'nın `kes.py` betiğiyle yeniden üretilir.
-- Caner'in 1.600 TTS klibi: yalnızca eğitimde gerekli, Drive › TKWS DEMO › Caner › demo_tts.
-- Henüz hazır olmayanlar: iki kişilik tam prova sonuçları, yedek video, A, B ve D'nin Drive'daki tamamlama raporları (boş şablon).
+- `TKWS_B_GPU_Final_Private_Input.zip` (757 MB): it contains prepared corpus audio and must not be shared. The outputs of the GPU training are under `team_deliverables/B_Mert/results/gpu/`.
+- Common Voice and ISSAI audio and the clips cut from them: not shared, as the licences require. They are regenerated with Team A's `kes.py`.
+- Caner's 1,600 TTS clips: needed only for training; kept on the team Drive (TKWS DEMO › Caner › demo_tts).
+- Not yet available when the package was assembled: the full two-person rehearsal results, the backup video, and the completion reports of A, B and D on the Drive (empty templates).
 
-## Paket doğrulaması (1 Kasım 2026)
+## Package verification (1 November 2026)
 
-- `kontrol.py`'nin aradığı dosyaların hepsi `demo/` içinde var. `models/v0` ve `models/v1` model dosyalarının SHA-256 değerleri `bundle.json` ile aynı.
-- v1 int8 model yüklendi ve sessizlikte `sessizlik` döndürdü (Linux test ortamı, TensorFlow 2.20.0, Python 3.13). Mikrofon ve ekran bu ortamda denenemedi; canlı deneme Windows bilgisayarda yapılmalı.
-- Caner'in kalibrasyon klibi `demo.py --wav` ile aynı akıştan geçirildi (100 ms adım, DC giderme açık, `demo_config.json` ayarları). v1 int8, klipteki 9 sözcüğü sırasıyla dur, söyle, bekle, dur, söyle, bekle, dur, söyle, bekle olarak tanıdı. Akışta 11 tetik oldu: fazladan 2 tetik, 1 s bekleme bittiğinde aynı sözcüğün yeniden tetiklenmesi (klipte sözcükler arasında yalnızca 0,25 s var). v0 float aynı klipte 9 sözcükten 7'sini yakaladı.
-- Bu klip TTS sesi ve v1 aynı TTS seslerinin klipleriyle eğitildi. Yani bu bir doğruluk ölçümü değil, paketin uçtan uca çalıştığının kontrolü.
-- İngilizce referans model (`kws_ref_model.tflite`) yükleniyor ve çalışıyor.
-- Pakette gizli anahtar, `.local/` ya da `.env` dosyası yok.
+- All files that `check_setup.py` looks for are present in `demo/`. The SHA-256 values of the model files in `models/v0` and `models/v1` match `bundle.json`.
+- The v1 int8 model loaded and returned `sessizlik` (silence) on silent input (Linux test environment, TensorFlow 2.20.0, Python 3.13). The microphone and the screen could not be tested in that environment; the live test has to be done on the Windows computer.
+- Caner's calibration clip was run through the same stream as `demo.py --wav` (100 ms step, DC removal on, `demo_config.json` settings). v1 int8 recognised the 9 words of the clip in order as dur, söyle, bekle, dur, söyle, bekle, dur, söyle, bekle. The stream produced 11 triggers: the 2 extra triggers were the same word firing again when the 1 s cooldown ended (the clip leaves only 0.25 s between words). v0 float caught 7 of the 9 words on the same clip.
+- This clip is TTS speech, and v1 was trained on clips of the same TTS voices. So this is not an accuracy measurement; it only checks that the package works end to end.
+- The English reference model (`kws_ref_model.tflite`) loads and runs.
+- The package contains no secret keys, no `.local/` folder and no `.env` file.
+
+## Language and changes
+
+In December 2026 the repository was translated into English:
+
+- The folder `ekip_teslimleri/` ("team deliverables") was renamed `team_deliverables/`.
+- The Turkish documents were replaced by English translations: the four task sheets, Team A's data card, Team C's TTS note and completion report and Team D's setup note (PDF to Markdown), Team A's `OKUBENI.md` (now `README.md`) and `demo/KURULUM_OKU.txt` (now `demo/SETUP.txt`). The original Turkish files remain in the history at commit [`e4d3d63`](https://github.com/berkegemenoguz/TKWS/tree/e4d3d6312605c7acd0cd4752aa6f4e1e86c981c5).
+- The demo's on-screen text, console messages, help texts and comments were translated, and three demo files were renamed: `kontrol.py` is now `check_setup.py`, and the two installer scripts are `1_download_packages_online_pc.bat` and `2_install_offline_demo_pc.bat`. Program logic, models, thresholds and the format of `rehearsal_log.csv` are unchanged.
+- Team A's data records and its two scripts (`kes.py`, `klip_listesi_olustur.py`) are kept byte-identical. Team B's pipeline runs `kes.py` only if its SHA-256 matches `team_deliverables/B_Mert/config/corpus_sources.json`, and Team B's handoff records store the SHA-256 of the clip list and the split registry. [`team_deliverables/A_Egemen/README.md`](team_deliverables/A_Egemen/README.md) documents these files in English.
+
+The final study of the project pins commit `e4d3d63` of this repository. At that commit the folder is still named `ekip_teslimleri/`; the code the study uses from it (`B_Mert/tkws_demo/`) is not changed by the translation.

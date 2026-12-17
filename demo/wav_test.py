@@ -1,7 +1,7 @@
-"""Mikrofonsuz test: wav dosyalarini 100 ms adimlarla Detector'a akit.
-  python wav_test.py --model kws_ref_model.tflite --commands Stop,Go,Yes ornek1.wav ornek2.wav
-Dosya adinin basi beklenen komutu gostersin (ornek: stop_01.wav -> Stop); bu sayede dogru/yanlis sayilir.
-wav: 16 kHz, mono olmali (degilse otomatik cevrilir).
+"""Test without a microphone: stream wav files into the Detector in 100 ms steps.
+  python wav_test.py --model kws_ref_model.tflite --commands Stop,Go,Yes example1.wav example2.wav
+The start of each file name gives the expected command (example: stop_01.wav -> Stop), so hits and misses are counted.
+wav: should be 16 kHz mono (it is converted automatically otherwise).
 """
 import argparse, os
 import numpy as np, soundfile as sf
@@ -24,7 +24,7 @@ for f in a.files:
     x, sr = sf.read(f, dtype="float32")
     if x.ndim > 1: x = x.mean(axis=1)
     if sr != SR: x = resample_poly(x, SR, sr).astype(np.float32)
-    x = np.concatenate([np.zeros(SR, np.float32), x, np.zeros(SR, np.float32)])  # 1 sn sessizlik cevre
+    x = np.concatenate([np.zeros(SR, np.float32), x, np.zeros(SR, np.float32)])  # 1 s of silence on each side
     det = Detector(clf, cmds, a.threshold, a.gate)
     trigs = []
     for i in range(0, len(x) - STEP + 1, STEP):
@@ -35,5 +35,5 @@ for f in a.files:
     got = [t[0].lower() for t in trigs]
     good = (got == [want]) if want in [c.lower() for c in cmds] else (got == [])
     ok += good
-    print(f"{'OK ' if good else 'HATA'} {os.path.basename(f):25s} beklenen={want:8s} tetik={trigs}")
-print(f"\n{ok}/{len(a.files)} dogru")
+    print(f"{'OK  ' if good else 'FAIL'} {os.path.basename(f):25s} expected={want:8s} triggers={trigs}")
+print(f"\n{ok}/{len(a.files)} correct")

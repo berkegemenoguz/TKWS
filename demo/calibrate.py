@@ -1,15 +1,15 @@
-"""Seviye kalibrasyonu (Caner'in kalibrasyon klibiyle).
+"""Level calibration (with Caner's calibration clip).
 
-1) Canli: klibi hoparlorden cal, ayni anda mikrofondan kaydet, seviyeyi olc:
+1) Live: play the clip through the loudspeaker, record it with the microphone at the same time and measure the level:
      python calibrate.py --ref calibration_dur_soyle_bekle.wav --device 1 --out-device 5
-   (cihaz numaralari: python mic_check.py --list)
-2) Hazir kayit: baska bir cihazda (kart, telefon) kaydedilmis wav'i olc:
+   (device indices: python mic_check.py --list)
+2) Existing recording: measure a wav recorded on another device (board, phone):
      python calibrate.py --ref calibration_dur_soyle_bekle.wav --rec pc.wav
-     python calibrate.py --ref calibration_dur_soyle_bekle.wav --rec pc.wav --card kart.wav
-   --card verilirse bilgisayar seviyesi kartin seviyesine esitlenir (foyun yontemi).
-   --card yoksa hedef seviyeye (--target, varsayilan -60 dBFS) esitlenir.
+     python calibrate.py --ref calibration_dur_soyle_bekle.wav --rec pc.wav --card board.wav
+   With --card, the computer level is matched to the board's level (the task sheet's method).
+   Without --card, it is matched to a target level (--target, default -60 dBFS).
 
-Cikti: onerilen kazanc farki (dB). Kaydedilen ses diske yalnizca --save ile yazilir.
+Output: the recommended gain change (dB). Recorded audio is written to disk only with --save.
 """
 import argparse
 import numpy as np
@@ -17,7 +17,7 @@ import soundfile as sf
 from scipy.signal import resample_poly
 
 SR = 16000
-FR = int(0.02 * SR)       # 20 ms cerceve
+FR = int(0.02 * SR)       # 20 ms frame
 
 
 def load(path):
@@ -33,7 +33,7 @@ def env_db(x):
 
 
 def segments(ref, thr=-45.0, merge=0.15):
-    """Referans klipte konusma bolgeleri (sn). Klip 9 bolge icermeli."""
+    """Speech regions in the reference clip (s). The clip should contain 9 regions."""
     e = env_db(ref); segs = []; s = None
     for k, a in enumerate(e > thr):
         if a and s is None: s = k
@@ -51,14 +51,14 @@ def rms_db(x):
 
 
 def align(ref, rec):
-    """rec icinde ref'in basladigi ornek (zarf korelasyonu, 20 ms cozunurluk)."""
+    """The sample in rec where ref starts (envelope correlation, 20 ms resolution)."""
     a, b = env_db(ref), env_db(rec)
     a = a - a.mean(); b = b - b.mean()
     c = np.correlate(b, a, mode="valid")
     return int(np.argmax(c)) * FR
 
 
-def analyze(ref, rec, label="kayit"):
+def analyze(ref, rec, label="recording"):
     segs = segments(ref)
     off = align(ref, rec)
     levels, floors = [], []
@@ -71,37 +71,37 @@ def analyze(ref, rec, label="kayit"):
     peak = 20 * np.log10(np.abs(rec[off:off + len(ref)]).max() + 1e-12)
     lvl = rms_db(np.concatenate([rec[off + int(a * SR):off + int(b * SR)] for a, b in segs]))
     floor = float(np.median(floors)) if floors else float("nan")
-    print(f"\n[{label}] {len(segs)} konusma bolgesi, klip basi {off / SR:.2f} sn")
+    print(f"\n[{label}] {len(segs)} speech regions, clip starts at {off / SR:.2f} s")
     for i, l in enumerate(levels, 1):
-        print(f"  klip {i}: {l:6.1f} dBFS")
-    print(f"  konusma seviyesi (RMS): {lvl:6.1f} dBFS | tepe {peak:6.1f} dBFS | arka plan {floor:6.1f} dBFS | SNR {lvl - floor:5.1f} dB")
+        print(f"  clip {i}: {l:6.1f} dBFS")
+    print(f"  speech level (RMS): {lvl:6.1f} dBFS | peak {peak:6.1f} dBFS | background {floor:6.1f} dBFS | SNR {lvl - floor:5.1f} dB")
     if lvl - floor < 6:
-        print("  UYARI: klip duyulmamis gibi (SNR < 6 dB). Ses acik mi? Windows'un yanki giderme / gurultu bastirma")
-        print("         ayari acik olabilir (hoparlorden calani mikrofondan siler). Sonuca guvenme.")
-    if peak > -1: print("  UYARI: tepe 0 dBFS'e yakin, kirpilma olabilir; hoparlor sesini azalt.")
-    if len(segs) != 9: print(f"  UYARI: 9 bolge beklenirdi, {len(segs)} bulundu; kayit cok sessiz/gurultulu olabilir.")
+        print("  WARNING: the clip does not seem to have been picked up (SNR < 6 dB). Is the sound on? Windows echo cancellation /")
+        print("         noise suppression may be on (it removes the loudspeaker sound from the microphone). Do not trust this result.")
+    if peak > -1: print("  WARNING: the peak is close to 0 dBFS, the audio may clip; lower the loudspeaker volume.")
+    if len(segs) != 9: print(f"  WARNING: 9 regions expected, {len(segs)} found; the recording may be too quiet or too noisy.")
     return lvl
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ref", required=True)
-    ap.add_argument("--rec", help="hazir kayit (wav)")
-    ap.add_argument("--card", help="kartin ayni klipten kaydi (wav)")
+    ap.add_argument("--rec", help="existing recording (wav)")
+    ap.add_argument("--card", help="the board's recording of the same clip (wav)")
     ap.add_argument("--device", type=int)
     ap.add_argument("--out-device", type=int)
-    ap.add_argument("--target", type=float, default=-60.0, help="kart yoksa hedef konusma seviyesi (dBFS)")
+    ap.add_argument("--target", type=float, default=-60.0, help="target speech level when there is no board (dBFS)")
     ap.add_argument("--no-play", action="store_true",
-                    help="klibi bu program calmaz (baska cihazdan cal); yalniz kaydeder")
-    ap.add_argument("--seconds", type=float, default=25, help="--no-play kayit suresi (sn)")
-    ap.add_argument("--save", help="canli kaydi bu wav'a yaz (yalnizca kalibrasyon icin)")
+                    help="do not play the clip here (play it from another device); only record")
+    ap.add_argument("--seconds", type=float, default=25, help="recording length for --no-play (s)")
+    ap.add_argument("--save", help="write the live recording to this wav (for calibration only)")
     a = ap.parse_args()
     ref = load(a.ref)
     if a.rec:
         rec = load(a.rec)
     elif a.no_play:
         import sounddevice as sd
-        input(f"Enter'a bas, hemen ardindan klibi baska cihazdan (telefon) cal. Kayit {a.seconds:.0f} sn surecek...")
+        input(f"Press Enter, then immediately play the clip from another device (phone). Recording lasts {a.seconds:.0f} s...")
         r = sd.rec(int(a.seconds * SR), samplerate=SR, channels=1, dtype="float32", device=a.device)
         sd.wait(); rec = r[:, 0]
         if a.save: sf.write(a.save, rec, SR)
@@ -109,19 +109,19 @@ def main():
         import sounddevice as sd
         pad = np.zeros(SR, np.float32)
         play = np.concatenate([pad, ref, pad])
-        print("Klip caliniyor ve kaydediliyor... (sessiz olun)")
+        print("Playing and recording the clip... (please stay quiet)")
         r = sd.playrec(play[:, None], samplerate=SR, channels=1, dtype="float32",
                        device=(a.device, a.out_device))
         sd.wait(); rec = r[:, 0]
         if a.save: sf.write(a.save, rec, SR)
-    pc = analyze(ref, rec, "bilgisayar")
+    pc = analyze(ref, rec, "computer")
     if a.card:
-        card = analyze(ref, load(a.card), "kart")
-        d, hedef = card - pc, f"kartin seviyesi ({card:.1f} dBFS)"
+        card = analyze(ref, load(a.card), "board")
+        d, goal = card - pc, f"the board's level ({card:.1f} dBFS)"
     else:
-        d, hedef = a.target - pc, f"hedef seviye ({a.target:.1f} dBFS, kart yoksa tahmini)"
-    print(f"\n=> Bilgisayar girisi {hedef} icin {d:+.1f} dB degistirilmeli.")
-    print(f"   Windows giris ses duzeyini ayarla ya da uygulamada --gain-db {d:+.1f} kullan.")
+        d, goal = a.target - pc, f"the target level ({a.target:.1f} dBFS, an estimate when there is no board)"
+    print(f"\n=> Change the computer input by {d:+.1f} dB to reach {goal}.")
+    print(f"   Adjust the Windows input volume, or use --gain-db {d:+.1f} in the app.")
 
 
 if __name__ == "__main__":
