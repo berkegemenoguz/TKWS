@@ -24,10 +24,12 @@ This folder holds the code package submitted for Checkpoint 3 (`BerkOguz_Project
 | Path | What it is |
 |---|---|
 | `TKWS_S1_HeldOut.ipynb` | **Final notebook with outputs**: Part A training and freeze (Sections 1–12), Part B one-time test (13–14), Part C saved results and inference (15–16) |
+| `TKWS_S2_Exploratory.ipynb` | **Step-2 notebook, not run yet**: the four exploratory checks that the reviews asked for ([Step 2](#step-2-exploratory-checks-after-the-reviews)) |
 | `inference/` | `tkws_infer.py` (standalone inference with a frozen checkpoint), a test input (`calibration_dur_soyle_bekle.wav`, synthetic) and its expected output |
 | `checkpoints/` | The three dev-best checkpoints (`model.keras` + `summary.json`); **`E1_seed47` is the validation-selected checkpoint**; `selection.json` states the rule and hashes |
 | `runs/` | **All 25 runs** (`<model>/seed_<n>/`: `model.keras`, `summary.json`, `history.csv`), copied from the Drive folder `TKWS_S1_runs/runs/` (Section 5) |
 | `step1/` | Data split (`s1_bolme.py`), clip cutting and packaging (`s1_kes_paketle.py`), notebook source (`TKWS_S1_HeldOut.py`), tools (`araclar/`), tests (`testler/`), and [`README.md`](step1/README.md), the step-by-step guide |
+| `step2/` | Source of the step-2 notebook (`TKWS_S2_Exploratory.py`), its tests (`tests/`) and [`README.md`](step2/README.md) |
 | `configs/` | `protocol.json` (study protocol fixed before the test: split, seeds, training, selection, scoring, test analyses), `class_mapping.json`, `data_sources.json`, and `frontend_and_model.json` (the Checkpoint 1–2 configuration whose frontend and model sections the notebook uses; its label list and seeds are replaced by `protocol.json`) |
 | `records/` | `dondurma_kaydi.json` (**freeze record**), `test_acildi.json` (test-opening log), `split_manifest.json` (split definition and hashes) |
 | `results/` | All saved test results (Table 10, differences, sensitivity, per verb, DET points, per-token decisions of every run) |
@@ -103,6 +105,27 @@ Any 16-bit WAV recording works as input. Results on other audio are not comparab
 | `TKWS_DEV_ZIP`, `TKWS_TEST_ZIP` | `/content/TKWS_S1_gelistirme.zip`, `/content/TKWS_S1_test.zip` | development (*geliştirme*) and test archives made by `s1_kes_paketle.py` |
 | `TKWS_TEST_OPEN` | `0` | `1` opens the test (same as `TEST_OPEN = True` in Section 13) |
 | `TKWS_QUICK` (+ `_EPOCHS`, `_PATIENCE`, `_STEPS`) | `0` | smoke test of the code path on tiny settings; never for reporting |
+
+### Step 2: exploratory checks after the reviews
+
+`TKWS_S2_Exploratory.ipynb` runs four checks that the Checkpoint 3 reviews asked for. **It has not been run yet.** Its test numbers will be exploratory: the test was opened once in step 1, and these checks were chosen after its results were known, so they can neither confirm nor overturn the step-1 result. As in step 1, the new runs, their thresholds and the analyses are written to a freeze record before the test archive is loaded, and the test pass is added to `test_acildi.json`.
+
+| Check | Review comment it answers | What runs | T4 time (estimate) |
+|---|---|---|---|
+| C1 | The FA/h intervals counted the false alarms of all seeds on the same audio as independent | test FA/h of every run, with a 95 % interval from resampling the test streams (Common Voice speakers, ISSAI recordings) | part of the test pass |
+| C2 | No parameter-matched baseline; E1 has about twice the parameters of B0 | **B0w**: B0 with 94 channels instead of 64 (47,668 parameters; E1 47,726), 10 seeds | 2–3.5 h |
+| C3 | No run without the synthetic clips, which are 46 % of the command examples in training | **B0r** and **E1r**: B0 and E1 trained without the 1,590 synthetic clips, 5 seeds each | about 4 h |
+| C4 | The grammar has no competing path for words that are not commands | **E1c**: the 10 frozen E1 runs, not retrained; a verb wins a window only if its best command form beats the best of up to 40 frequent negations and other forms of each verb from the train part; thresholds set again on dev | under 1 h |
+
+**Running it on Colab.** Open https://colab.research.google.com/github/berkegemenoguz/TKWS/blob/main/final_study/TKWS_S2_Exploratory.ipynb, choose a T4 GPU, upload `TKWS_S1_gelistirme.zip` to `/content` and choose *Run all*. Part A (Sections 1–11) trains the new runs, sets their thresholds on dev and writes the step-2 freeze record. New runs are saved to `MyDrive/TKWS_S2_runs` and loaded instead of retrained when the notebook runs again, so after a disconnect *Run all* continues where it stopped. Part B (Section 12) runs only after `TEST_OPEN = True` is set in Section 12, with `TKWS_S1_test.zip` uploaded to `/content`. All four checks together need roughly 7–10 hours on a T4. The step-2 notebook reads the step-1 runs, uses the same code revision and accepts the same environment variables as the step-1 notebook, plus these:
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `TKWS_S1_RUNS` | `MyDrive/TKWS_S1_runs`; if that is missing, `final_study/` of a fresh clone of this repository | the frozen step-1 runs, freeze record and test log |
+| `TKWS_RUNS` | `MyDrive/TKWS_S2_runs` (Colab), `./s2_runs` (elsewhere) | new runs, thresholds, the step-2 freeze record and results |
+| `TKWS_S2_CHECKS` | `C1,C2,C3,C4` | the checks to run; C1 is always included, and `C1,C4` needs no training |
+
+[`step2/README.md`](step2/README.md) lists the saved files and the smoke test with fake data.
 
 ## 3. Reproducing the study from the raw corpora
 
@@ -207,8 +230,8 @@ The regenerated PNG files are pixel-identical to `figures/fig1_problem.png` … 
 - **Speaking style.** Common Voice is read speech; ISSAI was compiled from YouTube broadcasts. Thresholds were set on Common Voice dev streams only, and the test streams are 5 h of Common Voice and 1 h of ISSAI.
 - **Primary endpoint.** The approved proposal named the macro mean over verbs; this study uses the pooled recall, because the held-out token counts differ greatly between verbs. The change is part of `configs/protocol.json`, whose hash the freeze record fixed on 4 December 2026 at 01:31 UTC, before the test was opened at 11:23 UTC. The macro result is reported as secondary (Section 6).
 - **Labels follow the written word.** Bare *aç* and *geç* always count as commands, although they are often adjectives ("hungry", "late") or not addressed to a device; the study measures detection of the verb form, not command intent. One listening check of 100 labels at Checkpoint 2 found 89 correct; there was no second annotator and no agreement measure.
-- **Missing controls.** E1 has about twice the parameters of B0 (47,726 against 24,778) and no parameter-matched B0 was trained. Synthetic speech supplies 46 % of the command examples in training, with no run without it. These controls have not been run.
-- **False-alarm intervals.** The test FA/h intervals of the paper count the false alarms of all seeds on the same 6 h of audio as independent, so they are too narrow; per-seed rates with intervals over recordings would be correct. Test FA/h (3.2–3.9) is also above the 2 FA/h set on dev.
+- **Missing controls.** E1 has about twice the parameters of B0 (47,726 against 24,778) and no parameter-matched B0 was trained. Synthetic speech supplies 46 % of the command examples in training, with no run without it. The step-2 notebook prepares both controls (C2 and C3) and competing grammar paths for E1 (C4), but it has not been run, and its results will be exploratory ([Step 2](#step-2-exploratory-checks-after-the-reviews)). A B0 trained with synthetic inflected forms needs new text-to-speech clips and is not prepared.
+- **False-alarm intervals.** The test FA/h intervals of the paper count the false alarms of all seeds on the same 6 h of audio as independent, so they are too narrow; per-seed rates with intervals over recordings would be correct. Check C1 of the step-2 notebook computes these from the saved models; it has not been run yet. Test FA/h (3.2–3.9) is also above the 2 FA/h set on dev.
 
 ## 9. Licenses and attribution
 
@@ -216,12 +239,12 @@ Common Voice: CC0, with Mozilla's terms (no re-hosting, no speaker identificatio
 
 ## 10. AI assistance
 
-At the team lead's request, Claude Code (Anthropic, model Claude Opus 5.5) wrote the final-study scripts and notebook, `tkws_infer.py`, the analysis and figure scripts and this package, and drafted the paper; Claude and OpenAI Codex had helped with the reused Checkpoint 1 code. No AI output serves as evidence: the team lead ran every script on the real data, the leakage checks and 20 unit checks passed, the hashes match the freeze record, and every number was regenerated from the saved results (paper, Appendix B).
+At the team lead's request, Claude Code (Anthropic, model Claude Opus 5.5) wrote the final-study scripts and notebook, `tkws_infer.py`, the analysis and figure scripts and this package, and drafted the paper; after the reviews it also wrote the step-2 notebook, which has so far run only on fake data ([`step2/README.md`](step2/README.md)). Claude and OpenAI Codex had helped with the reused Checkpoint 1 code. No AI output serves as evidence: the team lead ran every script on the real data, the leakage checks and 20 unit checks passed, the hashes match the freeze record, and every number was regenerated from the saved results (paper, Appendix B).
 
 ## Differences from the submitted ZIP
 
 - **Unchanged files.** The test input of the inference script and its expected output, the checkpoints, configurations, records, results, logs, figures and figure scripts, and every script and test in `step1/` except the notebook source are byte-identical to the ZIP.
 - **Changed after the review** ([`CHANGES.md`](CHANGES.md)): the notebook `TKWS_S1_HeldOut.ipynb` and its source `step1/TKWS_S1_HeldOut.py` (cell sources only; the saved outputs are unchanged), `inference/tkws_infer.py`, and one comment in `requirements.txt`.
-- **Added:** `runs/`, the 25 run folders of the shared Drive folder (Section 5), and `CHANGES.md`.
+- **Added:** `runs/`, the 25 run folders of the shared Drive folder (Section 5), `CHANGES.md`, and after the reviews the step-2 notebook `TKWS_S2_Exploratory.ipynb` with `step2/`.
 - **Not duplicated:** the ZIP's `team_library/` is a copy of `ekip_teslimleri/B_Mert/` at commit `e4d3d63` (`tkws_demo/`, `config/`, `licenses/`, `requirements.txt`); these files are unchanged in [`../team_deliverables/B_Mert/`](../team_deliverables/B_Mert/). The ZIP's `demo/` is this repository's `demo/` at commit `e4d3d63` without four files that list Common Voice clip names (`models/v0|v1/validation_predictions.csv`, `models/v0|v1/calibration.json`), plus a `README.md`; its English version is now [`../demo/README.md`](../demo/README.md).
 - **Documents:** this README is the ZIP's README with the student ID column removed and the paths changed to this repository. One command is corrected: for file input the ZIP gave `run_demo.bat --wav calibration_dur_soyle_bekle.wav`, which makes the application switch to the English reference model; Section 7 now adds `--bundle models/v1 --int8`. `step1/OKUBENI.md`, the Turkish step-by-step guide, is replaced by its English translation [`step1/README.md`](step1/README.md).
