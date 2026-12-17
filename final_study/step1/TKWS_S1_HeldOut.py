@@ -36,6 +36,13 @@
 #
 # **AI assistance.** Claude Code (Anthropic) wrote this notebook's code and text at the team's request; the team
 # reviews the design and the reported results and is responsible for them.
+#
+# **Changes after submission (December 2026).** After the Checkpoint 3 reviews, Section 1 stops when the repository
+# checkout is not a clean `e4d3d63` or when TensorFlow 2.20.0 / Keras 3.15.1 cannot be installed or are not the
+# versions loaded (`TKWS_ALLOW_OTHER_VERSIONS=1` turns these stops into warnings); Section 15 no longer sets its own
+# Drive path, so Section 1 is the only place that sets the runs folder; and `tkws_infer.py` (Section 16) stops when
+# a checkpoint's weights do not match its `summary.json`. No model, threshold or result changed, and the saved
+# outputs are those of the submitted notebook. The list is in `final_study/CHANGES.md` of the repository.
 
 # %% [markdown]
 # ## 1. Setup
@@ -49,28 +56,51 @@ from collections import Counter, defaultdict
 T_NOTEBOOK = time.time()
 IN_COLAB = 'google.colab' in sys.modules
 REPO = Path(os.environ.get('TKWS_REPO', '/content/TKWS'))
-REVISION = 'e4d3d63'
+REVISION = 'e4d3d6312605c7acd0cd4752aa6f4e1e86c981c5'      # Checkpoint 2 revision (e4d3d63)
+PINNED = {'tensorflow': '2.20.0', 'keras': '3.15.1'}       # versions of the reported run, checked in the next cell
+ALLOW_OTHER = os.environ.get('TKWS_ALLOW_OTHER_VERSIONS', '0') == '1'
+
+
+def setup_problem(message):
+    """Stop when the set-up differs from the reported run; TKWS_ALLOW_OTHER_VERSIONS=1 makes it a warning."""
+    if not ALLOW_OTHER:
+        raise RuntimeError(message + ' Set TKWS_ALLOW_OTHER_VERSIONS=1 to run anyway (results may then differ '
+                           'from the reported run).')
+    print('WARNING:', message)
+
+
 if not REPO.exists():
     subprocess.run(['git', 'clone', '-q', 'https://github.com/berkegemenoguz/TKWS.git', str(REPO)], check=True)
     subprocess.run(['git', '-C', str(REPO), 'checkout', '-q', REVISION], check=True)
+head = subprocess.run(['git', '-C', str(REPO), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+changed = subprocess.run(['git', '-C', str(REPO), 'status', '--porcelain', '--untracked-files=no'],
+                         capture_output=True, text=True).stdout.strip()
+if head != REVISION or changed:
+    setup_problem(f'{REPO} is at revision {head[:7] or "unknown"}' + (' with local changes' if changed else '')
+                  + f'; the notebook needs a clean checkout of {REVISION[:7]}.')
 if IN_COLAB:
     pip = subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'tensorflow==2.20.0', 'keras==3.15.1',
                           'soundfile'], capture_output=True, text=True)
-    print('pip:', 'pinned TensorFlow 2.20.0 / Keras 3.15.1' if pip.returncode == 0
-          else 'pinned versions not installable here; using the preinstalled TensorFlow')
+    if pip.returncode == 0:
+        print('pip: pinned TensorFlow 2.20.0 / Keras 3.15.1')
+    else:
+        print(pip.stderr[-1500:])
+        setup_problem('pip could not install the pinned TensorFlow 2.20.0 / Keras 3.15.1 (pip output above).')
 sys.path.insert(0, str(REPO / 'ekip_teslimleri' / 'B_Mert'))
-rev = subprocess.run(['git', '-C', str(REPO), 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
+rev = head[:7]
 
-# Models, thresholds and tables are kept here (never audio). On Colab this is Google Drive, so that Part B can run
-# in a later session with the same frozen runs.
+# Models, thresholds and tables are kept here (never audio). This is the only place that sets the runs folder:
+# TKWS_RUNS if it is set, otherwise the default below. On Colab the default is on Google Drive, so that Parts B
+# and C can run in a later session with the same frozen runs; Drive is mounted whenever the folder is on it.
 if os.environ.get('TKWS_RUNS'):
     RUNS = Path(os.environ['TKWS_RUNS'])
 elif IN_COLAB:
-    from google.colab import drive
-    drive.mount('/content/drive')
     RUNS = Path('/content/drive/MyDrive/TKWS_S1_runs')
 else:
     RUNS = Path('s1_runs').resolve()
+if IN_COLAB and str(RUNS).startswith('/content/drive/'):
+    from google.colab import drive
+    drive.mount('/content/drive')
 RUNS.mkdir(parents=True, exist_ok=True)
 print('repository revision', rev or 'unknown', '| runs and results ->', RUNS)
 
@@ -82,6 +112,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import soundfile as sf
 import tensorflow as tf
+import keras
 from scipy import stats
 from IPython.display import display, Markdown
 
@@ -100,6 +131,10 @@ for g in GPUS:
     tf.config.experimental.set_memory_growth(g, True)
 print('Python', platform.python_version(), '| TensorFlow', tf.__version__, '| NumPy', np.__version__,
       '| GPU:', [g.name for g in GPUS] or 'none (training will be slow; select the T4 runtime)')
+for name, loaded in (('tensorflow', tf.__version__), ('keras', keras.__version__)):
+    if loaded != PINNED[name]:
+        setup_problem(f'{name} {loaded} is loaded, but the reported run used {PINNED[name]}. On Colab, '
+                      'restart the session (Runtime > Restart session) and run all cells again.')
 cfg = load_config(REPO / 'ekip_teslimleri/B_Mert/config/demo.json')      # Checkpoint 1/2 configuration
 SR = 16000
 

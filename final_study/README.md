@@ -2,7 +2,7 @@
 
 Code, notebook, checkpoints and records of the final project (Checkpoint 3), LCEN360 Deep Learning, İstanbul Arel University.
 
-This folder holds the code package submitted for Checkpoint 3 (`BerkOguz_ProjectCode.zip`, 12 December 2026, SHA-256 `95fbbceb2aa435e0469238de2ace7ad14a28e10b99160dda1496a0d19d63e576`) and all 25 training runs from the shared Drive folder `TKWS_S1_runs/runs/`. The list of differences from the ZIP is at the end, under [Differences from the submitted ZIP](#differences-from-the-submitted-zip).
+This folder holds the code package submitted for Checkpoint 3 (`BerkOguz_ProjectCode.zip`, 12 December 2026, SHA-256 `95fbbceb2aa435e0469238de2ace7ad14a28e10b99160dda1496a0d19d63e576`) and all 25 training runs from the shared Drive folder `TKWS_S1_runs/runs/`. After the Checkpoint 3 reviews of 14 December 2026, the set-up checks of the notebook and of `tkws_infer.py` were made strict; no model, threshold or result changed. [`CHANGES.md`](CHANGES.md) lists every change with the review comment it answers, and [Differences from the submitted ZIP](#differences-from-the-submitted-zip) at the end lists the files.
 
 | Team member | Main part |
 |---|---|
@@ -34,6 +34,7 @@ This folder holds the code package submitted for Checkpoint 3 (`BerkOguz_Project
 | `logs/` | `runs_summary.csv` (all 25 runs) and epoch-by-epoch training logs of the three packaged checkpoints |
 | `figures/` | The eight paper figures and the scripts that regenerate them from the files above |
 | `requirements.txt` | Python packages for inference, figures and the notebook |
+| `CHANGES.md` | Changes made after submission, each with the review comment it answers, and the checks that were run |
 | [`../team_deliverables/B_Mert/`](../team_deliverables/B_Mert/) | The team code the notebook imports (`tkws_demo`: log-mel frontend, configuration, data rules), with licenses |
 | [`../demo/`](../demo/) | Offline PC demonstration application from Checkpoint 1 (Windows; three-command int8 model) |
 
@@ -66,9 +67,9 @@ event at  10.7 s: bekle  score  -2.383 (P = 0.0923) best form "bekle" | greedy l
 
 The clip is a synthetic voice saying *dur, söyle, bekle* three times each; it belongs to no data split, so it checks the end-to-end path, not accuracy. E1 finds 7 of the 9 commands with no false alarm; the two missed *dur* windows did pick *dur* (P = 0.66 and 0.63) but stayed under its threshold of 0.74.
 
-**What the script does.** It loads the checkpoint, recomputes the SHA-256 of its weights and compares it with `summary.json` (the same hash as in the freeze record), reads the WAV file (any channel count and sample rate; mixed to mono and resampled to 16 kHz), and applies the decision rule of the study: every 100 ms the last 1 s of audio becomes a 98 × 40 log-mel window; windows quieter than −65 dBFS are skipped; a verb fires when it is the winner and its score reaches that verb's threshold; the same verb cannot fire again within 1 s. Each event line gives the end time of the window, the verb, its log-probability score and probability, and for E1 the best grammar form and the letters of the most likely path. The `.npz` file keeps the traces (waveform, per-window scores, winners, gate, thresholds, events, raw outputs, features).
+**What the script does.** It loads the checkpoint, recomputes the SHA-256 of its weights and compares it with `summary.json` (the same hash as in the freeze record), stops with an error (exit status 1) if they differ, reads the WAV file (any channel count and sample rate; mixed to mono and resampled to 16 kHz), and applies the decision rule of the study: every 100 ms the last 1 s of audio becomes a 98 × 40 log-mel window; windows quieter than −65 dBFS are skipped; a verb fires when it is the winner and its score reaches that verb's threshold; the same verb cannot fire again within 1 s. Each event line gives the end time of the window, the verb, its log-probability score and probability, and for E1 the best grammar form and the letters of the most likely path. The `.npz` file keeps the traces (waveform, per-window scores, winners, gate, thresholds, events, raw outputs, features).
 
-**Arguments.** `tkws_infer.py MODEL.keras SUMMARY.json INPUT.wav OUT.npz [OPERATING_POINT]`. The operating point is one of `'0.5 FA/h'`, `'1 FA/h'`, `'2 FA/h'` (default, the primary one), `'5 FA/h'`, `'10 FA/h'`, `'20 FA/h'`, `'FRR 5%'`, `'FRR 10%'`; all thresholds were set on development data. The other checkpoints run the same way, and so does every run in `runs/`:
+**Arguments.** `tkws_infer.py MODEL.keras SUMMARY.json INPUT.wav OUT.npz [OPERATING_POINT] [--allow-hash-mismatch]`. The operating point is one of `'0.5 FA/h'`, `'1 FA/h'`, `'2 FA/h'` (default, the primary one), `'5 FA/h'`, `'10 FA/h'`, `'20 FA/h'`, `'FRR 5%'`, `'FRR 10%'`; all thresholds were set on development data. `--allow-hash-mismatch` runs a model whose weights do not match its `summary.json` and prints a warning; its output then describes no frozen run, so use it only for debugging. The other checkpoints run the same way, and so does every run in `runs/`:
 
 ```bash
 python3 inference/tkws_infer.py checkpoints/B0_seed43/model.keras checkpoints/B0_seed43/summary.json \
@@ -77,7 +78,7 @@ python3 inference/tkws_infer.py checkpoints/E2_seed44/model.keras checkpoints/E2
         inference/calibration_dur_soyle_bekle.wav inference/outputs/demo_E2_seed44.npz        # 9 of 9 events
 ```
 
-Any 16-bit WAV recording works as input. Results on other audio are not comparable with the paper, whose thresholds were set on read speech.
+Any 16-bit WAV recording works as input. Results on other audio are not comparable with the paper, whose thresholds were set on the Common Voice dev streams (read speech).
 
 ## 2. The final notebook
 
@@ -89,14 +90,15 @@ Any 16-bit WAV recording works as input. Results on other audio are not comparab
 | B | 13–14 | the one-time held-out test: archive and freeze checks, Table 10, secondary analyses, DET points, saving | the test was opened once, on 4 December 2026 at 11:23:58 UTC; the Drive copy was saved right after the archive checks, so 13.1–13.5 show no printed output |
 | C | 15–16 | read-only view of the saved test results; inference with the selected checkpoint (the same `tkws_infer.py` as above) | Colab T4 session of 12 December 2026: the saved tables and both test figures; the three checkpoints on the calibration clip (same text as `inference/expected_output/`) and the score plot |
 
-**Running Part C (no data needed).** Open the notebook in Colab, run Section 1 (it clones the team repository and mounts Google Drive), then run Sections 15 and 16. **Do not run Section 13**: the test is opened once per final model and every opening is appended to `test_acildi.json`. On the owner's Drive the runs folder now sits in `My Drive/Deep Learning/TKWS/TKWS DEMO/TKWS_S1_runs`, so the first three lines of the Section 15 cell set `RUNS` to that path (Section 1 still prints its default). If `TKWS_S1_runs` was shared with you rather than owned by you, add a shortcut to it in *My Drive* before running Section 1 (Drive: right-click the folder → Organize → Add shortcut) or set `TKWS_RUNS` to its path, and delete those three lines. Without Drive access, the same results are in this folder: the inference of Section 1 above and the saved tables in `results/` (Section 6).
+**Running Part C (no data needed).** Open the notebook in Colab, run Section 1, then run Sections 15 and 16. **Do not run Section 13**: the test was opened once, and every opening is appended to `test_acildi.json`. Section 1 clones the team repository at commit `e4d3d63` and stops if an existing checkout is at another commit or has local changes. It installs TensorFlow 2.20.0 and Keras 3.15.1, checks that these versions are loaded, and mounts Google Drive. Section 1 is the only place that sets the runs folder: `TKWS_RUNS` if it is set, otherwise `MyDrive/TKWS_S1_runs`. If `TKWS_S1_runs` was shared with you rather than owned by you, add a shortcut to it in *My Drive* (Drive: right-click the folder → Organize → Add shortcut). Or run `import os; os.environ['TKWS_RUNS'] = '/content/drive/MyDrive/<folder>/TKWS_S1_runs'` in a new cell before Section 1. Section 15 stops with this advice if it does not find `test_acildi.json`. In the submitted notebook, the Section 15 cell began with three lines that set `RUNS` to the owner's own Drive folder; these lines were removed after the review ([`CHANGES.md`](CHANGES.md)). Without Drive access, the same results are in this folder: the inference in Section 1 of this README and the saved tables in `results/` (Section 6).
 
 **Environment variables** (all optional on Colab):
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `TKWS_REPO` | `/content/TKWS` | team repository; cloned at `e4d3d63` if missing |
-| `TKWS_RUNS` | `MyDrive/TKWS_S1_runs` (Colab), `./s1_runs` (elsewhere) | runs, thresholds, freeze record and results |
+| `TKWS_REPO` | `/content/TKWS` | team repository; cloned at `e4d3d63` if missing; an existing folder must be a checkout of that commit without local changes |
+| `TKWS_RUNS` | `MyDrive/TKWS_S1_runs` (Colab), `./s1_runs` (elsewhere) | runs, thresholds, freeze record and results; Section 1 chooses the folder and the later sections use its choice |
+| `TKWS_ALLOW_OTHER_VERSIONS` | `0` | `1` turns the set-up stops of Section 1 into warnings: another commit or local changes in `TKWS_REPO`, or TensorFlow 2.20.0 / Keras 3.15.1 not installed or not loaded. Numbers may then differ from the reported run |
 | `TKWS_WORK` | `/content/s1_data` | where the archives are extracted |
 | `TKWS_DEV_ZIP`, `TKWS_TEST_ZIP` | `/content/TKWS_S1_gelistirme.zip`, `/content/TKWS_S1_test.zip` | development (*geliştirme*) and test archives made by `s1_kes_paketle.py` |
 | `TKWS_TEST_OPEN` | `0` | `1` opens the test (same as `TEST_OPEN = True` in Section 13) |
@@ -172,7 +174,7 @@ Main results on the test set at 2 FA/h (means over seeds; 95 % cluster-bootstrap
 | E2 | 5 | 0.6 % [0.1, 1.3] | 18.8 % | 3.41 | 0.00 % | 0.271 |
 | E1 | 10 | 0.9 % [0.2, 1.6] | 13.8 % | 3.17 | 0.12 % | 0.276 |
 
-Confirmatory comparison E1 − B0: +0.5 points, 95 % interval [−0.2, +1.1], share of resamples ≤ 0: 0.10. E2 − B0: +0.3 points [−0.2, +0.8].
+Confirmatory comparison E1 − B0: +0.5 points, 95 % interval [−0.2, +1.1], share of resamples ≤ 0: 0.10. E2 − B0: +0.3 points [−0.2, +0.8]. The approved proposal had named the mean over the eight verbs (macro) as the primary endpoint; here it is secondary (Section 8). It gives the same conclusion: B0 0.4 %, E2 0.8 %, E1 0.8 %; E1 − B0 = +0.3 points [−0.5, +1.3] (`results/results.json`, `table10_differences.csv`).
 
 **Regenerating the figures** (fonts: Liberation Serif or Times New Roman):
 
@@ -197,11 +199,16 @@ The regenerated PNG files are pixel-identical to `figures/fig1_problem.png` … 
 
 - The audio, clip lists and alignments are not included (Common Voice terms), and the word-alignment step of Week 4 is not part of this folder; a full rerun needs the corpora, the alignments and the team's Checkpoint 1 archive with the synthetic clips and noise, which is not shared because it also holds Common Voice clips.
 - GPU training is not bit-exact; reruns give close, not identical, numbers.
-- The test set may be opened again only to evaluate a new frozen model under the same protocol; it must not inform any choice.
+- **The test is spent.** The confirmatory test was its single opening on 4 December 2026. Any later evaluation on it, for example of new models or of the controls asked for in the review, is exploratory and must not inform any choice.
 - Recall on unseen forms is below 1 % for all models; the models are research prototypes for read speech and must not control real devices.
 - The eight-verb models exist as float32 Keras files only (no int8 or TFLite conversion) and are not in the PC application.
 - In the notebook, Sections 13.1–13.5 show no printed output (see Section 2); Section 15 displays the results they saved.
-- ISSAI has no speaker labels, so ISSAI dev and train may share speakers; this affects development numbers only, not the test.
+- **Speakers are disjoint only in Common Voice.** ISSAI has no speaker labels, so its train, dev and test parts may share speakers. This concerns 1 of the 157 held-out test tokens, 7 of the 467 bare test tokens, 1,259 of the 4,561 negative test clips and the 1-hour ISSAI test stream. On the Common Voice tokens alone, E1 − B0 is unchanged: +0.5 points [−0.2, +1.1] (`results/sensitivity.csv`).
+- **Speaking style.** Common Voice is read speech; ISSAI was compiled from YouTube broadcasts. Thresholds were set on Common Voice dev streams only, and the test streams are 5 h of Common Voice and 1 h of ISSAI.
+- **Primary endpoint.** The approved proposal named the macro mean over verbs; this study uses the pooled recall, because the held-out token counts differ greatly between verbs. The change is part of `configs/protocol.json`, whose hash the freeze record fixed on 4 December 2026 at 01:31 UTC, before the test was opened at 11:23 UTC. The macro result is reported as secondary (Section 6).
+- **Labels follow the written word.** Bare *aç* and *geç* always count as commands, although they are often adjectives ("hungry", "late") or not addressed to a device; the study measures detection of the verb form, not command intent. One listening check of 100 labels at Checkpoint 2 found 89 correct; there was no second annotator and no agreement measure.
+- **Missing controls.** E1 has about twice the parameters of B0 (47,726 against 24,778) and no parameter-matched B0 was trained. Synthetic speech supplies 46 % of the command examples in training, with no run without it. These controls have not been run.
+- **False-alarm intervals.** The test FA/h intervals of the paper count the false alarms of all seeds on the same 6 h of audio as independent, so they are too narrow; per-seed rates with intervals over recordings would be correct. Test FA/h (3.2–3.9) is also above the 2 FA/h set on dev.
 
 ## 9. Licenses and attribution
 
@@ -213,7 +220,8 @@ At the team lead's request, Claude Code (Anthropic, model Claude Opus 5.5) wrote
 
 ## Differences from the submitted ZIP
 
-- **Unchanged files.** The notebook, the inference script and its test input and expected output, the checkpoints, configurations, records, results, logs, figures and figure scripts, `requirements.txt` and every script and test in `step1/` are byte-identical to the ZIP.
-- **Added:** `runs/`, the 25 run folders of the shared Drive folder (Section 5).
+- **Unchanged files.** The test input of the inference script and its expected output, the checkpoints, configurations, records, results, logs, figures and figure scripts, and every script and test in `step1/` except the notebook source are byte-identical to the ZIP.
+- **Changed after the review** ([`CHANGES.md`](CHANGES.md)): the notebook `TKWS_S1_HeldOut.ipynb` and its source `step1/TKWS_S1_HeldOut.py` (cell sources only; the saved outputs are unchanged), `inference/tkws_infer.py`, and one comment in `requirements.txt`.
+- **Added:** `runs/`, the 25 run folders of the shared Drive folder (Section 5), and `CHANGES.md`.
 - **Not duplicated:** the ZIP's `team_library/` is a copy of `ekip_teslimleri/B_Mert/` at commit `e4d3d63` (`tkws_demo/`, `config/`, `licenses/`, `requirements.txt`); these files are unchanged in [`../team_deliverables/B_Mert/`](../team_deliverables/B_Mert/). The ZIP's `demo/` is this repository's `demo/` at commit `e4d3d63` without four files that list Common Voice clip names (`models/v0|v1/validation_predictions.csv`, `models/v0|v1/calibration.json`), plus a `README.md`; its English version is now [`../demo/README.md`](../demo/README.md).
 - **Documents:** this README is the ZIP's README with the student ID column removed and the paths changed to this repository. One command is corrected: for file input the ZIP gave `run_demo.bat --wav calibration_dur_soyle_bekle.wav`, which makes the application switch to the English reference model; Section 7 now adds `--bundle models/v1 --int8`. `step1/OKUBENI.md`, the Turkish step-by-step guide, is replaced by its English translation [`step1/README.md`](step1/README.md).

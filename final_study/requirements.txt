@@ -1,5 +1,5 @@
 # TKWS code package: Python 3.13 (reported run: 3.13.16 on Colab; re-checked with 3.13.18)
-# For inference/, figures/scripts/ and the notebook. The PC application has its own list: app/requirements_demo.txt
+# For inference/, figures/scripts/ and the notebook. The PC application has its own list: ../demo/requirements_demo.txt
 tensorflow==2.20.0
 keras==3.15.1
 numpy>=2.2          # Colab run: 2.4.6; re-checked with 2.5.3

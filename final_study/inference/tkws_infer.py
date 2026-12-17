@@ -1,7 +1,11 @@
 """TKWS Step 1 - inference with a frozen checkpoint (standalone; same constants and scoring as TKWS_S1_HeldOut).
 
 Usage: python3 -I tkws_infer.py MODEL.keras SUMMARY.json INPUT.wav OUT.npz [operating point, default '2 FA/h']
+                                 [--allow-hash-mismatch]
 Prints the weights check, every event (time, lemma, score, best grammar form, greedy letters) and saves the traces.
+Stops with exit status 1, before reading the audio, if the weights SHA-256 of MODEL.keras differs from the
+weights_sha256 in SUMMARY.json. --allow-hash-mismatch runs anyway and prints a warning; its output then does not
+describe the frozen checkpoint.
 """
 import hashlib, json, sys
 import numpy as np
@@ -188,11 +192,18 @@ def read_audio(path):
     return np.round(np.clip(x, -1.0, 32767 / 32768) * 32768).astype(np.int16), SR
 
 
-def main(model_path, summary_path, wav_path, out_path, op='2 FA/h'):
+def main(model_path, summary_path, wav_path, out_path, op='2 FA/h', allow_hash_mismatch=False):
     summary = json.load(open(summary_path, encoding='utf-8'))
     model = tf.keras.models.load_model(model_path, compile=False)
     sha = weights_sha(model)
     print('weights SHA-256 matches the freeze summary:', sha == summary['weights_sha256'], sha[:16])
+    if sha != summary['weights_sha256']:
+        if not allow_hash_mismatch:
+            raise SystemExit(f'ERROR: the weights of {model_path} do not match {summary_path} (expected '
+                             f'{summary["weights_sha256"][:16]}, found {sha[:16]}). Use the model.keras and '
+                             'summary.json of the same run, or pass --allow-hash-mismatch to run anyway.')
+        print('WARNING: running with weights that do not match the freeze summary (--allow-hash-mismatch); '
+              'the output below does not describe the frozen checkpoint.')
     print('parameters:', model.count_params(), '| output', tuple(model.output.shape[1:]))
     th = np.asarray(summary['thresholds'][op], np.float64)
     x, sr = read_audio(wav_path)
@@ -235,4 +246,7 @@ def main(model_path, summary_path, wav_path, out_path, op='2 FA/h'):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:])
+    args = [a for a in sys.argv[1:] if a != '--allow-hash-mismatch']
+    if len(args) not in (4, 5) or any(a.startswith('--') for a in args):
+        sys.exit(__doc__)
+    main(*args, allow_hash_mismatch='--allow-hash-mismatch' in sys.argv[1:])
