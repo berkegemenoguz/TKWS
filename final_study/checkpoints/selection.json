@@ -1,0 +1,35 @@
+{
+ "selected": "E1/seed_47",
+ "rule": "per run, the epoch with the highest dev selection score (mean over lemmas with >= 5 dev positives of the mean recall at clip false-accept rates 0-5 %); the demonstration uses the run with the highest dev score of all 25 runs. All seeds are reported in the paper; no seed was chosen with test data.",
+ "thresholds": "summary.json -> thresholds[operating point]: per-lemma log-probability thresholds set on the dev negative streams; the primary operating point is \"2 FA/h\"",
+ "freeze_record": "records/dondurma_kaydi.json (SHA-256 f746d167c1aeab6fdd1372c63f9797dc8a1c028b5e63aa214819f090460bc42c)",
+ "checkpoints": {
+  "E1_seed47": {
+   "run_id": "E1/seed_47",
+   "role": "validation-selected checkpoint: highest dev selection score of all 25 runs",
+   "dev_selection_score": 0.8701,
+   "best_epoch": 43,
+   "epochs_run": 51,
+   "weights_sha256": "9846b6f799e6552c04d79c03210c9910d2334acca37d72081b904ec3d47683ff",
+   "model_file_sha256": "4a6069ba90b88f7b283e103d80afc1c4f069bad990d346e74241eaa4b172e521"
+  },
+  "B0_seed43": {
+   "run_id": "B0/seed_43",
+   "role": "dev-best run of B0 (baseline)",
+   "dev_selection_score": 0.7621,
+   "best_epoch": 31,
+   "epochs_run": 39,
+   "weights_sha256": "168df43f688c73108c19a05c684bd3aac4af2b43d8d3ce6d906040e08e947ccd",
+   "model_file_sha256": "13fa7f2db4cb0d7387e3397520ea5c5649aca413701239bc1a495c28768ba11c"
+  },
+  "E2_seed44": {
+   "run_id": "E2/seed_44",
+   "role": "dev-best run of E2",
+   "dev_selection_score": 0.7647,
+   "best_epoch": 30,
+   "epochs_run": 38,
+   "weights_sha256": "0619dbfcaf158a4874d6bb9482bc3a9f2e2e0f3222cc36ada5846faba7bc5987",
+   "model_file_sha256": "8b8fc6bda8877fa379c4505261bf1379ed5484f131c753d7b08389366d8dab34"
+  }
+ }
+}

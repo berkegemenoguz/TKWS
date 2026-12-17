@@ -1,0 +1,12 @@
+weights SHA-256 matches the freeze summary: True 0619dbfcaf158a48
+parameters: 25298 | output (18,)
+11.25 s input, 123 windows, 115 above the gate; thresholds (2 FA/h): aç -0.00, kapat -0.00, dur -0.02, durdur -0.00, başla -0.00, bekle -0.00, geç -0.00, söyle -0.02
+event at   0.8 s: dur    score  -0.014 (P = 0.9866) 
+event at   1.9 s: söyle  score  -0.015 (P = 0.9852) 
+event at   3.2 s: bekle  score  -0.000 (P = 0.9999) 
+event at   4.7 s: dur    score  -0.013 (P = 0.9868) 
+event at   6.0 s: söyle  score  -0.012 (P = 0.9882) 
+event at   7.0 s: bekle  score  -0.000 (P = 0.9995) 
+event at   8.7 s: dur    score  -0.014 (P = 0.9863) 
+event at   9.9 s: söyle  score  -0.017 (P = 0.9836) 
+event at  10.7 s: bekle  score  -0.001 (P = 0.9990) 

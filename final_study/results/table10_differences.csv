@@ -1,0 +1,5 @@
+comparison,difference,95% interval,share of resamples ≤ 0,role
+E1 − B0 (pooled),0.005095541401273887,"[-0.002, +0.011]",0.1009,confirmatory
+E2 − B0 (pooled),0.002547770700636943,"[-0.002, +0.008]",0.1663,secondary
+E1 − B0 (macro),0.0033025568181818165,"[-0.005, +0.013]",0.2331,secondary
+E2 − B0 (macro),0.003416846264367816,"[-0.006, +0.017]",0.2762,secondary

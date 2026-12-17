@@ -1,0 +1,56 @@
+{
+ "unit": "speaker (Common Voice client); ISSAI keeps its own Train/Dev/Test partitions",
+ "script": "step1/s1_bolme.py",
+ "salt": "tkws-demo-ayrim-v1",
+ "command": "python3 step1/s1_bolme.py <DATA> s1_out --train-zorla 2 --issai-dev-pay 0.25 --test-pay 0.10 --dev-pay 0.20 --akis-saat dev:4.1,test:5,test_issai:1 --akis-konusmaci-sinir 60 (all defaults)",
+ "rule": {
+  "common_voice": "speakers who read a held-out form go to test, except the 2 with the most recordings, who go to train without their held-out sentences; the others by salted SHA-256 bucket (10 % test, 20 % dev, 70 % train)",
+  "issai": "Train -> train, Dev -> dev, Test -> test; 25 % of the Train shards (whole shards, salted SHA-256) -> dev; sentences with a held-out form never in train or dev",
+  "streams": "negative streams of speech without any command form: 4.1 h dev, 5 h Common Voice test, 1 h ISSAI test; at most 60 recordings per speaker",
+  "script": "s1_bolme.py --train-zorla 2 --issai-dev-pay 0.25 --test-pay 0.10 --dev-pay 0.20 --akis-saat dev:4.1,test:5,test_issai:1 --akis-konusmaci-sinir 60"
+ },
+ "counts": {
+  "clips": {
+   "train": 18075,
+   "dev": 4220,
+   "test": 5185,
+   "note": "train = 16,485 real + 1,590 synthetic clips"
+  },
+  "common_voice_speakers": {
+   "train": 1150,
+   "dev": 340,
+   "test": 230
+  },
+  "issai_train_shards_moved_to_dev": "46 of 180",
+  "command_tokens": {
+   "train_bare_real": 932,
+   "train_bare_synthetic": 790,
+   "dev_bare": 212,
+   "test_bare": 467,
+   "test_held_out": 157
+  },
+  "held_out_test_clusters": "58 (57 Common Voice speakers + 1 ISSAI recording)",
+  "negative_stream_hours": {
+   "dev": 4.1,
+   "test_common_voice": 5.0,
+   "test_issai": 1.0
+  }
+ },
+ "leakage_checks": "shared speakers, shared recordings, identical non-silent audio across archives, held-out forms in train or dev, test clips outside the test part: all 0 (notebook Sections 6 and 13)",
+ "sha256": {
+  "lists": {
+   "klip_listesi_s1.csv": "fa927e9821348629d9f25d79f5de09dc60277794cf254520aa3b7a926507a6e3",
+   "akis_listesi_s1.csv": "9e48c491e48740813a72d7c44dc49c241fde1d9a86bcdb7d88ce5fefc0d93db8",
+   "split_registry_s1.json": "c1bc265c968214c9d3d119a72d04f91e8b2af8f011e4b682988154849b8716c3"
+  },
+  "development_archive": "279a1d984954831906bbc042533534dc5de3cf72a851d61ee24335c2038841ff",
+  "test_archive": "8dc17b2f07b0db9753066cb9c852021f283818b7a6523b3b2b8e48787cbcd0cc",
+  "development_files": {
+   "akislar.flac": "0644a25e9e1339e0a6809f3e7c8a6e60789d2c0d0cd4b755f8580b25d9802e7c",
+   "akislar.json": "3638787cb678b2eac610d1b70c40d72270c4a234e66984a4df5f59a9e7dea8f0",
+   "klipler.flac": "8bed2082fb7ec42e893b3b9e3854eabcee3c471e3d1d48004a53868e49163f4d",
+   "klipler.json": "711bd3d19336d39caefd5b7f0e85c99b32065edf416b7313799ac6abb3a669b2"
+  }
+ },
+ "not_included": "the lists themselves (clip names and Common Voice speaker IDs) and all audio: Common Voice terms forbid re-hosting and speaker identification. s1_bolme.py regenerates the identical lists from the same corpus release and alignments; compare their SHA-256 with the values above."
+}

@@ -1,6 +1,8 @@
-# TKWS: Turkish keyword spotting, PC demo and project package
+# TKWS: Turkish keyword spotting, PC demo, project package and final study
 
 This repository holds the PC demo of the Turkish keyword spotting (TKWS) course project and the team deliverables behind it. The demo listens to the microphone continuously, detects the commands **dur** ("stop"), **söyle** ("say") and **bekle** ("wait") and shows them on screen. It does not record audio, and after installation it needs no internet connection.
+
+The final study of the project is in [`final_study/`](final_study/README.md): three small keyword spotters trained on eight bare Turkish verbs and tested once, on new speakers, on inflected command forms they never heard.
 
 The package was assembled from the team deliverables on 1 November 2026 and translated into English in December 2026 (see [Language and changes](#language-and-changes)). Turkish words remain only where they are data: the spoken commands, transcripts, class labels and the field names of records that are kept byte-identical. [GLOSSARY.md](GLOSSARY.md) explains every Turkish term, file name and field name that remains.
 
@@ -13,6 +15,11 @@ The package was assembled from the team deliverables on 1 November 2026 and tran
 | `team_deliverables/B_Mert/` | Training and export code, tests, GPU training results (`results/gpu/`), validation reports, progress report, task sheet |
 | `team_deliverables/C_Caner/` | Task sheet, TTS note, completion report |
 | `team_deliverables/D_Basak/` | Task sheet, setup note (the application itself is in `demo/`) |
+| `final_study/` | Final study (Checkpoint 3): split and cutting scripts, the executed Colab notebook, all 25 training runs, the three selected checkpoints, freeze and test records, results, figures and a standalone inference script |
+
+## Final study (Checkpoint 3)
+
+The final study asks whether compact keyword spotters trained only on the bare verb (*dur* "stop") recognize unseen inflected forms (*durun*, *durunuz*, *dursana*, *durabilir misiniz* ...). Three DS-CNN models were compared: B0 (word classifier), E2 (B0 with negation classes) and E1 (CTC letters scored with a suffix grammar). 25 runs were trained, frozen and hashed before the held-out test was opened once, on 4 December 2026. At 2 false alarms per hour (set on development data) all three recognized under 1 % of the unseen forms, and E1 − B0 was +0.5 points with a 95 % interval of [−0.2, +1.1]. [`final_study/README.md`](final_study/README.md) describes the code, the evidence and how to run the selected checkpoint in a minute on a CPU.
 
 ## Quick start (Windows, Python 3.12, 64-bit)
 
@@ -31,7 +38,7 @@ The package was assembled from the team deliverables on 1 November 2026 and tran
 4. In the Windows sound settings, turn off **Audio enhancements** for the microphone (noise suppression and echo cancellation should be off as well).
 5. Start with `run_demo.bat` (or `python demo.py`). The final model, `models/v1` int8, is selected automatically.
 
-Keys: **1/2/3** try dur/söyle/bekle, **0** silent waiting trial, **U** cancel, **F** mark a false accept, **Z** undo, **R** reset, **Q** quit. Results are written to `rehearsal_log.csv`. Details: [`demo/SETUP.txt`](demo/SETUP.txt) and [`team_deliverables/D_Basak/D_Setup_Note.md`](team_deliverables/D_Basak/D_Setup_Note.md).
+Keys: **1/2/3** try dur/söyle/bekle, **0** silent waiting trial, **U** cancel, **F** mark a false accept, **Z** undo, **R** reset, **Q** quit. Results are written to `rehearsal_log.csv`. Details: [`demo/README.md`](demo/README.md), [`demo/SETUP.txt`](demo/SETUP.txt) and [`team_deliverables/D_Basak/D_Setup_Note.md`](team_deliverables/D_Basak/D_Setup_Note.md).
 
 **Microphone name:** `"device": "Mikrofon Dizisi"` in `demo_config.json` matches Başak's laptop ("Mikrofon Dizisi" is how Turkish Windows names a microphone array). If no device has this name, the demo uses the system default, but `check_setup.py` reports it as `[ERROR]`. Enter part of your own microphone's name (`python mic_check.py --list`) or set `"device": null`.
 
@@ -76,4 +83,4 @@ In December 2026 the repository was translated into English:
 - The demo's on-screen text, console messages, help texts and comments were translated, and three demo files were renamed: `kontrol.py` is now `check_setup.py`, and the two installer scripts are `1_download_packages_online_pc.bat` and `2_install_offline_demo_pc.bat`. Program logic, models, thresholds and the format of `rehearsal_log.csv` are unchanged.
 - Team A's data records and its two scripts (`kes.py`, `klip_listesi_olustur.py`) are kept byte-identical. Team B's pipeline runs `kes.py` only if its SHA-256 matches `team_deliverables/B_Mert/config/corpus_sources.json`, and Team B's handoff records store the SHA-256 of the clip list and the split registry. [`team_deliverables/A_Egemen/README.md`](team_deliverables/A_Egemen/README.md) documents these files in English.
 
-The final study of the project pins commit `e4d3d63` of this repository. At that commit the folder is still named `ekip_teslimleri/`; the code the study uses from it (`B_Mert/tkws_demo/`) is not changed by the translation.
+The final study ([`final_study/`](final_study/README.md), added in December 2026) pins commit `e4d3d63` of this repository. At that commit the folder is still named `ekip_teslimleri/`; the code the study uses from it (`B_Mert/tkws_demo/`) is not changed by the translation.

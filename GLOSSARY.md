@@ -84,6 +84,35 @@ The `license` value of the Common Voice rows reads "… yeniden yayımlama ve ko
 
 Turkish identifiers in these scripts: `TUZ` = salt, `KOMUTLAR` = commands, `LISANS_*` = licence texts, `KENAR` = margin, `MIN_SURE` and `MAX_SURE` = minimum and maximum duration, `SESSIZLIK_*` = silence settings, `DOSYA_BASI_PAY` = margin at the start of a file, `BIRAKILAN` = speakers kept for the demo, `HELD_OUT_KOKLER` = held-out forms per stem, `dc_gider` = DC removal.
 
+## Final-study files and options
+
+The scripts, records and archive names of [`final_study/`](final_study/README.md) are kept as they were run, so some of them are Turkish.
+
+| Name | English |
+|---|---|
+| `dondurma_kaydi.json` | freeze record: protocol, data hashes and, for all 25 runs, weight hash, best epoch, dev score and thresholds, written before the test was opened |
+| `test_acildi.json` | "test opened": one line per opening of the held-out test |
+| `s1_bolme.py` | Step 1 split (*bölme*): clip and stream lists, speaker split, leakage checks |
+| `s1_kes_paketle.py` | Step 1 cut and package (*kes, paketle*): cuts the clips and builds the two archives |
+| `klip_listesi_s1.csv`, `akis_listesi_s1.csv` | clip list and stream (*akış*) list of Step 1 |
+| `ozet_s1.json`, `senaryolar_s1.csv` | split summary (*özet*) and scenarios (counts per verb for other split shares) |
+| `TKWS_S1_gelistirme.zip` | development (*geliştirme*) archive: train, dev, dev streams, noise |
+| `paket_ozeti.json` | package summary: archive hashes and cutting checks |
+| `klipler.flac/.json`, `akislar.flac/.json` | clips and streams inside the archives (audio and index) |
+| `araclar/` | tools: `notebook_yap.py` = make the notebook from its source, `ciktilari_goster.py` = show the outputs of a notebook |
+| `testler/` | tests: `notebook_birim_testleri.py` = notebook unit tests, `sahte_veri.py` = fake data, `zincir_esitligi.py` = equality of the audio chain with `kes.py` |
+| `OKUBENI.md` | "read me": the original Turkish guide of `step1/`, translated as `final_study/step1/README.md` |
+
+Keys the notebook reads from the archives: `alt_grup` = subgroup, `gurultu` = noise, `akis_saat` = stream hours, `test_konusmaci_sayisi` = number of test speakers, `liste_sha256` = SHA-256 of the lists.
+
+**`s1_bolme.py veri cikti [options]`**: `veri` = data folder, `cikti` = output folder; `--test-pay`, `--dev-pay` = test and dev share of the Common Voice speakers; `--tohum` = seed; `--yalniz-senaryo` = scenarios only (counts for other shares, no lists); `--issai-yok` = without ISSAI; `--g3-kota`, `--g4a-kota` = G3 and G4a clips per verb and part; `--rastgele` = random-word clips per part; `--sessizlik` = silence clips per part; `--issai-oran` = ISSAI share of the random words and silence; `--train-zorla` = number of held-out readers with the most recordings forced into train (their held-out sentences are dropped); `--issai-dev-pay` = share of the ISSAI Train shards moved to dev (whole shards, fixed salted bucket); `--akis-saat` = target hours of the negative streams (CV dev, CV test, ISSAI test); `--akis-konusmaci-sinir` = at most this many recordings per speaker in a stream.
+
+**`s1_kes_paketle.py s1_cikti paket [options]`**: `s1_cikti` = output folder of `s1_bolme.py`, `paket` = output folder for the archives; `--cv-kok` = Common Voice root folder; `--issai-kaynak` = ISSAI source (URL, archive or folder); `--cp1-veri` = Checkpoint 1 data archive (TTS clips and noise); `--gurultu` = noise folder; `--issai-yok` = without ISSAI.
+
+**`testler/sahte_veri.py cikti [options]`**: `--konusmaci` = number of fake speakers, `--issai` = number of fake ISSAI recordings, `--tohum` = seed, `--cp1-gurultu` = noise for a fake Checkpoint 1 archive.
+
+Messages: `UYARI` = warning, `TAMAM` = done, `HATA` = error, `BÜTÜN TESTLER GEÇTİ` = all tests passed, `TEST BAŞARISIZ` = test failed, `fark` = difference, `özgün` = original, `hızlı` = fast.
+
 ## Demo log (`demo/rehearsal_log.csv`)
 
 Columns: `zaman` = time, `olay` = event, `etiket` = label, `guven` = confidence, `gecikme_ms` = latency (ms).

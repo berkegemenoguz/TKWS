@@ -1,0 +1,235 @@
+{
+ "lemmas": [
+  {
+   "index": 0,
+   "lemma": "aç",
+   "gloss": "open"
+  },
+  {
+   "index": 1,
+   "lemma": "kapat",
+   "gloss": "close"
+  },
+  {
+   "index": 2,
+   "lemma": "dur",
+   "gloss": "stop"
+  },
+  {
+   "index": 3,
+   "lemma": "durdur",
+   "gloss": "stop it"
+  },
+  {
+   "index": 4,
+   "lemma": "başla",
+   "gloss": "start"
+  },
+  {
+   "index": 5,
+   "lemma": "bekle",
+   "gloss": "wait"
+  },
+  {
+   "index": 6,
+   "lemma": "geç",
+   "gloss": "skip"
+  },
+  {
+   "index": 7,
+   "lemma": "söyle",
+   "gloss": "say"
+  }
+ ],
+ "B0": {
+  "outputs": 10,
+  "labels": [
+   "aç",
+   "kapat",
+   "dur",
+   "durdur",
+   "başla",
+   "bekle",
+   "geç",
+   "söyle",
+   "diğer",
+   "sessizlik"
+  ],
+  "note": "logits; indices 0-7 are the verbs, 8 = diğer (other speech, including every non-command form of a verb), 9 = sessizlik (silence). A verb fires only if it is the argmax of all 10 outputs."
+ },
+ "E2": {
+  "outputs": 18,
+  "labels": [
+   "aç",
+   "kapat",
+   "dur",
+   "durdur",
+   "başla",
+   "bekle",
+   "geç",
+   "söyle",
+   "aç-NEG",
+   "kapat-NEG",
+   "dur-NEG",
+   "durdur-NEG",
+   "başla-NEG",
+   "bekle-NEG",
+   "geç-NEG",
+   "söyle-NEG",
+   "diğer",
+   "sessizlik"
+  ],
+  "note": "B0 plus one class per verb for its negated imperatives (group G2, e.g. durma, durmayın)."
+ },
+ "E1": {
+  "outputs_per_frame": 30,
+  "frames_per_window": 49,
+  "symbols": [
+   "<blank>",
+   "a",
+   "b",
+   "c",
+   "ç",
+   "d",
+   "e",
+   "f",
+   "g",
+   "ğ",
+   "h",
+   "ı",
+   "i",
+   "j",
+   "k",
+   "l",
+   "m",
+   "n",
+   "o",
+   "ö",
+   "p",
+   "r",
+   "s",
+   "ş",
+   "t",
+   "u",
+   "ü",
+   "v",
+   "y",
+   "z"
+  ],
+  "grammar_templates": [
+   "stem",
+   "-(y)In",
+   "-(y)InIz",
+   "-sAnA",
+   "-(y)Iver",
+   "aorist + mIsIn",
+   "aorist + mIsInIz",
+   "-(y)Abilir + mIsIn",
+   "-(y)Abilir + mIsInIz"
+  ],
+  "grammar": {
+   "aç": [
+    "aç",
+    "açın",
+    "açınız",
+    "açsana",
+    "açıver",
+    "açar mısın",
+    "açar mısınız",
+    "açabilir misin",
+    "açabilir misiniz"
+   ],
+   "kapat": [
+    "kapat",
+    "kapatın",
+    "kapatınız",
+    "kapatsana",
+    "kapatıver",
+    "kapatır mısın",
+    "kapatır mısınız",
+    "kapatabilir misin",
+    "kapatabilir misiniz"
+   ],
+   "dur": [
+    "dur",
+    "durun",
+    "durunuz",
+    "dursana",
+    "duruver",
+    "durur musun",
+    "durur musunuz",
+    "durabilir misin",
+    "durabilir misiniz"
+   ],
+   "durdur": [
+    "durdur",
+    "durdurun",
+    "durdurunuz",
+    "durdursana",
+    "durduruver",
+    "durdurur musun",
+    "durdurur musunuz",
+    "durdurabilir misin",
+    "durdurabilir misiniz"
+   ],
+   "başla": [
+    "başla",
+    "başlayın",
+    "başlayınız",
+    "başlasana",
+    "başlayıver",
+    "başlar mısın",
+    "başlar mısınız",
+    "başlayabilir misin",
+    "başlayabilir misiniz"
+   ],
+   "bekle": [
+    "bekle",
+    "bekleyin",
+    "bekleyiniz",
+    "beklesene",
+    "bekleyiver",
+    "bekler misin",
+    "bekler misiniz",
+    "bekleyebilir misin",
+    "bekleyebilir misiniz"
+   ],
+   "geç": [
+    "geç",
+    "geçin",
+    "geçiniz",
+    "geçsene",
+    "geçiver",
+    "geçer misin",
+    "geçer misiniz",
+    "geçebilir misin",
+    "geçebilir misiniz"
+   ],
+   "söyle": [
+    "söyle",
+    "söyleyin",
+    "söyleyiniz",
+    "söylesene",
+    "söyleyiver",
+    "söyler misin",
+    "söyler misiniz",
+    "söyleyebilir misin",
+    "söyleyebilir misiniz"
+   ]
+  },
+  "grammar_forms_total": 72,
+  "note": "CTC over 29 Turkish letters + blank; the score of a verb is log P(best allowed form | window), computed with the CTC forward algorithm in float64 over its 9 allowed forms."
+ },
+ "groups": {
+  "G1": "bare stem, the only command form seen in training (positive)",
+  "H1": "held-out -(y)In (positive; test only)",
+  "H2": "held-out -(y)InIz, -sAnA, -(y)Iver (positive; test only)",
+  "H2_soru": "held-out aorist or -(y)Abilir + question particle, two words (positive; test only)",
+  "G2": "negated imperative (negative)",
+  "G3": "other forms of the same verb (negative)",
+  "G4a": "sound-alike neighbours: durum, başlat, başlık, açık, kaç, saç (negative)",
+  "rastgele": "other words (negative)",
+  "sessizlik": "silence (negative)"
+ },
+ "label_rule": "the label follows the written word form (rule-based); bare aç and geç always count as commands"
+}
